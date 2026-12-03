@@ -209,11 +209,13 @@ function isValidAssessmentRecord(item: unknown): item is PatientAssessmentRecord
   if (!finite(input.adjustmentKcal, -10000, 10000) || !finite(input.carbsPercent, 0, 100) || !finite(input.proteinPercent, 0, 100) || !finite(input.fatPercent, 0, 100)) return false;
   if (Math.abs(input.carbsPercent + input.proteinPercent + input.fatPercent - 100) > 0.01) return false;
   if (input.selectedDietPreset !== undefined && typeof input.selectedDietPreset !== 'string') return false;
-  if (!optionalFinite(input.waistCm, 20, 300) || !optionalFinite(input.hipCm, 20, 300) || !optionalFinite(input.bodyFatPercent, 1, 75)) return false;
+  if (!optionalFinite(input.waistCm, 20, 300) || !optionalFinite(input.hipCm, 20, 300) || !optionalFinite(input.bodyFatPercent, 2, 75)) return false;
 
   const anthropometrics = record.anthropometrics;
   if (!anthropometrics || !finite(anthropometrics.bmi, 5, 100) || typeof anthropometrics.isPediatric !== 'boolean') return false;
   if (!text(anthropometrics.bmiCategoryKey) || !text(anthropometrics.bmiCategoryAr) || !text(anthropometrics.bmiCategoryEn)) return false;
+  const expectedBmi = input.weightKg / ((input.heightCm / 100) ** 2);
+  if (Math.abs(anthropometrics.bmi - expectedBmi) > 0.2 || anthropometrics.isPediatric !== (input.ageYears < 19)) return false;
   if (!optionalFinite(anthropometrics.ibwDevineKg, 1, 300) || !optionalFinite(anthropometrics.ibwHamwiKg, 1, 300) || !optionalFinite(anthropometrics.ibwRobinsonKg, 1, 300) || !optionalFinite(anthropometrics.abwKg, 1, 500) || !optionalFinite(anthropometrics.leanBodyMassKg, 1, 500) || !optionalFinite(anthropometrics.fatMassKg, 0, 500)) return false;
 
   const energy = record.energy;
