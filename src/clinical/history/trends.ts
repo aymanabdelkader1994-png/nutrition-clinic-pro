@@ -79,7 +79,7 @@ export function getDistinctPatientOptions(records: PatientAssessmentRecord[]): D
     const mrn = record.patientIdOrMrn?.trim();
     const value = mrn
       ? `mrn:${mrn.toLocaleLowerCase()}`
-      : `name:${name.replace(/\\s+/g, ' ').toLocaleLowerCase()}`;
+      : `name:${name.replace(/\s+/g, ' ').toLocaleLowerCase()}`;
     if (!options.has(value)) {
       options.set(value, { value, label: mrn ? `${name} — ${mrn}` : name });
     }
@@ -104,8 +104,8 @@ export function calculateProgressTrends(
       const targetMrn = selection.slice(4).toLocaleLowerCase();
       filtered = records.filter((r) => (r.patientIdOrMrn ?? '').trim().toLocaleLowerCase() === targetMrn);
     } else if (selection.startsWith('name:')) {
-      const targetName = selection.slice(5).replace(/\\s+/g, ' ').toLocaleLowerCase();
-      filtered = records.filter((r) => r.patientName.trim().replace(/\\s+/g, ' ').toLocaleLowerCase() === targetName);
+      const targetName = selection.slice(5).replace(/\s+/g, ' ').toLocaleLowerCase();
+      filtered = records.filter((r) => r.patientName.trim().replace(/\s+/g, ' ').toLocaleLowerCase() === targetName);
     } else {
       // Backward compatibility for callers still passing a plain patient name.
       const targetName = selection.toLocaleLowerCase();
