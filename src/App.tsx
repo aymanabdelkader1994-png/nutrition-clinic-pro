@@ -34,10 +34,10 @@ import {
   CalendarDays,
 } from 'lucide-react';
 
-import type { BiologicalSex, ActivityLevel, ClinicalStressCondition, EnergyEquationId, DietaryApproachPresetId } from './clinical/types';
+import type { BiologicalSex, ActivityLevel, ClinicalStressCondition, EnergyEquationId } from './clinical/types';
 import { runCompleteAnthropometricAssessment } from './clinical/anthropometrics';
 import { runCompleteEnergyAssessment, SCIENTIFIC_CITATIONS, ACTIVITY_LEVELS, STRESS_CONDITIONS } from './clinical/energy';
-import { calculateMacronutrientTargets, DIETARY_APPROACH_PRESETS } from './clinical/macronutrients';
+import { calculateMacronutrientTargets, DIETARY_APPROACH_PRESETS, type DietaryApproachPresetId } from './clinical/macronutrients';
 import type { PatientAssessmentRecord } from './clinical/history/types';
 import { saveAssessment, getSavedAssessments, isAssessmentStoragePersistent } from './clinical/history/storage';
 import { formatLocalCalendarDate } from './clinical/planner/planner-engine';
