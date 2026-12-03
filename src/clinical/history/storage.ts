@@ -442,9 +442,10 @@ export function seedDemoProgressData(patientName = 'Ahmed Mansour (أحمد من
   const existing = getSavedAssessments().filter((r) => !r.id.startsWith('demo_'));
   const merged = [...records, ...existing];
   memoryFallback = merged;
-  if (isLocalStorageAvailable()) {
+  const storage = getLocalStorage();
+  if (storage) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      storage.setItem(STORAGE_KEY, JSON.stringify(merged));
       memoryFallbackActive = false;
     } catch (err) {
       console.warn('Failed to persist demo records; keeping them for this session only:', err);
