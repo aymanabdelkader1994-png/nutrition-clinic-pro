@@ -35,6 +35,7 @@ import {
 import {
   PatientAssessmentRecord,
   getSavedAssessments,
+  isAssessmentStoragePersistent,
   deleteAssessment,
   clearAllAssessments,
   exportAssessmentsJson,
@@ -66,6 +67,7 @@ export function AssessmentHistoryView({
   // Selected Patient filter ('all' or specific patient name)
   const [selectedPatient, setSelectedPatient] = useState<string>('all');
   const patientsList = useMemo(() => getDistinctPatients(records), [records]);
+  const storagePersistent = isAssessmentStoragePersistent();
 
   // Selected metric tab for the trend chart
   const [activeMetric, setActiveMetric] = useState<'weight' | 'bmi' | 'calories'>('weight');
@@ -252,6 +254,13 @@ export function AssessmentHistoryView({
                 ? 'تتبع التغير الزمني في الوزن، مؤشر كتلة الجسم (BMI)، والاحتياجات اليومية (يُحفظ محلياً في هذا المتصفح فقط — يُنصح بتصدير نسخة احتياطية JSON دورياً)'
                 : 'Track trajectories in weight, BMI, and caloric requirements over time (stored locally in this browser only — export JSON backups regularly)'}
             </p>
+            {!storagePersistent && (
+              <p role="alert" className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">
+                {isAr
+                  ? 'تحذير: التخزين الدائم غير متاح حالياً. التغييرات موجودة في ذاكرة الجلسة فقط وقد تضيع عند إعادة تحميل الصفحة أو إغلاقها. صدّر نسخة JSON الآن.'
+                  : 'Warning: Persistent storage is unavailable. Changes are held in session memory and may be lost on reload or close. Export a JSON backup now.'}
+              </p>
+            )}
           </div>
         </div>
 
