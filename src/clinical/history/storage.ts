@@ -182,7 +182,7 @@ function isValidAssessmentRecord(item: unknown): item is PatientAssessmentRecord
   const record = item as Partial<PatientAssessmentRecord>;
   const finite = (value: unknown, min: number, max: number) =>
     typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
-  const text = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
+  const text = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
   const optionalFinite = (value: unknown, min: number, max: number) =>
     value === undefined || finite(value, min, max);
 
