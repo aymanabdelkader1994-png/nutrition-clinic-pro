@@ -47,7 +47,7 @@ import {
 } from '../../clinical/recall/recall-engine';
 
 import { getFoodItemById } from '../../clinical/food/food-database';
-import { formatLocalCalendarDate } from '../../clinical/calendar';
+import { formatLocalCalendarDate, addCalendarDays } from '../../clinical/calendar';
 import { FoodEntryModal } from './FoodEntryModal';
 
 interface RecallWorkbenchProps {
@@ -103,12 +103,10 @@ export function RecallWorkbench({
     const currentDays = [...session.days];
     if (newTarget > currentDays.length) {
       // Add missing days
-      const lastDate = new Date(currentDays[currentDays.length - 1].date);
+      const lastDate = currentDays[currentDays.length - 1].date;
       const baseLen = currentDays.length;
       for (let i = baseLen + 1; i <= newTarget; i++) {
-        const nextDate = new Date(lastDate);
-        nextDate.setDate(lastDate.getDate() + (i - baseLen));
-        const dateStr = nextDate.toISOString().split('T')[0];
+        const dateStr = addCalendarDays(lastDate, i - baseLen);
 
         currentDays.push({
           id: `day_${i}_${Date.now()}`,
