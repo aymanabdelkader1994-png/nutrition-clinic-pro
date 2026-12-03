@@ -146,6 +146,46 @@ export function exportAssessmentsJson(): string {
 }
 
 /**
+ * Validates the complete minimum clinical record before accepting imported data.
+ * This intentionally rejects incomplete or non-finite clinical values rather than
+ * silently coercing missing values to zero.
+ */
+function isValidAssessmentRecord(item: unknown): item is PatientAssessmentRecord {
+  if (!item || typeof item !== 'object') return false;
+  const record = item as Partial<PatientAssessmentRecord>;
+  const finite = (value: unknown, min: number, max: number) =>
+    typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
+  const text = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
+  const optionalFinite = (value: unknown, min: number, max: number) =>
+    value === undefined || finite(value, min, max);
+
+  if (!text(record.id) || !text(record.patientName) || !text(record.timestamp) || !text(record.visitDate)) return false;
+  if (!Number.isFinite(Date.parse(record.timestamp)) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(record.visitDate)) return false;
+  if (record.patientIdOrMrn !== undefined && typeof record.patientIdOrMrn !== 'string') return false;
+  if (record.notes !== undefined && typeof record.notes !== 'string') return false;
+
+  const input = record.inputs;
+  if (!input || !['male', 'female'].includes(input.sex)) return false;
+  if (!finite(input.ageYears, 0, 120) || !finite(input.heightCm, 30, 250) || !finite(input.weightKg, 1, 500)) return false;
+  if (typeof input.hasBodyFat !== 'boolean' || !text(input.activityLevel) || !text(input.stressCondition) || !text(input.selectedEquation)) return false;
+  if (!finite(input.adjustmentKcal, -10000, 10000) || !finite(input.carbsPercent, 0, 100) || !finite(input.proteinPercent, 0, 100) || !finite(input.fatPercent, 0, 100)) return false;
+  if (!optionalFinite(input.waistCm, 20, 300) || !optionalFinite(input.hipCm, 20, 300) || !optionalFinite(input.bodyFatPercent, 1, 75)) return false;
+
+  const anthropometrics = record.anthropometrics;
+  if (!anthropometrics || !finite(anthropometrics.bmi, 5, 100) || typeof anthropometrics.isPediatric !== 'boolean') return false;
+  if (!text(anthropometrics.bmiCategoryKey) || !text(anthropometrics.bmiCategoryAr) || !text(anthropometrics.bmiCategoryEn)) return false;
+  if (!optionalFinite(anthropometrics.ibwDevineKg, 1, 300) || !optionalFinite(anthropometrics.ibwHamwiKg, 1, 300) || !optionalFinite(anthropometrics.ibwRobinsonKg, 1, 300) || !optionalFinite(anthropometrics.abwKg, 1, 500) || !optionalFinite(anthropometrics.leanBodyMassKg, 1, 500) || !optionalFinite(anthropometrics.fatMassKg, 0, 500)) return false;
+
+  const energy = record.energy;
+  if (!energy || !text(energy.equationUsed) || !finite(energy.bmrKcal, 0, 20000) || !finite(energy.tdeeKcal, 0, 30000) || !finite(energy.targetKcal, 0, 30000) || !finite(energy.adjustmentKcal, -10000, 10000)) return false;
+
+  const macros = record.macronutrients;
+  if (!macros || !finite(macros.carbsGrams, 0, 2000) || !finite(macros.proteinGrams, 0, 2000) || !finite(macros.fatGrams, 0, 2000) || !finite(macros.carbsKcal, 0, 30000) || !finite(macros.proteinKcal, 0, 30000) || !finite(macros.fatKcal, 0, 30000) || !finite(macros.proteinPerKgActual, 0, 20)) return false;
+
+  return true;
+}
+
+/**
  * Imports assessments from JSON string with validation.
  */
 export function importAssessmentsJson(
@@ -171,14 +211,8 @@ export function importAssessmentsJson(
     const toAdd: PatientAssessmentRecord[] = [];
     for (let i = 0; i < candidateList.length; i++) {
       const item = candidateList[i];
-      if (
-        !item ||
-        typeof item !== 'object' ||
-        !item.inputs ||
-        typeof item.inputs.weightKg !== 'number' ||
-        typeof item.inputs.heightCm !== 'number'
-      ) {
-        errors.push(`Record #${i + 1} skipped: invalid clinical structure`);
+      if (!isValidAssessmentRecord(item)) {
+        errors.push(`Record #${i + 1} skipped: incomplete, malformed, or implausible clinical record`);
         continue;
       }
 
@@ -198,10 +232,18 @@ export function importAssessmentsJson(
     }
 
     const merged = [...toAdd, ...current];
-    if (isLocalStorageAvailable()) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-    }
+    // Keep the in-memory copy current even when browser storage is blocked/full.
+    // The warning makes it explicit that imported records may not survive reload.
     memoryFallback = merged;
+    if (isLocalStorageAvailable()) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      } catch {
+        errors.push('Import is available in this session only: browser storage could not be written. Export a backup before closing the page.');
+      }
+    } else {
+      errors.push('Import is available in this session only: browser storage is unavailable. Export a backup before closing the page.');
+    }
 
     return { importedCount: count, errors };
   } catch (err) {
