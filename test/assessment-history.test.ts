@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import {
   saveAssessment,
   getSavedAssessments,
+  isAssessmentStoragePersistent,
   getAssessmentById,
   deleteAssessment,
   clearAllAssessments,
@@ -85,6 +86,10 @@ function createMockAssessment(
 describe('Patient Assessment History & Progress Tracking', () => {
   beforeEach(() => {
     clearAllAssessments();
+  });
+
+  it('reports session-only persistence when browser storage is unavailable', () => {
+    assert.equal(isAssessmentStoragePersistent(), false);
   });
 
   it('saves and retrieves patient assessments correctly', () => {
