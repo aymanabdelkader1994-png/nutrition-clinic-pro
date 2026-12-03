@@ -558,7 +558,7 @@ export function createNewRecallSession(params: {
   const targetDays = validateRecallPeriodDays(params.targetDays || 1);
   let startDateUtc: Date;
   if (params.startDate !== undefined) {
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(params.startDate)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(params.startDate)) {
       throw new Error('Recall start date must use YYYY-MM-DD format.');
     }
     const [year, month, day] = params.startDate.split('-').map(Number);
