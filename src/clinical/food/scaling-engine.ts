@@ -148,12 +148,15 @@ export function calculatePortionNutrients(
     throw new RangeError(`Portion quantity multiplier must be greater than zero, received: ${quantityMultiplier}`);
   }
 
-  // Find target portion or fallback to default serving or first available portion
+  // An explicitly selected portion ID must resolve exactly. Falling back silently
+  // can scale the wrong serving and produce clinically misleading nutrient totals.
   let portion: FoodPortion | undefined;
-  if (portionId) {
+  if (portionId !== undefined) {
     portion = food.portions.find((p) => p.id === portionId);
-  }
-  if (!portion) {
+    if (!portion) {
+      throw new Error(`Selected portion "${portionId}" is not available for food "${food.nameEn}" (${food.id}).`);
+    }
+  } else {
     portion = food.portions.find((p) => p.isDefaultServing) || food.portions[0];
   }
 
