@@ -52,6 +52,7 @@ describe('Phase 3: 24-Hour Dietary Recall Engine Tests', () => {
       assert.throws(() => validateRecallPeriodDays(4), /Recall period must be 1, 2, or 3 days/);
       assert.throws(() => validateRecallPeriodDays(-1), /Recall period must be 1, 2, or 3 days/);
       assert.throws(() => validateRecallPeriodDays(NaN), /Recall period must be 1, 2, or 3 days/);
+      assert.throws(() => createNewRecallSession({ targetDays: 0 as any }), /Recall period must be 1, 2, or 3 days/);
     });
 
     it('creates recall calendar dates consistently across timezones and rejects invalid dates', () => {

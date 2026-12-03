@@ -555,7 +555,7 @@ export function createNewRecallSession(params: {
   startDate?: string; // YYYY-MM-DD
   patientId?: string;
 }): RecallSession {
-  const targetDays = validateRecallPeriodDays(params.targetDays || 1);
+  const targetDays = validateRecallPeriodDays(params.targetDays ?? 1);
   let startDateUtc: Date;
   if (params.startDate !== undefined) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(params.startDate)) {
