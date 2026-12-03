@@ -222,6 +222,18 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.deepEqual(getSavedAssessments().map((record) => record.id), ['import_valid']);
   });
 
+  it('rejects invalid imported activity enums and inconsistent macro percentages', () => {
+    const invalidActivity = createMockAssessment('bad_activity', '2026-08-01', 90.0);
+    (invalidActivity.inputs as any).activityLevel = 'superhuman';
+    const invalidMacros = createMockAssessment('bad_macros', '2026-08-02', 89.0);
+    invalidMacros.inputs.carbsPercent = 60;
+
+    const result = importAssessmentsJson(JSON.stringify([invalidActivity, invalidMacros]));
+    assert.equal(result.importedCount, 0);
+    assert.equal(result.errors.filter((message) => message.includes('skipped:')).length, 2);
+    assert.equal(getSavedAssessments().length, 0);
+  });
+
   it('rejects malformed calendar dates during import', () => {
     const invalidDate = createMockAssessment('bad_date', '2026-02-31', 90.0);
     const result = importAssessmentsJson(JSON.stringify([invalidDate]));
