@@ -50,6 +50,7 @@ import {
   PatientAssessmentRecord,
   saveAssessment,
   getSavedAssessments,
+  isAssessmentStoragePersistent,
   formatLocalCalendarDate,
 } from './clinical/index';
 import { RecallWorkbench } from './components/recall/RecallWorkbench';
@@ -351,10 +352,15 @@ export default function App() {
     setSaveModalOpen(false);
     setHistoryRefreshTrigger((v) => v + 1);
     setSavedCount(getSavedAssessments().length);
+    const isPersisted = isAssessmentStoragePersistent();
     setLoadedNotification(
-      isAr
-        ? `تم حفظ فحص (${newRecord.patientName}) في سجل المتابعة بنجاح`
-        : `Assessment for ${newRecord.patientName} saved to history successfully`
+      isPersisted
+        ? (isAr
+            ? `تم حفظ فحص (${newRecord.patientName}) في سجل المتابعة بنجاح`
+            : `Assessment for ${newRecord.patientName} saved to history successfully`)
+        : (isAr
+            ? `تم حفظ الفحص مؤقتاً لهذه الجلسة فقط؛ التخزين الدائم غير متاح. صدّر نسخة JSON قبل إغلاق الصفحة.`
+            : `Assessment saved for this session only; persistent storage is unavailable. Export a JSON backup before closing the page.`)
     );
     setTimeout(() => setLoadedNotification(null), 4000);
   };
