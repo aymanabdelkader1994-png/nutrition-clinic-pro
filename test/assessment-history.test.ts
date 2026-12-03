@@ -359,6 +359,11 @@ describe('Patient Assessment History & Progress Tracking', () => {
     pediatric.anthropometrics.isPediatric = true;
     delete pediatric.energy;
     delete pediatric.macronutrients;
+    delete pediatric.anthropometrics.ibwDevineKg;
+    delete pediatric.anthropometrics.ibwHamwiKg;
+    delete pediatric.anthropometrics.ibwRobinsonKg;
+    delete pediatric.anthropometrics.abwKg;
+    delete pediatric.anthropometrics.isAdjustedWeightNeeded;
     saveAssessment(pediatric);
     const saved = getSavedAssessments();
     assert.equal(saved.length, 1);
@@ -376,6 +381,17 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.equal(imported.importedCount, 1);
     assert.equal(getSavedAssessments()[0].energy, undefined);
     assert.equal(getSavedAssessments()[0].macronutrients, undefined);
+  });
+
+  it('rejects pediatric imports that contain adult IBW or adjusted-weight calculations', () => {
+    const pediatricWithAdultIBW = createMockAssessment('pediatric_with_adult_ibw', '2026-11-04', 45, 150);
+    pediatricWithAdultIBW.inputs.ageYears = 12;
+    pediatricWithAdultIBW.anthropometrics.isPediatric = true;
+    delete pediatricWithAdultIBW.energy;
+    delete pediatricWithAdultIBW.macronutrients;
+    const result = importAssessmentsJson(JSON.stringify({ records: [pediatricWithAdultIBW] }));
+    assert.equal(result.importedCount, 0);
+    assert.equal(result.errors.length, 1);
   });
 
   it('continues rejecting adult assessments that omit required energy or macronutrients', () => {

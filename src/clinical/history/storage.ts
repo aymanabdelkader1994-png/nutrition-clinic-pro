@@ -273,6 +273,11 @@ function isValidAssessmentRecord(item: unknown): item is PatientAssessmentRecord
   const expectedBmi = input.weightKg / ((input.heightCm / 100) ** 2);
   if (Math.abs(anthropometrics.bmi - expectedBmi) > 0.2 || anthropometrics.isPediatric !== (input.ageYears < 19)) return false;
   if (!optionalFinite(anthropometrics.ibwDevineKg, 1, 300) || !optionalFinite(anthropometrics.ibwHamwiKg, 1, 300) || !optionalFinite(anthropometrics.ibwRobinsonKg, 1, 300) || !optionalFinite(anthropometrics.abwKg, 1, 500) || !optionalFinite(anthropometrics.leanBodyMassKg, 1, 500) || !optionalFinite(anthropometrics.fatMassKg, 0, 500)) return false;
+  if (!optionalFinite(anthropometrics.waistToHipRatio, 0.1, 5)) return false;
+  if (anthropometrics.isAdjustedWeightNeeded !== undefined && typeof anthropometrics.isAdjustedWeightNeeded !== 'boolean') return false;
+  if (anthropometrics.whrRiskAr !== undefined && typeof anthropometrics.whrRiskAr !== 'string') return false;
+  if (anthropometrics.whrRiskEn !== undefined && !['low', 'moderate', 'high'].includes(anthropometrics.whrRiskEn)) return false;
+  if (anthropometrics.isPediatric && [anthropometrics.ibwDevineKg, anthropometrics.ibwHamwiKg, anthropometrics.ibwRobinsonKg, anthropometrics.abwKg, anthropometrics.isAdjustedWeightNeeded, anthropometrics.waistToHipRatio, anthropometrics.whrRiskAr, anthropometrics.whrRiskEn].some((value) => value !== undefined)) return false;
 
   const energy = record.energy;
   const macros = record.macronutrients;
