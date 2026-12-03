@@ -11,6 +11,15 @@ const STORAGE_KEY = 'ncp_patient_assessments_v1';
 let memoryFallback: PatientAssessmentRecord[] = [];
 let memoryFallbackActive = false;
 
+function getLocalStorage(): Storage | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    return window.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function isLocalStorageAvailable(): boolean {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return false;
@@ -35,11 +44,13 @@ export function isAssessmentStoragePersistent(): boolean {
  * Retrieves all saved patient assessment records.
  */
 export function getSavedAssessments(): PatientAssessmentRecord[] {
-  if (memoryFallbackActive || !isLocalStorageAvailable()) {
-    return [...memoryFallback];
-  }
+  if (memoryFallbackActive) return [...memoryFallback];
+  const storage = getLocalStorage();
+  if (!storage) return [...memoryFallback];
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    // Reads must not depend on write availability: a full quota can block setItem
+    // while existing records remain perfectly readable.
+    const raw = storage.getItem(STORAGE_KEY);
     if (!raw) {
       memoryFallback = [];
       return [];
@@ -86,9 +97,10 @@ export function saveAssessment(
     updatedList = [finalRecord, ...current];
   }
 
-  if (isLocalStorageAvailable()) {
+  const storage = getLocalStorage();
+  if (storage) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedList));
+      storage.setItem(STORAGE_KEY, JSON.stringify(updatedList));
       memoryFallback = updatedList;
       memoryFallbackActive = false;
     } catch (err) {
@@ -120,9 +132,10 @@ export function deleteAssessment(id: string): boolean {
   const filtered = current.filter((r) => r.id !== id);
   if (filtered.length === current.length) return false;
 
-  if (isLocalStorageAvailable()) {
+  const storage = getLocalStorage();
+  if (storage) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+      storage.setItem(STORAGE_KEY, JSON.stringify(filtered));
       memoryFallback = filtered;
       memoryFallbackActive = false;
     } catch (err) {
@@ -141,9 +154,10 @@ export function deleteAssessment(id: string): boolean {
  * Clears all assessments.
  */
 export function clearAllAssessments(): void {
-  if (isLocalStorageAvailable()) {
+  const storage = getLocalStorage();
+  if (storage) {
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      storage.removeItem(STORAGE_KEY);
       memoryFallbackActive = false;
     } catch (err) {
       console.error('Failed to clear localStorage assessments:', err);
@@ -277,9 +291,10 @@ export function importAssessmentsJson(
     // Keep the in-memory copy current even when browser storage is blocked/full.
     // The warning makes it explicit that imported records may not survive reload.
     memoryFallback = merged;
-    if (isLocalStorageAvailable()) {
+    const storage = getLocalStorage();
+    if (storage) {
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        storage.setItem(STORAGE_KEY, JSON.stringify(merged));
         memoryFallbackActive = false;
       } catch {
         memoryFallbackActive = true;
