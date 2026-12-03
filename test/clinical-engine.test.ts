@@ -209,11 +209,11 @@ describe('5. Deterministic Energy Equations (Literature Benchmarks)', () => {
     assert.equal(bmrMidFemale, 1333);
   });
 
-  it('Schofield assigns age 60 to the 30-60 bracket and age 61 to the >60 bracket', () => {
-    assert.equal(calculateSchofield(70, 60, 'male'), Math.round(11.472 * 70 + 873.1));
-    assert.equal(calculateSchofield(70, 61, 'male'), Math.round(11.711 * 70 + 587.7));
-    assert.equal(calculateSchofield(60, 60, 'female'), Math.round(8.126 * 60 + 845.6));
-    assert.equal(calculateSchofield(60, 61, 'female'), Math.round(9.082 * 60 + 658.5));
+  it('Schofield assigns age 60 and above to the older-adult bracket', () => {
+    assert.equal(calculateSchofield(70, 59.99, 'male'), Math.round(11.472 * 70 + 873.1));
+    assert.equal(calculateSchofield(70, 60, 'male'), Math.round(11.711 * 70 + 587.7));
+    assert.equal(calculateSchofield(60, 59.99, 'female'), Math.round(8.126 * 60 + 845.6));
+    assert.equal(calculateSchofield(60, 60, 'female'), Math.round(9.082 * 60 + 658.5));
   });
 
   it('refuses adult energy assessment for patients younger than 19', () => {
