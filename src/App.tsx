@@ -40,7 +40,7 @@ import { runCompleteEnergyAssessment, SCIENTIFIC_CITATIONS, ACTIVITY_LEVELS, STR
 import { calculateMacronutrientTargets, DIETARY_APPROACH_PRESETS, type DietaryApproachPresetId } from './clinical/macronutrients';
 import type { PatientAssessmentRecord } from './clinical/history/types';
 import { saveAssessment, getSavedAssessments, isAssessmentStoragePersistent } from './clinical/history/storage';
-import { formatLocalCalendarDate } from './clinical/planner/planner-engine';
+import { formatLocalCalendarDate } from './clinical/calendar';
 const RecallWorkbench = lazy(() => import('./components/recall/RecallWorkbench').then((module) => ({ default: module.RecallWorkbench })));
 const MealPlannerWorkbench = lazy(() => import('./components/planner/MealPlannerWorkbench').then((module) => ({ default: module.MealPlannerWorkbench })));
 const AssessmentHistoryView = lazy(() => import('./components/history/AssessmentHistoryView').then((module) => ({ default: module.AssessmentHistoryView })));

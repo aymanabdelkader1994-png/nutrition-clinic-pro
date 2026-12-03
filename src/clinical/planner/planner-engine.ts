@@ -13,6 +13,8 @@ import {
   roundToPrecision,
 } from '../food/scaling-engine';
 import { getFoodItemById, STANDARD_FOOD_DATABASE } from '../food/food-database';
+import { formatLocalCalendarDate } from '../calendar';
+export { formatLocalCalendarDate } from '../calendar';
 import {
   aggregateRecallEntries,
   resolveRecallEntry,
@@ -55,16 +57,6 @@ function cloneFoodRecord(food: FoodItemRecord): FoodItemRecord {
   };
 }
 
-/**
- * Formats a Date into a YYYY-MM-DD calendar date using the runtime's local timezone
- * rather than UTC, avoiding off-by-one day shifts around midnight.
- */
-export function formatLocalCalendarDate(date: Date = new Date()): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
 
 /**
  * Resolves the underlying FoodItemRecord for a MealPlanItem.

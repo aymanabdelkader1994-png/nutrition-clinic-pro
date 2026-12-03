@@ -47,7 +47,7 @@ import {
 } from '../../clinical/recall/recall-engine';
 
 import { getFoodItemById } from '../../clinical/food/food-database';
-import { formatLocalCalendarDate } from '../../clinical/planner';
+import { formatLocalCalendarDate } from '../../clinical/calendar';
 import { FoodEntryModal } from './FoodEntryModal';
 
 interface RecallWorkbenchProps {
