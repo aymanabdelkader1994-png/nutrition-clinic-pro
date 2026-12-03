@@ -390,6 +390,15 @@ describe('8. Arabic Text Normalization & Bilingual Search', () => {
     assert.equal(normalizeArabicText('جوافة طازجة'), 'جوافه طازجه');
   });
 
+  it('normalizes punctuation and Persian Arabic letter variants consistently', () => {
+    assert.equal(normalizeArabicText('فُول، مدمس؟'), 'فول مدمس');
+    assert.equal(normalizeArabicText('كباب کباب ی'), 'كباب كباب ي');
+    assert.equal(normalizeEnglishText('low-fat / Greek yogurt!'), 'low fat greek yogurt');
+    const all = getAllFoodItems();
+    const punctuationQuery = searchFoodItems(all, 'فُول،');
+    assert.ok(punctuationQuery.some((food) => food.id === 'food_ful_medames_cooked_plain'));
+  });
+
   it('performs robust search matching normalized terms in English and Arabic', () => {
     const all = getAllFoodItems();
     const resultsRiceAr = searchFoodItems(all, 'ارز');

@@ -681,12 +681,14 @@ export function normalizeArabicText(text: string): string {
       .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
       // Normalize Alef variations
       .replace(/[أإآٱ]/g, 'ا')
-      // Normalize Taa Marbuta
+      // Normalize Taa Marbuta and Alef Maksura
       .replace(/ة/g, 'ه')
-      // Normalize Alef Maksura to Yaa
       .replace(/ى/g, 'ي')
-      // Normalize Persian/Urdu kaf/gaf/yeh if any
-      .replace(/ك/g, 'ك')
+      // Normalize Persian Kaf/Yeh variants commonly mixed into Arabic input
+      .replace(/ک/g, 'ك')
+      .replace(/ی/g, 'ي')
+      // Treat punctuation and symbols as word separators
+      .replace(/[\p{P}\p{S}]+/gu, ' ')
       // Normalize extra whitespace
       .replace(/\s+/g, ' ')
       .trim()
@@ -707,6 +709,7 @@ export function normalizeEnglishText(text: string): string {
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
+    .replace(/[\p{P}\p{S}]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
