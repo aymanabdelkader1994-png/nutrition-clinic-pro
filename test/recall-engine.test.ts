@@ -88,6 +88,12 @@ describe('Phase 3: 24-Hour Dietary Recall Engine Tests', () => {
       assert.throws(() => createNewRecallSession({ targetDays: 1, startDate: '03/09/2026' }), /YYYY-MM-DD/);
     });
 
+    it('rejects an explicitly selected portion ID that does not belong to the food', () => {
+      const food = getFoodItemById('food_bread_baladi_baked');
+      assert.ok(food);
+      assert.throws(() => resolveRecallEntry({ food, selectedPortionId: 'missing_portion_id', quantity: 1 }), /Unknown portion ID/);
+    });
+
     it('validates strictly positive, finite numbers for intake quantities', () => {
       assert.equal(validateIntakeQuantity(1.5), 1.5);
       assert.equal(validateIntakeQuantity(100), 100);
