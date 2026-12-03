@@ -583,6 +583,9 @@ export function runCompleteEnergyAssessment(params: {
   const primaryRecommended: EnergyEquationId = preferredEquation ?? 'mifflin_st_jeor';
 
   const primaryObj = results[primaryRecommended]!;
+  if (primaryObj.bmrKcal === null || primaryObj.tdeeKcal === null) {
+    throw new Error(`Selected energy equation "${primaryRecommended}" did not return valid energy values.`);
+  }
   const recommendedBmr = primaryObj.bmrKcal;
   const recommendedTdee = primaryObj.tdeeKcal;
   const targetKcal = recommendedTdee + adjustmentKcal;
