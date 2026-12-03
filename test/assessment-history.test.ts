@@ -18,6 +18,7 @@ import {
   calculateProgressTrends,
   sortAssessmentsChronologically,
   getDistinctPatients,
+  getDistinctPatientOptions,
 } from '../src/clinical/history/index';
 import { PatientAssessmentRecord } from '../src/clinical/history/types';
 
@@ -210,6 +211,26 @@ describe('Patient Assessment History & Progress Tracking', () => {
     const betaTrends = calculateProgressTrends(getSavedAssessments(), 'Patient Beta');
     assert.equal(betaTrends.points.length, 1);
     assert.equal(betaTrends.stats?.weightDeltaKg, 0);
+  });
+
+  it('separates patients with identical names when their MRNs differ', () => {
+    const patientA1 = createMockAssessment('mrn_a_1', '2026-08-01', 100.0, 175, 2100, 'Mohamed Ali');
+    const patientA2 = createMockAssessment('mrn_a_2', '2026-09-01', 95.0, 175, 2050, 'Mohamed Ali');
+    const patientB = createMockAssessment('mrn_b_1', '2026-08-15', 70.0, 175, 1800, 'Mohamed Ali');
+    patientA1.patientIdOrMrn = 'MRN-A';
+    patientA2.patientIdOrMrn = 'MRN-A';
+    patientB.patientIdOrMrn = 'MRN-B';
+    const records = [patientA1, patientA2, patientB];
+
+    const options = getDistinctPatientOptions(records);
+    assert.equal(options.length, 2);
+    const optionA = options.find((option) => option.value === 'mrn:mrn-a');
+    const optionB = options.find((option) => option.value === 'mrn:mrn-b');
+    assert.ok(optionA);
+    assert.ok(optionB);
+    assert.match(optionA.label, /MRN-A/);
+    assert.equal(calculateProgressTrends(records, optionA.value).points.length, 2);
+    assert.equal(calculateProgressTrends(records, optionB.value).points.length, 1);
   });
 
   it('exports and imports JSON safely', () => {
