@@ -65,7 +65,7 @@ export function getSavedAssessments(): PatientAssessmentRecord[] {
   try {
     // Reads must not depend on write availability: a full quota can block setItem
     // while existing records remain perfectly readable.
-    const raw = storage.getItem(STORAGE_KEY);
+    raw = storage.getItem(STORAGE_KEY);
     if (!raw) {
       memoryFallback = [];
       return [];
