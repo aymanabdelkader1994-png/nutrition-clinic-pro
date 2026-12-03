@@ -1770,6 +1770,44 @@ describe('17. REM-05 Priority A.1: Egyptian Bread Nutritional Data Validation', 
       assert.equal(results[0].id, expectedId, `Expected ${expectedId} top result for "${q}", got ${results[0].id}`);
     }
   });
+ 
+  it('scales total and added sugars only from explicit source values and preserves unknowns as null', () => {
+    const bread = getFoodItemById('food_bread_baladi_baked')!;
+    const sourcedFood = {
+      ...bread,
+      id: 'synthetic_sugar_assay',
+      nutrients100g: { ...bread.nutrients100g, totalSugarsG: 8, addedSugarsG: 3 },
+    };
+    const scaled = scaleNutrientProfile(sourcedFood.nutrients100g, 50);
+    assert.equal(scaled.totalSugarsG, 4);
+    assert.equal(scaled.addedSugarsG, 1.5);
+
+    const unsourced = scaleNutrientProfile(bread.nutrients100g, 50);
+    assert.equal(unsourced.totalSugarsG, null);
+    assert.equal(unsourced.addedSugarsG, null);
+
+    const recallEntry = resolveRecallEntry({ food: sourcedFood, quantity: 50, selectedPortionId: 'grams' });
+    const summary = aggregateRecallEntries([recallEntry]);
+    assert.equal(summary.totalSugarsG.completeTotal, 4);
+    assert.equal(summary.addedSugarsG.completeTotal, 1.5);
+    assert.equal(summary.addedSugarsG.isComplete, true);
+  });
+
+  it('does not infer added sugars from total sugars or treat missing sugar assays as zero', () => {
+    const bread = getFoodItemById('food_bread_baladi_baked')!;
+    const totalOnlyFood = {
+      ...bread,
+      id: 'synthetic_total_sugar_only',
+      nutrients100g: { ...bread.nutrients100g, totalSugarsG: 6, addedSugarsG: null },
+    };
+    const entry = resolveRecallEntry({ food: totalOnlyFood, quantity: 100, selectedPortionId: 'grams' });
+    const summary = aggregateRecallEntries([entry]);
+    assert.equal(summary.totalSugarsG.completeTotal, 6);
+    assert.equal(summary.addedSugarsG.observedTotal, null);
+    assert.equal(summary.addedSugarsG.completeTotal, null);
+    assert.equal(summary.addedSugarsG.isComplete, false);
+  });
+
 });
 
 
