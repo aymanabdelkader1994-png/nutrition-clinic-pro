@@ -291,6 +291,17 @@ describe('6. Deterministic Portion Scaling & Rounding', () => {
     assert.equal(scaled.fiberG, 1.68);
   });
 
+  it('throws instead of silently substituting a default when an explicit portion ID is unknown', () => {
+    const rice = getFoodItemById('food_rice_white_cooked')!;
+    assert.throws(
+      () => calculatePortionNutrients(rice, 'missing_portion_id'),
+      /Selected portion "missing_portion_id" is not available/
+    );
+    // Omitting the portion ID still intentionally selects the documented default.
+    const defaultScaled = calculatePortionNutrients(rice);
+    assert.ok(defaultScaled.netWeightG > 0);
+  });
+
   it('scales with quantity multipliers correctly', () => {
     const rice = getFoodItemById('food_rice_white_cooked')!;
     const scaled2x = calculatePortionNutrients(rice, 'portion_rice_cooked_third_cup', 2);
