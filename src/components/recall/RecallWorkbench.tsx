@@ -79,6 +79,7 @@ export function RecallWorkbench({
 
   // Active day index (0, 1, or 2)
   const [activeDayIdx, setActiveDayIdx] = useState<number>(0);
+  const [showSugarMetrics, setShowSugarMetrics] = useState<boolean>(false);
   const [confirmReset, setConfirmReset] = useState<boolean>(false);
 
   // Modal State for adding food
@@ -781,6 +782,11 @@ export function RecallWorkbench({
                 )}
               </div>
 
+              <label className="mt-3 inline-flex items-center gap-2 text-[11px] font-medium text-slate-600">
+                <input type="checkbox" checked={showSugarMetrics} onChange={(e) => setShowSugarMetrics(e.target.checked)} className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+                {isAr ? 'تفعيل متابعة السكريات (اختياري)' : 'Enable sugar tracking (optional)'}
+              </label>
+
               {/* Nutrients Grid */}
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
@@ -1006,6 +1012,27 @@ export function RecallWorkbench({
                   </div>
                 </div>
               </div>
+              {showSugarMetrics && (
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  {([
+                    ['addedSugarsG', isAr ? 'السكريات المضافة' : 'Added Sugars'],
+                    ['totalSugarsG', isAr ? 'إجمالي السكريات' : 'Total Sugars'],
+                  ] as const).map(([key, label]) => {
+                    const metric = activeDaySummary[key];
+                    return (
+                      <div key={key} className="rounded-xl border border-slate-200 bg-white p-3">
+                        <div className="flex items-center justify-between text-[10px] font-medium text-slate-500">
+                          <span>{label}</span>
+                          {activeDaySummary.totalEntriesCount > 0 && !metric.isComplete && (
+                            <span className="font-bold text-amber-600">{metric.observedTotal === null ? (isAr ? 'غير متوفر' : 'Unavailable') : (isAr ? 'جزئي' : 'Partial')}</span>
+                          )}
+                        </div>
+                        <div className="mt-1 text-lg font-bold text-slate-900">{metric.observedTotal === null ? '—' : `${metric.observedTotal} g`}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
         </div>
