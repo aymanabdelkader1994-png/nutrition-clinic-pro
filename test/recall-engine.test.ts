@@ -91,7 +91,7 @@ describe('Phase 3: 24-Hour Dietary Recall Engine Tests', () => {
     it('rejects an explicitly selected portion ID that does not belong to the food', () => {
       const food = getFoodItemById('food_bread_baladi_baked');
       assert.ok(food);
-      assert.throws(() => resolveRecallEntry({ food, selectedPortionId: 'missing_portion_id', quantity: 1 }), /Selected portion .* is not available/);
+      assert.throws(() => resolveRecallEntry({ food, selectedPortionId: 'missing_portion_id', quantity: 1 }), /Portion with ID .* not found/);
     });
 
     it('validates strictly positive, finite numbers for intake quantities', () => {
