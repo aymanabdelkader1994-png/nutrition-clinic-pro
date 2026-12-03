@@ -77,9 +77,7 @@ export function getDistinctPatientOptions(records: PatientAssessmentRecord[]): D
     const name = record.patientName?.trim();
     if (!name) continue;
     const mrn = record.patientIdOrMrn?.trim();
-    const value = mrn
-      ? `mrn:${mrn.toLocaleLowerCase()}`
-      : `name:${name.replace(/\s+/g, ' ').toLocaleLowerCase()}`;
+    const value = record.patientId ? `patient:${record.patientId}` : mrn ? `mrn:${mrn.toLocaleLowerCase()}` : `legacy:${record.id}`;
     if (!options.has(value)) {
       options.set(value, { value, label: mrn ? `${name} — ${mrn}` : name });
     }
@@ -100,7 +98,10 @@ export function calculateProgressTrends(
   let filtered = records;
   if (selectedPatient && selectedPatient.trim() && selectedPatient !== 'all') {
     const selection = selectedPatient.trim();
-    if (selection.startsWith('mrn:')) {
+    if (selection.startsWith('patient:')) {
+      const targetId = selection.slice(8);
+      filtered = records.filter((record) => record.patientId === targetId);
+    } else if (selection.startsWith('mrn:')) {
       const targetMrn = selection.slice(4).toLocaleLowerCase();
       filtered = records.filter((r) => (r.patientIdOrMrn ?? '').trim().toLocaleLowerCase() === targetMrn);
     } else if (selection.startsWith('name:')) {

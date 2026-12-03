@@ -77,6 +77,7 @@ export default function App() {
   const [saveModalOpen, setSaveModalOpen] = useState(false);
   const [patientNameInput, setPatientNameInput] = useState('');
   const [patientMrnInput, setPatientMrnInput] = useState('');
+  const [patientIdInput, setPatientIdInput] = useState('');
   const [visitDateInput, setVisitDateInput] = useState(() => formatLocalCalendarDate());
   const [visitNotesInput, setVisitNotesInput] = useState('');
   const [loadedNotification, setLoadedNotification] = useState<string | null>(null);
@@ -253,6 +254,9 @@ export default function App() {
 
   // Load a saved assessment directly into the calculator inputs
   const handleLoadAssessment = (record: PatientAssessmentRecord) => {
+    setPatientIdInput(record.patientId ?? '');
+    setPatientNameInput(record.patientName);
+    setPatientMrnInput(record.patientIdOrMrn ?? '');
     setSex(record.inputs.sex);
     setAge(record.inputs.ageYears);
     setHeightCm(record.inputs.heightCm);
@@ -289,6 +293,7 @@ export default function App() {
     const patientName = patientNameInput.trim() || (isAr ? 'مريض العيادة' : 'Clinic Patient');
     const newRecord = saveAssessment({
       patientName,
+      patientId: patientIdInput || undefined,
       patientIdOrMrn: patientMrnInput.trim() || undefined,
       visitDate: visitDateInput || formatLocalCalendarDate(),
       notes: visitNotesInput.trim() || undefined,
@@ -1753,7 +1758,7 @@ export default function App() {
                   type="text"
                   placeholder={isAr ? 'مثال: سارة أحمد' : 'e.g., Sarah Jenkins'}
                   value={patientNameInput}
-                  onChange={(e) => setPatientNameInput(e.target.value)}
+                  onChange={(e) => { setPatientNameInput(e.target.value); setPatientIdInput(''); }}
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
@@ -1767,7 +1772,7 @@ export default function App() {
                     type="text"
                     placeholder="MRN-2026-001"
                     value={patientMrnInput}
-                    onChange={(e) => setPatientMrnInput(e.target.value)}
+                    onChange={(e) => { setPatientMrnInput(e.target.value); setPatientIdInput(''); }}
                     className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>

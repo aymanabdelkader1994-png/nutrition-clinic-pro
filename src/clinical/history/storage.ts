@@ -20,6 +20,19 @@ function getLocalStorage(): Storage | null {
   }
 }
 
+function normalizeMrn(value?: string): string {
+  return (value ?? '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+}
+
+function createPatientId(): string {
+  return `patient_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function patientIdForLegacyRecord(record: Pick<PatientAssessmentRecord, 'id' | 'patientIdOrMrn'>): string {
+  const mrn = normalizeMrn(record.patientIdOrMrn);
+  return mrn ? `patient_mrn:${mrn}` : `patient_legacy:${record.id}`;
+}
+
 function isLocalStorageAvailable(): boolean {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return false;
@@ -57,8 +70,17 @@ export function getSavedAssessments(): PatientAssessmentRecord[] {
     }
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) throw new Error('Stored assessment data is not an array');
-    memoryFallback = parsed;
-    return parsed;
+    const migrated = parsed.map((record: PatientAssessmentRecord) =>
+      record && typeof record === 'object' && !record.patientId
+        ? { ...record, patientId: patientIdForLegacyRecord(record) }
+        : record
+    );
+    memoryFallback = migrated;
+    if (migrated.some((record: PatientAssessmentRecord, index: number) => record?.patientId !== parsed[index]?.patientId)) {
+      try { storage.setItem(STORAGE_KEY, JSON.stringify(migrated)); }
+      catch { memoryFallbackActive = true; }
+    }
+    return migrated;
   } catch (err) {
     console.error('Failed to read assessments from localStorage:', err);
     memoryFallbackActive = true;
@@ -80,8 +102,16 @@ export function saveAssessment(
     record.id || `asmt_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
   const timestamp = record.timestamp || new Date().toISOString();
 
+  const existingRecord = current.find((item) => item.id === id);
+  const normalizedMrn = normalizeMrn(record.patientIdOrMrn);
+  const matchingMrnRecord = normalizedMrn
+    ? current.find((item) => normalizeMrn(item.patientIdOrMrn) === normalizedMrn)
+    : undefined;
+  const patientId = record.patientId || existingRecord?.patientId || matchingMrnRecord?.patientId || (normalizedMrn ? `patient_mrn:${normalizedMrn}` : createPatientId());
+
   const finalRecord: PatientAssessmentRecord = {
     ...record,
+    patientId,
     id,
     timestamp,
     patientName: record.patientName?.trim() || 'Patient',
@@ -280,8 +310,13 @@ export function importAssessmentsJson(
         ? item.id
         : `asmt_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
+      const normalizedMrn = normalizeMrn(item.patientIdOrMrn);
+      const matchingPatient = normalizedMrn
+        ? [...toAdd, ...current].find((record) => normalizeMrn(record.patientIdOrMrn) === normalizedMrn)
+        : undefined;
       toAdd.push({
         ...item,
+        patientId: item.patientId || matchingPatient?.patientId || (normalizedMrn ? `patient_mrn:${normalizedMrn}` : createPatientId()),
         id,
         patientName: item.patientName || 'Imported Patient',
         timestamp: item.timestamp || new Date().toISOString(),

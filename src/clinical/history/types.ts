@@ -8,6 +8,8 @@ import { BiologicalSex, ActivityLevel, ClinicalStressCondition, EnergyEquationId
 export interface PatientAssessmentRecord {
   id: string;
   patientName: string;
+  /** Stable internal identity; MRN remains optional. */
+  patientId?: string;
   patientIdOrMrn?: string;
   timestamp: string; // ISO 8601 string, e.g. "2026-11-09T13:48:00.000Z"
   visitDate: string; // Formatted YYYY-MM-DD
