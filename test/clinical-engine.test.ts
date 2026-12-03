@@ -209,6 +209,27 @@ describe('5. Deterministic Energy Equations (Literature Benchmarks)', () => {
     assert.equal(bmrMidFemale, 1333);
   });
 
+  it('Schofield assigns age 60 to the 30-60 bracket and age 61 to the >60 bracket', () => {
+    assert.equal(calculateSchofield(70, 60, 'male'), Math.round(11.472 * 70 + 873.1));
+    assert.equal(calculateSchofield(70, 61, 'male'), Math.round(11.711 * 70 + 587.7));
+    assert.equal(calculateSchofield(60, 60, 'female'), Math.round(8.126 * 60 + 845.6));
+    assert.equal(calculateSchofield(60, 61, 'female'), Math.round(9.082 * 60 + 658.5));
+  });
+
+  it('refuses adult energy assessment for patients younger than 19', () => {
+    assert.throws(
+      () => runCompleteEnergyAssessment({
+        actualWeightKg: 55,
+        heightCm: 160,
+        ageYears: 18.99,
+        sex: 'female',
+        activityLevel: 'moderately_active',
+        adjustmentKcal: -500,
+      }),
+      /Adult energy assessment is not applicable below 19 years/
+    );
+  });
+
   it('WHO/FAO/UNU (2004) computes age-tiered energy requirements', () => {
     // Male 25 y (18-30 y), 70 kg: 15.3 * 70 + 679 = 1071 + 679 = 1750 kcal
     const bmrMale = calculateWhoFaoUnu(70, 25, 'male');
