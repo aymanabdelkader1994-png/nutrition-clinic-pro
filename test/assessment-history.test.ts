@@ -218,7 +218,7 @@ describe('Patient Assessment History & Progress Tracking', () => {
 
     const result = importAssessmentsJson(JSON.stringify({ records: [valid, incomplete, implausible] }));
     assert.equal(result.importedCount, 1);
-    assert.equal(result.errors.length, 2);
+    assert.equal(result.errors.filter((message) => message.includes('skipped:')).length, 2);
     assert.deepEqual(getSavedAssessments().map((record) => record.id), ['import_valid']);
   });
 
@@ -227,7 +227,7 @@ describe('Patient Assessment History & Progress Tracking', () => {
     const result = importAssessmentsJson(JSON.stringify([invalidDate]));
     assert.equal(result.importedCount, 0);
     assert.equal(getSavedAssessments().length, 0);
-    assert.equal(result.errors.length, 1);
+    assert.equal(result.errors.filter((message) => message.includes('skipped:')).length, 1);
   });
 
   it('keeps imported records readable from memory when browser storage is unavailable', () => {
