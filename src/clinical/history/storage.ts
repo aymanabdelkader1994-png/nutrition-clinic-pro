@@ -194,8 +194,13 @@ function isValidAssessmentRecord(item: unknown): item is PatientAssessmentRecord
   const input = record.inputs;
   if (!input || !['male', 'female'].includes(input.sex)) return false;
   if (!finite(input.ageYears, 0, 120) || !finite(input.heightCm, 30, 250) || !finite(input.weightKg, 1, 500)) return false;
-  if (typeof input.hasBodyFat !== 'boolean' || !text(input.activityLevel) || !text(input.stressCondition) || !text(input.selectedEquation)) return false;
+  const validActivityLevels = ['sedentary', 'lightly_active', 'moderately_active', 'very_active', 'extra_active'];
+  const validStressConditions = ['normal', 'minor_surgery', 'major_surgery', 'mild_infection', 'moderate_infection', 'severe_infection_sepsis', 'skeletal_trauma', 'head_trauma', 'burn_under_20_percent', 'burn_over_40_percent'];
+  const validEquations = ['mifflin_st_jeor', 'harris_benedict_revised', 'katch_mcardle', 'cunningham', 'schofield', 'who_fao_unu'];
+  if (typeof input.hasBodyFat !== 'boolean' || !validActivityLevels.includes(input.activityLevel) || !validStressConditions.includes(input.stressCondition) || !validEquations.includes(input.selectedEquation)) return false;
   if (!finite(input.adjustmentKcal, -10000, 10000) || !finite(input.carbsPercent, 0, 100) || !finite(input.proteinPercent, 0, 100) || !finite(input.fatPercent, 0, 100)) return false;
+  if (Math.abs(input.carbsPercent + input.proteinPercent + input.fatPercent - 100) > 0.01) return false;
+  if (input.selectedDietPreset !== undefined && typeof input.selectedDietPreset !== 'string') return false;
   if (!optionalFinite(input.waistCm, 20, 300) || !optionalFinite(input.hipCm, 20, 300) || !optionalFinite(input.bodyFatPercent, 1, 75)) return false;
 
   const anthropometrics = record.anthropometrics;
@@ -204,7 +209,7 @@ function isValidAssessmentRecord(item: unknown): item is PatientAssessmentRecord
   if (!optionalFinite(anthropometrics.ibwDevineKg, 1, 300) || !optionalFinite(anthropometrics.ibwHamwiKg, 1, 300) || !optionalFinite(anthropometrics.ibwRobinsonKg, 1, 300) || !optionalFinite(anthropometrics.abwKg, 1, 500) || !optionalFinite(anthropometrics.leanBodyMassKg, 1, 500) || !optionalFinite(anthropometrics.fatMassKg, 0, 500)) return false;
 
   const energy = record.energy;
-  if (!energy || !text(energy.equationUsed) || !finite(energy.bmrKcal, 0, 20000) || !finite(energy.tdeeKcal, 0, 30000) || !finite(energy.targetKcal, 0, 30000) || !finite(energy.adjustmentKcal, -10000, 10000)) return false;
+  if (!energy || !validEquations.includes(energy.equationUsed) || !finite(energy.bmrKcal, 0, 20000) || !finite(energy.tdeeKcal, 0, 30000) || !finite(energy.targetKcal, 0, 30000) || !finite(energy.adjustmentKcal, -10000, 10000)) return false;
 
   const macros = record.macronutrients;
   if (!macros || !finite(macros.carbsGrams, 0, 2000) || !finite(macros.proteinGrams, 0, 2000) || !finite(macros.fatGrams, 0, 2000) || !finite(macros.carbsKcal, 0, 30000) || !finite(macros.proteinKcal, 0, 30000) || !finite(macros.fatKcal, 0, 30000) || !finite(macros.proteinPerKgActual, 0, 20)) return false;
