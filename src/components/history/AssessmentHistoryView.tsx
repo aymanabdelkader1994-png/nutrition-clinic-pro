@@ -253,8 +253,8 @@ export function AssessmentHistoryView({
             </div>
             <p className="text-xs text-slate-500">
               {isAr
-                ? 'تتبع التغير الزمني في الوزن، مؤشر كتلة الجسم (BMI)، والاحتياجات اليومية (يُحفظ محلياً في هذا المتصفح فقط — يُنصح بتصدير نسخة احتياطية JSON دورياً)'
-                : 'Track trajectories in weight, BMI, and caloric requirements over time (stored locally in this browser only — export JSON backups regularly)'}
+                ? 'تتبع التغير الزمني في الوزن، مؤشر كتلة الجسم (BMI)، والاحتياجات اليومية. البيانات محفوظة في هذا المتصفح فقط وغير مشفرة على مستوى التطبيق؛ صدّر نسخة JSON دورياً وتجنب إدخال بيانات تعريفية على جهاز مشترك.'
+                : 'Track weight, BMI, and calorie trends. Data is stored only in this browser and is not application-encrypted; export JSON backups regularly and avoid identifiable records on shared devices.'}
             </p>
             {!storagePersistent && (
               <p role="alert" className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">
