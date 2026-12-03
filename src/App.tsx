@@ -34,25 +34,13 @@ import {
   CalendarDays,
 } from 'lucide-react';
 
-import {
-  BiologicalSex,
-  ActivityLevel,
-  ClinicalStressCondition,
-  EnergyEquationId,
-  DietaryApproachPresetId,
-  runCompleteAnthropometricAssessment,
-  runCompleteEnergyAssessment,
-  calculateMacronutrientTargets,
-  SCIENTIFIC_CITATIONS,
-  ACTIVITY_LEVELS,
-  STRESS_CONDITIONS,
-  DIETARY_APPROACH_PRESETS,
-  PatientAssessmentRecord,
-  saveAssessment,
-  getSavedAssessments,
-  isAssessmentStoragePersistent,
-  formatLocalCalendarDate,
-} from './clinical/index';
+import type { BiologicalSex, ActivityLevel, ClinicalStressCondition, EnergyEquationId, DietaryApproachPresetId } from './clinical/types';
+import { runCompleteAnthropometricAssessment } from './clinical/anthropometrics';
+import { runCompleteEnergyAssessment, SCIENTIFIC_CITATIONS, ACTIVITY_LEVELS, STRESS_CONDITIONS } from './clinical/energy';
+import { calculateMacronutrientTargets, DIETARY_APPROACH_PRESETS } from './clinical/macronutrients';
+import type { PatientAssessmentRecord } from './clinical/history/types';
+import { saveAssessment, getSavedAssessments, isAssessmentStoragePersistent } from './clinical/history/storage';
+import { formatLocalCalendarDate } from './clinical/planner/planner-engine';
 const RecallWorkbench = lazy(() => import('./components/recall/RecallWorkbench').then((module) => ({ default: module.RecallWorkbench })));
 const MealPlannerWorkbench = lazy(() => import('./components/planner/MealPlannerWorkbench').then((module) => ({ default: module.MealPlannerWorkbench })));
 const AssessmentHistoryView = lazy(() => import('./components/history/AssessmentHistoryView').then((module) => ({ default: module.AssessmentHistoryView })));
