@@ -383,6 +383,14 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.equal(getSavedAssessments()[0].macronutrients, undefined);
   });
 
+  it('rejects adult imports with zero or non-physiological energy requirements', () => {
+    const zeroEnergy = createMockAssessment('adult_zero_energy', '2026-11-05', 80);
+    zeroEnergy.energy!.bmrKcal = 0;
+    const result = importAssessmentsJson(JSON.stringify({ records: [zeroEnergy] }));
+    assert.equal(result.importedCount, 0);
+    assert.ok(result.errors.some((message) => message.includes('skipped:')));
+  });
+
   it('rejects pediatric imports that contain adult IBW or adjusted-weight calculations', () => {
     const pediatricWithAdultIBW = createMockAssessment('pediatric_with_adult_ibw', '2026-11-04', 45, 150);
     pediatricWithAdultIBW.inputs.ageYears = 12;
