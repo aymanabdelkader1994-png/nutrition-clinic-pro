@@ -173,7 +173,10 @@ export default function App() {
 
     // Clinical Safety Gate: Ensure pediatric patients (< 19y) NEVER receive adult obesity classification or ABW
     const isPediatric = anthropometrics.bmiResult.isPediatric;
-    const isObese = !isPediatric && anthropometrics.bmiResult.bmi >= 30;
+    if (isPediatric) {
+      return { energy: null, energyError: null };
+    }
+    const isObese = anthropometrics.bmiResult.bmi >= 30;
     const lbm = anthropometrics.bodyComposition.leanBodyMassKg;
     const abw = !isPediatric ? anthropometrics.ibwResult.adjustedBodyWeightKg : undefined;
 
@@ -925,6 +928,11 @@ export default function App() {
                         {isAr
                           ? anthropometrics.bmiResult.pediatricGuidance?.warningAr
                           : anthropometrics.bmiResult.pediatricGuidance?.warningEn}
+                      </p>
+                      <p className="mt-2 text-xs leading-relaxed text-amber-900">
+                        {isAr
+                          ? 'تم إيقاف حساب BMR وTDEE والسعرات المستهدفة والماكروز تلقائياً؛ لأن معاملات ومعادلات البالغين لا تصلح لوصف احتياجات الأطفال والمراهقين. يلزم تقييم EER ومخططات النمو المناسبة للعمر والنوع.'
+                          : 'BMR, TDEE, calorie targets, and macronutrient prescriptions are suppressed. Adult equations and activity multipliers are not appropriate for pediatric prescriptions; use age- and sex-specific EER and growth assessment.'}
                       </p>
                       <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">
                         <Award className="h-3.5 w-3.5" />
