@@ -1326,6 +1326,27 @@ describe('Phase 3: 24-Hour Dietary Recall Engine Tests', () => {
       assert.equal(mixedSummary.caloriesKcal.observedTotal, 326.8);
     });
   });
+ 
+  it('tracks added and total sugars as optional independent nutrients without degrading core completeness', () => {
+    const bread = getFoodItemById('food_bread_baladi_baked')!;
+    const sourcedFood = {
+      ...bread,
+      id: 'synthetic_recall_sugars',
+      nutrients100g: { ...bread.nutrients100g, totalSugarsG: 10, addedSugarsG: 4 },
+    };
+    const entry = resolveRecallEntry({ food: sourcedFood, quantity: 50, selectedPortionId: 'grams' });
+    const summary = aggregateRecallEntries([entry]);
+    assert.equal(summary.totalSugarsG.completeTotal, 5);
+    assert.equal(summary.addedSugarsG.completeTotal, 2);
+    assert.equal(summary.hasIncompleteNutrients, false);
+
+    const unknownEntry = resolveRecallEntry({ food: bread, quantity: 50, selectedPortionId: 'grams' });
+    const unknownSummary = aggregateRecallEntries([unknownEntry]);
+    assert.equal(unknownSummary.totalSugarsG.observedTotal, null);
+    assert.equal(unknownSummary.addedSugarsG.observedTotal, null);
+    assert.equal(unknownSummary.hasIncompleteNutrients, false);
+  });
+
 });
 
 
