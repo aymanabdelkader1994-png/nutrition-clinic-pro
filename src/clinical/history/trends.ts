@@ -62,6 +62,31 @@ export function getDistinctPatients(records: PatientAssessmentRecord[]): string[
   return Array.from(names);
 }
 
+export interface DistinctPatientOption {
+  value: string;
+  label: string;
+}
+
+/**
+ * Builds stable filter values using MRN when available, with normalized name
+ * as a legacy fallback for records that do not contain an MRN.
+ */
+export function getDistinctPatientOptions(records: PatientAssessmentRecord[]): DistinctPatientOption[] {
+  const options = new Map<string, DistinctPatientOption>();
+  for (const record of records) {
+    const name = record.patientName?.trim();
+    if (!name) continue;
+    const mrn = record.patientIdOrMrn?.trim();
+    const value = mrn
+      ? `mrn:${mrn.toLocaleLowerCase()}`
+      : `name:${name.replace(/\\s+/g, ' ').toLocaleLowerCase()}`;
+    if (!options.has(value)) {
+      options.set(value, { value, label: mrn ? `${name} — ${mrn}` : name });
+    }
+  }
+  return Array.from(options.values());
+}
+
 /**
  * Computes chronological progress points and aggregate delta statistics.
  */
@@ -74,10 +99,18 @@ export function calculateProgressTrends(
 } {
   let filtered = records;
   if (selectedPatient && selectedPatient.trim() && selectedPatient !== 'all') {
-    const target = selectedPatient.trim().toLowerCase();
-    filtered = records.filter(
-      (r) => r.patientName.trim().toLowerCase() === target
-    );
+    const selection = selectedPatient.trim();
+    if (selection.startsWith('mrn:')) {
+      const targetMrn = selection.slice(4).toLocaleLowerCase();
+      filtered = records.filter((r) => (r.patientIdOrMrn ?? '').trim().toLocaleLowerCase() === targetMrn);
+    } else if (selection.startsWith('name:')) {
+      const targetName = selection.slice(5).replace(/\\s+/g, ' ').toLocaleLowerCase();
+      filtered = records.filter((r) => r.patientName.trim().replace(/\\s+/g, ' ').toLocaleLowerCase() === targetName);
+    } else {
+      // Backward compatibility for callers still passing a plain patient name.
+      const targetName = selection.toLocaleLowerCase();
+      filtered = records.filter((r) => r.patientName.trim().toLocaleLowerCase() === targetName);
+    }
   }
 
   if (filtered.length === 0) {
