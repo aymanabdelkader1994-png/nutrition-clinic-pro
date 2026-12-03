@@ -68,12 +68,15 @@ const DAILY_NUTRIENT_ROWS: Array<{
   labelEn: string;
   labelAr: string;
   unit: string;
+  optional?: boolean;
 }> = [
   { key: 'caloriesKcal', labelEn: 'Energy (Calories)', labelAr: 'السعرات الحرارية', unit: 'kcal' },
   { key: 'proteinG', labelEn: 'Protein', labelAr: 'البروتين', unit: 'g' },
   { key: 'carbsG', labelEn: 'Total Carbohydrates', labelAr: 'إجمالي الكربوهيدرات', unit: 'g' },
   { key: 'fatG', labelEn: 'Total Fat', labelAr: 'الدهون الكلية', unit: 'g' },
   { key: 'fiberG', labelEn: 'Dietary Fiber', labelAr: 'الألياف الغذائية', unit: 'g' },
+  { key: 'addedSugarsG', labelEn: 'Added Sugars', labelAr: 'السكريات المضافة', unit: 'g', optional: true },
+  { key: 'totalSugarsG', labelEn: 'Total Sugars', labelAr: 'إجمالي السكريات', unit: 'g', optional: true },
   { key: 'saturatedFatG', labelEn: 'Saturated Fat', labelAr: 'الدهون المشبعة', unit: 'g' },
   { key: 'sodiumMg', labelEn: 'Sodium', labelAr: 'الصوديوم', unit: 'mg' },
   { key: 'potassiumMg', labelEn: 'Potassium', labelAr: 'البوتاسيوم', unit: 'mg' },
@@ -94,6 +97,7 @@ export function MealPlannerWorkbench({
   const [showSavedDrawer, setShowSavedDrawer] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ text: string; tone: 'success' | 'warning' } | null>(null);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
+  const [showSugarMetrics, setShowSugarMetrics] = useState<boolean>(false);
 
   // Add Meal / Snack state
   const [newMealType, setNewMealType] = useState<MealType>('evening_snack');
@@ -1006,10 +1010,15 @@ export function MealPlannerWorkbench({
                   {isAr ? 'إجمالي المغذيات اليومية المخططة' : 'Daily Planned Nutrient Totals'}
                 </h3>
               </div>
+              <label className="inline-flex items-center gap-1.5 text-[10px] font-medium text-slate-600">
+                <input type="checkbox" checked={showSugarMetrics} onChange={(e) => setShowSugarMetrics(e.target.checked)} className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+                {isAr ? 'السكريات' : 'Sugars'}
+              </label>
               {(() => {
+                const visibleNutrientRows = DAILY_NUTRIENT_ROWS.filter((row) => !row.optional || showSugarMetrics);
                 const allDisplayedComplete =
                   analysis.totalItemsCount > 0 &&
-                  DAILY_NUTRIENT_ROWS.every((row) => {
+                  visibleNutrientRows.every((row) => {
                     const m = analysis.dailySummary[row.key];
                     return typeof m !== 'number' && typeof m !== 'boolean' && m.isComplete;
                   });
@@ -1029,7 +1038,7 @@ export function MealPlannerWorkbench({
             </div>
 
             <div className="mt-3 space-y-2 text-xs">
-              {DAILY_NUTRIENT_ROWS.map((row) => {
+              {DAILY_NUTRIENT_ROWS.filter((row) => !row.optional || showSugarMetrics).map((row) => {
                 const metric = analysis.dailySummary[row.key];
                 if (typeof metric === 'number' || typeof metric === 'boolean') return null;
                 const isUnavailable = analysis.totalItemsCount > 0 && metric.observedTotal === null;
