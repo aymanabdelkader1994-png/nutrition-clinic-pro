@@ -32,14 +32,14 @@ export function calculateBMI(
   ageYears: number,
   sex: BiologicalSex
 ): BMIClassificationResult {
-  if (!Number.isFinite(weightKg) || weightKg <= 0) {
-    throw new Error('Weight must be a valid strictly positive number.');
+  if (!Number.isFinite(weightKg) || weightKg < 0.5 || weightKg > 500) {
+    throw new Error('Weight must be within the supported clinical range (0.5–500 kg).');
   }
-  if (!Number.isFinite(heightCm) || heightCm <= 0) {
-    throw new Error('Height must be a valid strictly positive number.');
+  if (!Number.isFinite(heightCm) || heightCm < 30 || heightCm > 250) {
+    throw new Error('Height must be within the supported clinical range (30–250 cm).');
   }
-  if (!Number.isFinite(ageYears) || ageYears < 0) {
-    throw new Error('Age must be a valid non-negative number.');
+  if (!Number.isFinite(ageYears) || ageYears < 0 || ageYears > 120) {
+    throw new Error('Age must be within the supported clinical range (0–120 years).');
   }
   if (weightKg < 1 || weightKg > 500) {
     throw new Error('Weight must be within the supported clinical input range (1-500 kg).');
@@ -405,6 +405,27 @@ export function runCompleteAnthropometricAssessment(params: {
   hipCm?: number;
   bodyFatPercentage?: number;
 }): AnthropometricAssessmentOutput {
+  if (!Number.isFinite(params.weightKg) || params.weightKg < 0.5 || params.weightKg > 500) {
+    throw new Error('Weight must be within the supported clinical range (0.5–500 kg).');
+  }
+  if (!Number.isFinite(params.heightCm) || params.heightCm < 30 || params.heightCm > 250) {
+    throw new Error('Height must be within the supported clinical range (30–250 cm).');
+  }
+  if (!Number.isFinite(params.ageYears) || params.ageYears < 0 || params.ageYears > 120) {
+    throw new Error('Age must be within the supported clinical range (0–120 years).');
+  }
+  if (params.sex !== 'male' && params.sex !== 'female') {
+    throw new Error('Biological sex must be male or female.');
+  }
+  for (const [label, value] of [['Waist', params.waistCm], ['Hip', params.hipCm]] as const) {
+    if (value !== undefined && (!Number.isFinite(value) || value < 20 || value > 300)) {
+      throw new Error(`${label} circumference must be within the supported clinical range (20–300 cm).`);
+    }
+  }
+  if (params.bodyFatPercentage !== undefined && (!Number.isFinite(params.bodyFatPercentage) || params.bodyFatPercentage < 2 || params.bodyFatPercentage > 75)) {
+    throw new Error('Body-fat percentage must be within the physiologically plausible range (2–75%).');
+  }
+
   const bmiResult = calculateBMI(params.weightKg, params.heightCm, params.ageYears, params.sex);
   const bsa = calculateBSA(params.heightCm, params.weightKg);
   // Adult ideal/adjusted body-weight equations must not run for pediatric patients.

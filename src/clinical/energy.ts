@@ -414,6 +414,28 @@ export function runCompleteEnergyAssessment(params: {
     throw new Error('Adult energy assessment is not applicable below 19 years. Use a validated pediatric EER and growth assessment pathway.');
   }
 
+  if (!Number.isFinite(actualWeightKg) || actualWeightKg < 0.5 || actualWeightKg > 500) {
+    throw new Error('Actual weight must be within the supported clinical range (0.5–500 kg).');
+  }
+  if (!Number.isFinite(heightCm) || heightCm < 50 || heightCm > 250) {
+    throw new Error('Height must be within the supported adult clinical range (50–250 cm).');
+  }
+  if (!Number.isFinite(ageYears) || ageYears > 120) {
+    throw new Error('Age must be within the supported adult clinical range (19–120 years).');
+  }
+  if (sex !== 'male' && sex !== 'female') throw new Error('Biological sex must be male or female.');
+  if (!ACTIVITY_LEVELS[activityLevel]) throw new Error(`Unknown activity level: ${String(activityLevel)}`);
+  if (!STRESS_CONDITIONS[stressCondition]) throw new Error(`Unknown stress condition: ${String(stressCondition)}`);
+  if (!Number.isFinite(adjustmentKcal) || adjustmentKcal < -10000 || adjustmentKcal > 10000) {
+    throw new Error('Calorie adjustment must be a finite value between -10000 and 10000 kcal.');
+  }
+  if (leanBodyMassKg !== undefined && (!Number.isFinite(leanBodyMassKg) || leanBodyMassKg <= 0 || leanBodyMassKg > actualWeightKg)) {
+    throw new Error('Lean body mass must be positive and cannot exceed actual body weight.');
+  }
+  if (adjustedWeightKg !== undefined && (!Number.isFinite(adjustedWeightKg) || adjustedWeightKg <= 0 || adjustedWeightKg > actualWeightKg)) {
+    throw new Error('Adjusted body weight must be positive and cannot exceed actual body weight.');
+  }
+
   const actConfig = ACTIVITY_LEVELS[activityLevel];
   const stressConfig = STRESS_CONDITIONS[stressCondition];
   const multiplier = actConfig.palFactor * stressConfig.factor;

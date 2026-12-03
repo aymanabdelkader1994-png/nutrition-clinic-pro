@@ -27,6 +27,14 @@ import {
 } from '../src/clinical/index';
 
 describe('1. Anthropometrics & Adult BMI Classification', () => {
+  it('rejects implausible anthropometric inputs before returning any dependent calculations', () => {
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 700, heightCm: 175, ageYears: 35, sex: 'male' }), /Weight must be within the supported clinical range/);
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 70, heightCm: 275, ageYears: 35, sex: 'male' }), /Height must be within the supported clinical range/);
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 70, heightCm: 175, ageYears: 121, sex: 'male' }), /Age must be within the supported clinical range/);
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 70, heightCm: 175, ageYears: 35, sex: 'male', waistCm: 400 }), /Waist circumference/);
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 70, heightCm: 175, ageYears: 35, sex: 'male', bodyFatPercentage: 90 }), /Body-fat percentage/);
+  });
+
   it('does not apply adult waist-to-height or waist-to-hip risk cutoffs to pediatric patients', () => {
     const result = runCompleteAnthropometricAssessment({
       weightKg: 55,
