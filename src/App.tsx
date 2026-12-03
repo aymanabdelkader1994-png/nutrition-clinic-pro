@@ -3,7 +3,7 @@
  * Phase 1 Implementation
  */
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import {
   Activity,
   AlertCircle,
@@ -53,9 +53,9 @@ import {
   isAssessmentStoragePersistent,
   formatLocalCalendarDate,
 } from './clinical/index';
-import { RecallWorkbench } from './components/recall/RecallWorkbench';
-import { MealPlannerWorkbench } from './components/planner/MealPlannerWorkbench';
-import { AssessmentHistoryView } from './components/history/AssessmentHistoryView';
+const RecallWorkbench = lazy(() => import('./components/recall/RecallWorkbench').then((module) => ({ default: module.RecallWorkbench })));
+const MealPlannerWorkbench = lazy(() => import('./components/planner/MealPlannerWorkbench').then((module) => ({ default: module.MealPlannerWorkbench })));
+const AssessmentHistoryView = lazy(() => import('./components/history/AssessmentHistoryView').then((module) => ({ default: module.AssessmentHistoryView })));
 
 export default function App() {
   // Locale State: 'ar' (RTL) or 'en' (LTR)
@@ -1569,6 +1569,7 @@ export default function App() {
 
         {/* Tab: 24-Hour Dietary Recall Workbench */}
         {activeTab === 'recall' && (
+          <Suspense fallback={<div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">{isAr ? 'جارٍ تحميل مساحة الاستدعاء الغذائي...' : 'Loading dietary recall workspace...'}</div>}>
           <RecallWorkbench
             isAr={isAr}
             phase1Targets={{
@@ -1578,10 +1579,12 @@ export default function App() {
               targetFatG: macronutrients?.fatGrams,
             }}
           />
+          </Suspense>
         )}
 
         {/* Tab: Phase 4 Unified Daily Meal Planner */}
         {activeTab === 'planner' && (
+          <Suspense fallback={<div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">{isAr ? 'جارٍ تحميل مخطط الوجبات...' : 'Loading meal planner...'}</div>}>
           <MealPlannerWorkbench
             isAr={isAr}
             patientName={patientNameInput.trim() || undefined}
@@ -1593,16 +1596,19 @@ export default function App() {
               targetFiberG: macronutrients?.fiberGramsTarget,
             }}
           />
+          </Suspense>
         )}
 
         {/* Tab: Patient Assessment History & Progress Trends */}
         {activeTab === 'history' && (
+          <Suspense fallback={<div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">{isAr ? 'جارٍ تحميل سجل المتابعة...' : 'Loading patient history...'}</div>}>
           <AssessmentHistoryView
             isAr={isAr}
             onLoadAssessment={handleLoadAssessment}
             onNavigateToCalculator={() => setActiveTab('calculator')}
             refreshTrigger={historyRefreshTrigger}
           />
+          </Suspense>
         )}
 
         {/* Tab 2: Scientific Benchmarks (Automated Suite Inspection) */}
