@@ -282,7 +282,9 @@ export default function App() {
 
   // Save current assessment to LocalStorage
   const handleConfirmSaveAssessment = () => {
-    if (!anthropometrics || !energy || !macronutrients || isMissingCoreData) return;
+    if (!anthropometrics || isMissingCoreData) return;
+    const isPediatric = anthropometrics.bmiResult.isPediatric;
+    if (!isPediatric && (!energy || !macronutrients)) return;
 
     const patientName = patientNameInput.trim() || (isAr ? 'مريض العيادة' : 'Clinic Patient');
     const newRecord = saveAssessment({
@@ -331,22 +333,24 @@ export default function App() {
         leanBodyMassKg: anthropometrics.bodyComposition.leanBodyMassKg,
         fatMassKg: anthropometrics.bodyComposition.fatMassKg,
       },
-      energy: {
-        equationUsed: energy.primaryRecommendedEquation,
-        bmrKcal: energy.recommendedBmrKcal,
-        tdeeKcal: energy.recommendedTdeeKcal,
-        targetKcal: energy.targetKcal,
-        adjustmentKcal,
-      },
-      macronutrients: {
-        carbsGrams: macronutrients.carbsGrams,
-        proteinGrams: macronutrients.proteinGrams,
-        fatGrams: macronutrients.fatGrams,
-        carbsKcal: macronutrients.carbsKcal,
-        proteinKcal: macronutrients.proteinKcal,
-        fatKcal: macronutrients.fatKcal,
-        proteinPerKgActual: macronutrients.proteinGramsPerKg,
-      },
+      ...(energy && macronutrients && !isPediatric ? {
+        energy: {
+          equationUsed: energy.primaryRecommendedEquation,
+          bmrKcal: energy.recommendedBmrKcal,
+          tdeeKcal: energy.recommendedTdeeKcal,
+          targetKcal: energy.targetKcal,
+          adjustmentKcal,
+        },
+        macronutrients: {
+          carbsGrams: macronutrients.carbsGrams,
+          proteinGrams: macronutrients.proteinGrams,
+          fatGrams: macronutrients.fatGrams,
+          carbsKcal: macronutrients.carbsKcal,
+          proteinKcal: macronutrients.proteinKcal,
+          fatKcal: macronutrients.fatKcal,
+          proteinPerKgActual: macronutrients.proteinGramsPerKg,
+        },
+      } : {}),
     });
 
     setSaveModalOpen(false);
@@ -1049,6 +1053,14 @@ export default function App() {
                     </div>
                   </div>
 
+                  {anthropometrics.bmiResult.isPediatric && (
+                    <div className="mb-4 flex justify-end">
+                      <button type="button" onClick={() => { setVisitDateInput(formatLocalCalendarDate()); setSaveModalOpen(true); }} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700">
+                        <BookmarkPlus className="h-4 w-4" />
+                        <span>{isAr ? 'حفظ القياسات في سجل المتابعة' : 'Save Assessment to History'}</span>
+                      </button>
+                    </div>
+                  )}
                   {/* Adult Classification Badge or Pediatric Note */}
                   {!anthropometrics.bmiResult.isPediatric ? (
                     <div

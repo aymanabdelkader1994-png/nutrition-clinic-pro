@@ -132,8 +132,8 @@ export function calculateProgressTrends(
       dateLabel,
       weightKg: r.inputs.weightKg,
       bmi: r.anthropometrics.bmi,
-      targetKcal: r.energy.targetKcal,
-      tdeeKcal: r.energy.tdeeKcal,
+      targetKcal: r.energy?.targetKcal ?? null,
+      tdeeKcal: r.energy?.tdeeKcal ?? null,
       bodyFatPercent: r.inputs.bodyFatPercent,
       waistCm: r.inputs.waistCm,
       patientName: r.patientName,
@@ -154,7 +154,10 @@ export function calculateProgressTrends(
       : 0;
 
   const bmiDelta = Math.round((latest.bmi - first.bmi) * 10) / 10;
-  const caloricDeltaKcal = latest.targetKcal - first.targetKcal;
+  const caloriePoints = points.filter((point) => point.targetKcal !== null);
+  const initialTargetKcal = caloriePoints[0]?.targetKcal ?? null;
+  const latestTargetKcal = caloriePoints[caloriePoints.length - 1]?.targetKcal ?? null;
+  const caloricDeltaKcal = initialTargetKcal !== null && latestTargetKcal !== null ? latestTargetKcal - initialTargetKcal : null;
 
   let averageWeeklyWeightDeltaKg: number | undefined;
   if (totalDays >= 7) {
@@ -174,8 +177,8 @@ export function calculateProgressTrends(
     initialBmi: first.bmi,
     latestBmi: latest.bmi,
     bmiDelta,
-    initialTargetKcal: first.targetKcal,
-    latestTargetKcal: latest.targetKcal,
+    initialTargetKcal,
+    latestTargetKcal,
     caloricDeltaKcal,
     averageWeeklyWeightDeltaKg,
   };

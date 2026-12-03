@@ -233,10 +233,14 @@ function isValidAssessmentRecord(item: unknown): item is PatientAssessmentRecord
   if (!optionalFinite(anthropometrics.ibwDevineKg, 1, 300) || !optionalFinite(anthropometrics.ibwHamwiKg, 1, 300) || !optionalFinite(anthropometrics.ibwRobinsonKg, 1, 300) || !optionalFinite(anthropometrics.abwKg, 1, 500) || !optionalFinite(anthropometrics.leanBodyMassKg, 1, 500) || !optionalFinite(anthropometrics.fatMassKg, 0, 500)) return false;
 
   const energy = record.energy;
-  if (!energy || !validEquations.includes(energy.equationUsed) || !finite(energy.bmrKcal, 0, 20000) || !finite(energy.tdeeKcal, 0, 30000) || !finite(energy.targetKcal, 0, 30000) || !finite(energy.adjustmentKcal, -10000, 10000)) return false;
-
   const macros = record.macronutrients;
-  if (!macros || !finite(macros.carbsGrams, 0, 2000) || !finite(macros.proteinGrams, 0, 2000) || !finite(macros.fatGrams, 0, 2000) || !finite(macros.carbsKcal, 0, 30000) || !finite(macros.proteinKcal, 0, 30000) || !finite(macros.fatKcal, 0, 30000) || !finite(macros.proteinPerKgActual, 0, 20)) return false;
+  // Pediatric records intentionally contain anthropometrics only; never infer adult prescriptions.
+  if (anthropometrics.isPediatric) {
+    if (energy !== undefined || macros !== undefined) return false;
+  } else {
+    if (!energy || !validEquations.includes(energy.equationUsed) || !finite(energy.bmrKcal, 0, 20000) || !finite(energy.tdeeKcal, 0, 30000) || !finite(energy.targetKcal, 0, 30000) || !finite(energy.adjustmentKcal, -10000, 10000)) return false;
+    if (!macros || !finite(macros.carbsGrams, 0, 2000) || !finite(macros.proteinGrams, 0, 2000) || !finite(macros.fatGrams, 0, 2000) || !finite(macros.carbsKcal, 0, 30000) || !finite(macros.proteinKcal, 0, 30000) || !finite(macros.fatKcal, 0, 30000) || !finite(macros.proteinPerKgActual, 0, 20)) return false;
+  }
 
   return true;
 }

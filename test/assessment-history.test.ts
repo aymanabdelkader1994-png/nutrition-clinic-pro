@@ -304,6 +304,41 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.ok(badResult.errors.length > 0);
   });
 
+  it('saves, exports, imports, and trends pediatric assessments without adult energy targets', () => {
+    const pediatric = createMockAssessment('pediatric_001', '2026-11-01', 45, 150);
+    pediatric.inputs.ageYears = 12;
+    pediatric.anthropometrics.isPediatric = true;
+    delete pediatric.energy;
+    delete pediatric.macronutrients;
+    saveAssessment(pediatric);
+    const saved = getSavedAssessments();
+    assert.equal(saved.length, 1);
+    assert.equal(saved[0].energy, undefined);
+    assert.equal(saved[0].macronutrients, undefined);
+    const trends = calculateProgressTrends(saved);
+    assert.equal(trends.points[0].targetKcal, null);
+    assert.equal(trends.points[0].tdeeKcal, null);
+    assert.equal(trends.stats?.initialTargetKcal, null);
+    assert.equal(trends.stats?.latestTargetKcal, null);
+    assert.equal(trends.stats?.caloricDeltaKcal, null);
+    const backup = exportAssessmentsJson();
+    clearAllAssessments();
+    const imported = importAssessmentsJson(backup);
+    assert.equal(imported.importedCount, 1);
+    assert.equal(getSavedAssessments()[0].energy, undefined);
+    assert.equal(getSavedAssessments()[0].macronutrients, undefined);
+  });
+
+  it('continues rejecting adult assessments that omit required energy or macronutrients', () => {
+    const adultMissingEnergy = createMockAssessment('adult_missing_energy', '2026-11-02', 80);
+    delete adultMissingEnergy.energy;
+    const adultMissingMacros = createMockAssessment('adult_missing_macros', '2026-11-03', 80);
+    delete adultMissingMacros.macronutrients;
+    const result = importAssessmentsJson(JSON.stringify({ records: [adultMissingEnergy, adultMissingMacros] }));
+    assert.equal(result.importedCount, 0);
+    assert.equal(result.errors.filter((message) => message.includes('skipped:')).length, 2);
+  });
+
   it('rejects incomplete and implausible imported clinical records without dropping valid records', () => {
     const valid = createMockAssessment('import_valid', '2026-08-01', 90.0);
     const incomplete = { ...createMockAssessment('import_incomplete', '2026-08-02', 89.0) } as Partial<PatientAssessmentRecord>;
