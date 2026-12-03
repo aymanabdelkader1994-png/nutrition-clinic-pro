@@ -139,20 +139,25 @@ export function FoodEntryModal({
     [selectedFood]
   );
 
-  // Preview resolved nutrients in real-time
-  const previewEntry = useMemo(() => {
-    if (!selectedFood || parsedQuantity <= 0) return null;
+  // Preview resolved nutrients in real-time and surface portion/scaling errors.
+  const previewResult = useMemo(() => {
+    if (!selectedFood || parsedQuantity <= 0) return { entry: null, error: null };
     try {
-      return resolveRecallEntry({
-        food: selectedFood,
-        selectedPortionId: selectedPortionId || 'grams',
-        quantity: parsedQuantity,
-        notes: entryNotes,
-      });
-    } catch {
-      return null;
+      return {
+        entry: resolveRecallEntry({
+          food: selectedFood,
+          selectedPortionId: selectedPortionId || 'grams',
+          quantity: parsedQuantity,
+          notes: entryNotes,
+        }),
+        error: null,
+      };
+    } catch (err) {
+      return { entry: null, error: err instanceof Error ? err.message : String(err) };
     }
   }, [selectedFood, selectedPortionId, parsedQuantity, entryNotes]);
+  const previewEntry = previewResult.entry;
+  const previewError = previewResult.error;
 
   const handleConfirmAdd = () => {
     if (!previewEntry) return;
@@ -615,6 +620,14 @@ export function FoodEntryModal({
                         className="w-full rounded-xl border border-slate-300 bg-white p-2 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none"
                       />
                     </div>
+
+                    {previewError && (
+                      <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-2.5 text-[11px] text-red-700">
+                        {isAr
+                          ? 'تعذر حساب الحصة المختارة. اختر حصة أخرى أو أدخل الوزن بالجرام.'
+                          : previewError}
+                      </div>
+                    )}
 
                     {/* Real-time preview card */}
                     {previewEntry && (
