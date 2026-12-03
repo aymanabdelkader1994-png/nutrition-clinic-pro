@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 
 import {
   calculateBMI,
+  runCompleteAnthropometricAssessment,
   calculateBSA,
   calculateIdealBodyWeight,
   calculateBodyComposition,
@@ -26,6 +27,19 @@ import {
 } from '../src/clinical/index';
 
 describe('1. Anthropometrics & Adult BMI Classification', () => {
+  it('does not apply adult waist-to-height or waist-to-hip risk cutoffs to pediatric patients', () => {
+    const result = runCompleteAnthropometricAssessment({
+      weightKg: 55,
+      heightCm: 160,
+      ageYears: 14,
+      sex: 'male',
+      waistCm: 90,
+      hipCm: 100,
+    });
+    assert.equal(result.bmiResult.isPediatric, true);
+    assert.deepEqual(result.cardioMetabolicRisk, {});
+  });
+
   it('correctly calculates and classifies normal adult BMI', () => {
     // 70 kg, 175 cm (1.75 m) -> 70 / (1.75^2) = 22.857... -> 22.86
     const res = calculateBMI(70, 175, 30, 'male');
