@@ -383,6 +383,19 @@ describe('7. Custom Food Isolation & Reference Protection', () => {
   });
 });
 
+describe('Exchange Allocation Runtime Validation', () => {
+  it('rejects unknown exchange systems instead of silently using ADA', () => {
+    assert.throws(() => getExchangeSystem('unknown_system' as any), /Unknown exchange system ID/);
+  });
+
+  it('rejects unknown categories and invalid allocation quantities', () => {
+    assert.throws(() => convertExchangesToEstimatedNutrients({ unknown_category: 1 } as any), /Unknown exchange category/);
+    const category = Object.keys(ADA_AND_EXCHANGE_SYSTEM.exchangeValues)[0];
+    assert.throws(() => convertExchangesToEstimatedNutrients({ [category]: -1 } as any), /finite non-negative number/);
+    assert.throws(() => convertExchangesToEstimatedNutrients({ [category]: Number.NaN } as any), /finite non-negative number/);
+  });
+});
+
 describe('8. Arabic Text Normalization & Bilingual Search', () => {
   it('normalizes diacritics, alef forms, and taa marbuta', () => {
     assert.equal(normalizeArabicText('خُبْزٌ بَلَدِيٌّ مُدَعَّمٌ'), 'خبز بلدي مدعم');

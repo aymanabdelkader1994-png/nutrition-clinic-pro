@@ -555,11 +555,16 @@ export function convertExchangesToEstimatedNutrients(
 
   for (const [key, rawCount] of Object.entries(allocations)) {
     const categoryId = key as ExchangeCategoryId;
-    const count = rawCount ?? 0;
-    if (count <= 0) continue;
-
     const ref = system.exchangeValues[categoryId];
-    if (!ref) continue;
+    if (!ref) {
+      throw new RangeError(`Unknown exchange category "${key}" in system "${system.systemId}".`);
+    }
+    if (rawCount === undefined) continue;
+    if (typeof rawCount !== 'number' || !Number.isFinite(rawCount) || rawCount < 0) {
+      throw new RangeError(`Exchange allocation for "${key}" must be a finite non-negative number, received: ${rawCount}`);
+    }
+    const count = rawCount;
+    if (count === 0) continue;
 
     const catKcal = ref.caloriesKcal * count;
     const catCarbs = ref.carbsG * count;

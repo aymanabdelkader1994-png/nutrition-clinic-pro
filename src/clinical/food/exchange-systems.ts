@@ -352,8 +352,10 @@ export const AVAILABLE_EXCHANGE_SYSTEMS: Record<ExchangeSystemId, ExchangeSystem
  * Retrieves an exchange system by ID, defaulting safely to ADA_AND.
  */
 export function getExchangeSystem(systemId?: ExchangeSystemId): ExchangeSystemDefinition {
-  if (systemId && AVAILABLE_EXCHANGE_SYSTEMS[systemId]) {
-    return AVAILABLE_EXCHANGE_SYSTEMS[systemId];
+  if (systemId === undefined) return ADA_AND_EXCHANGE_SYSTEM;
+  const system = AVAILABLE_EXCHANGE_SYSTEMS[systemId];
+  if (!system) {
+    throw new RangeError(`Unknown exchange system ID: ${String(systemId)}`);
   }
-  return ADA_AND_EXCHANGE_SYSTEM;
+  return system;
 }
