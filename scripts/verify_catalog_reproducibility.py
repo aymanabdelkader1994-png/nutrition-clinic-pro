@@ -39,8 +39,8 @@ def main() -> None:
 
         if differences:
             raise SystemExit(
-                "Food catalog generation is not reproducible:\\n  - "
-                + "\\n  - ".join(differences)
+                "Food catalog generation is not reproducible:\n  - "
+                + "\n  - ".join(differences)
             )
 
     print("Food catalog reproducibility: PASSED (8/8 modules byte-for-byte identical)")
