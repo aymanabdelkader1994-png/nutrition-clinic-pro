@@ -346,6 +346,20 @@ describe('7. Deterministic Macronutrient Distribution & Balancing', () => {
 });
 
 describe('8. Input Robustness & NaN/Infinity Guards (Second-Pass Fixes)', () => {
+  it('rejects physiologically implausible core anthropometric ranges', () => {
+    assert.throws(() => calculateBMI(0.5, 175, 30, 'male'), /supported clinical input range/);
+    assert.throws(() => calculateBMI(600, 175, 30, 'male'), /supported clinical input range/);
+    assert.throws(() => calculateBMI(70, 20, 30, 'male'), /supported clinical input range/);
+    assert.throws(() => calculateBMI(70, 260, 30, 'male'), /supported clinical input range/);
+    assert.throws(() => calculateBMI(70, 175, 121, 'male'), /supported clinical input range/);
+  });
+
+  it('rejects implausible waist and hip circumferences instead of reporting false low risk', () => {
+    assert.throws(() => calculateCardioMetabolicRisk('male', 175, 10), /Waist circumference/);
+    assert.throws(() => calculateCardioMetabolicRisk('male', 175, 95, 10), /Hip circumference/);
+    assert.throws(() => calculateCardioMetabolicRisk('male', 175, 301), /Waist circumference/);
+  });
+
   it('rejects NaN, Infinity, negative, and zero values in calculateBMI', () => {
     assert.throws(() => calculateBMI(NaN, 175, 30, 'male'), /valid strictly positive number/);
     assert.throws(() => calculateBMI(70, NaN, 30, 'male'), /valid strictly positive number/);
