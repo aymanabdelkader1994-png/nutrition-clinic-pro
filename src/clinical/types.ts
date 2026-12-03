@@ -156,11 +156,11 @@ export interface AnthropometricAssessmentOutput {
 
 export interface EnergyCalculationSingleResult {
   equationId: EnergyEquationId;
-  bmrKcal: number;
-  tdeeKcal: number;
+  bmrKcal: number | null;
+  tdeeKcal: number | null;
   citation: ScientificCitation;
   weightUsedType: 'actual' | 'adjusted' | 'lean_mass';
-  weightUsedKg: number;
+  weightUsedKg: number | null;
   isAppropriate: boolean;
   suitabilityNoteAr: string;
   suitabilityNoteEn: string;

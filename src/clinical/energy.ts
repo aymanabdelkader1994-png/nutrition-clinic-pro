@@ -501,11 +501,11 @@ export function runCompleteEnergyAssessment(params: {
   } else {
     results.katch_mcardle = {
       equationId: 'katch_mcardle',
-      bmrKcal: 0,
-      tdeeKcal: 0,
+      bmrKcal: null,
+      tdeeKcal: null,
       citation: SCIENTIFIC_CITATIONS.katch_mcardle,
       weightUsedType: 'lean_mass',
-      weightUsedKg: 0,
+      weightUsedKg: null,
       isAppropriate: false,
       suitabilityNoteAr: 'غير متاحة لعدم توفر قياس الكتلة اللادهنية (LBM).',
       suitabilityNoteEn: 'Unavailable: requires verified Lean Body Mass (LBM).',
@@ -576,7 +576,7 @@ export function runCompleteEnergyAssessment(params: {
       throw new Error(`Selected energy equation "${String(preferredEquation)}" cannot be calculated with the available patient data. Katch-McArdle and Cunningham require lean body mass.`);
     }
     if (!preferredResult.isAppropriate) {
-      throw new Error(`Selected energy equation "${preferredEquation}" is not clinically appropriate for this patient. Choose another equation.`);
+      throw new Error(`Selected energy equation "${preferredEquation}" is not available: ${preferredResult.suitabilityNoteEn}`);
     }
   }
 

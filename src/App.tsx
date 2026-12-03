@@ -1320,7 +1320,7 @@ export default function App() {
                                 </td>
 
                                 <td className="px-3 py-2.5 text-slate-600">
-                                  {eq.weightUsedType === 'actual'
+                                  {!eq.isAppropriate || eq.weightUsedKg === null ? '—' : eq.weightUsedType === 'actual'
                                     ? isAr
                                       ? `الفعلي (${eq.weightUsedKg} كجم)`
                                       : `Actual (${eq.weightUsedKg} kg)`

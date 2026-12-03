@@ -265,6 +265,23 @@ describe('5. Deterministic Energy Equations (Literature Benchmarks)', () => {
 });
 
 describe('6. Total Energy Assessment, Clinical Multipliers & Safety Alerts', () => {
+  it('represents unavailable LBM-dependent equations as null rather than zero', () => {
+    const assessment = runCompleteEnergyAssessment({
+      actualWeightKg: 80,
+      heightCm: 180,
+      ageYears: 30,
+      sex: 'male',
+      activityLevel: 'sedentary',
+    });
+    for (const equationId of ['katch_mcardle', 'cunningham'] as const) {
+      const equation = assessment.calculatedEquations[equationId];
+      assert.equal(equation.isAppropriate, false);
+      assert.equal(equation.bmrKcal, null);
+      assert.equal(equation.tdeeKcal, null);
+      assert.equal(equation.weightUsedKg, null);
+    }
+  });
+
   it('does not silently substitute Mifflin when the selected energy equation is unavailable', () => {
     const base = { actualWeightKg: 80, heightCm: 180, ageYears: 30, sex: 'male' as const, activityLevel: 'sedentary' as const };
     assert.throws(() => runCompleteEnergyAssessment({ ...base, preferredEquation: 'katch_mcardle' }), /require lean body mass/);
