@@ -529,11 +529,11 @@ export function runCompleteEnergyAssessment(params: {
   } else {
     results.cunningham = {
       equationId: 'cunningham',
-      bmrKcal: 0,
-      tdeeKcal: 0,
+      bmrKcal: null,
+      tdeeKcal: null,
       citation: SCIENTIFIC_CITATIONS.cunningham,
       weightUsedType: 'lean_mass',
-      weightUsedKg: 0,
+      weightUsedKg: null,
       isAppropriate: false,
       suitabilityNoteAr: 'غير متاحة لعدم توفر قياس الكتلة اللادهنية (FFM).',
       suitabilityNoteEn: 'Unavailable: requires verified Fat-Free Mass (FFM).',
