@@ -117,6 +117,30 @@ describe('Patient Assessment History & Progress Tracking', () => {
     }
   });
 
+  it('preserves the original raw payload when stored assessment JSON is corrupt', () => {
+    const previousWindow = (globalThis as any).window;
+    const values = new Map<string, string>([['ncp_patient_assessments_v1', '{broken-json']]);
+    (globalThis as any).window = {
+      localStorage: {
+        setItem(key: string, value: string) { values.set(key, value); },
+        getItem(key: string) { return values.get(key) ?? null; },
+        removeItem(key: string) { values.delete(key); },
+      },
+    };
+    try {
+      const records = getSavedAssessments();
+      assert.equal(records.length, 0);
+      const backups = [...values.entries()].filter(([key]) => key.startsWith('ncp_patient_assessments_corrupt_backup_'));
+      assert.equal(backups.length, 1);
+      assert.equal(backups[0][1], '{broken-json');
+      assert.equal(isAssessmentStoragePersistent(), false);
+    } finally {
+      if (previousWindow === undefined) delete (globalThis as any).window;
+      else (globalThis as any).window = previousWindow;
+      clearAllAssessments();
+    }
+  });
+
   it('keeps a saved assessment readable and flags non-durable storage after a quota-style write failure', () => {
     const previousWindow = (globalThis as any).window;
     const values = new Map<string, string>();

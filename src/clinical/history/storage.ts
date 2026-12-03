@@ -6,6 +6,7 @@
 import { PatientAssessmentRecord } from './types';
 
 const STORAGE_KEY = 'ncp_patient_assessments_v1';
+const CORRUPT_BACKUP_PREFIX = 'ncp_patient_assessments_corrupt_backup_';
 
 // In-memory fallback for environments without localStorage access
 let memoryFallback: PatientAssessmentRecord[] = [];
@@ -60,6 +61,7 @@ export function getSavedAssessments(): PatientAssessmentRecord[] {
   if (memoryFallbackActive) return [...memoryFallback];
   const storage = getLocalStorage();
   if (!storage) return [...memoryFallback];
+  let raw: string | null = null;
   try {
     // Reads must not depend on write availability: a full quota can block setItem
     // while existing records remain perfectly readable.
@@ -83,6 +85,15 @@ export function getSavedAssessments(): PatientAssessmentRecord[] {
     return migrated;
   } catch (err) {
     console.error('Failed to read assessments from localStorage:', err);
+    if (raw !== null) {
+      const backupKey = `${CORRUPT_BACKUP_PREFIX}${Date.now()}`;
+      try {
+        storage.setItem(backupKey, raw);
+        console.warn(`Corrupt assessment data preserved under localStorage key: ${backupKey}`);
+      } catch (backupError) {
+        console.error('Could not preserve corrupt assessment data because browser storage is unavailable or full:', backupError);
+      }
+    }
     memoryFallbackActive = true;
     return [...memoryFallback];
   }
