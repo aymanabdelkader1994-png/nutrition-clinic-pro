@@ -308,7 +308,7 @@ export function calculateSchofield(
       bmr = 17.686 * weightKg + 658.2;
     } else if (ageYears < 30) {
       bmr = 15.057 * weightKg + 692.2;
-    } else if (ageYears <= 60) {
+    } else if (ageYears < 60) {
       bmr = 11.472 * weightKg + 873.1;
     } else {
       bmr = 11.711 * weightKg + 587.7;
@@ -322,7 +322,7 @@ export function calculateSchofield(
       bmr = 13.384 * weightKg + 692.6;
     } else if (ageYears < 30) {
       bmr = 14.818 * weightKg + 486.6;
-    } else if (ageYears <= 60) {
+    } else if (ageYears < 60) {
       bmr = 8.126 * weightKg + 845.6;
     } else {
       bmr = 9.082 * weightKg + 658.5;
