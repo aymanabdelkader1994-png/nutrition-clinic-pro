@@ -42,7 +42,7 @@ import {
   importAssessmentsJson,
   seedDemoProgressData,
   calculateProgressTrends,
-  getDistinctPatients,
+  getDistinctPatientOptions,
 } from '../../clinical/history/index';
 
 interface AssessmentHistoryViewProps {
@@ -66,7 +66,7 @@ export function AssessmentHistoryView({
 
   // Selected Patient filter ('all' or specific patient name)
   const [selectedPatient, setSelectedPatient] = useState<string>('all');
-  const patientsList = useMemo(() => getDistinctPatients(records), [records]);
+  const patientsList = useMemo(() => getDistinctPatientOptions(records), [records]);
   const storagePersistent = isAssessmentStoragePersistent();
 
   // Selected metric tab for the trend chart
@@ -278,9 +278,9 @@ export function AssessmentHistoryView({
                 className="bg-transparent font-medium outline-none"
               >
                 <option value="all">{isAr ? 'جميع المرضى' : 'All Patients'}</option>
-                {patientsList.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
+                {patientsList.map((patient) => (
+                  <option key={patient.value} value={patient.value}>
+                    {patient.label}
                   </option>
                 ))}
               </select>
