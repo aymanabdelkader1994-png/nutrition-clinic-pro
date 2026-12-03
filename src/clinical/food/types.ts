@@ -130,6 +130,10 @@ export interface FoodNutrientProfile100g {
   proteinG: number | null;
   fatG: number | null;
   fiberG: number | null;
+  /** Total sugars per 100g, only when explicitly reported by the source. */
+  totalSugarsG?: number | null;
+  /** Added sugars per 100g, only when explicitly reported by a suitable source/label. */
+  addedSugarsG?: number | null;
   saturatedFatG: number | null;
   transFatG: number | null;
   monounsaturatedFatG: number | null;
@@ -161,6 +165,10 @@ export interface ScaledNutrientProfile {
   proteinG: number | null;
   fatG: number | null;
   fiberG: number | null;
+  /** Total sugars scaled to the consumed portion; null when not assayed. */
+  totalSugarsG?: number | null;
+  /** Added sugars scaled to the consumed portion; null when not assayed. */
+  addedSugarsG?: number | null;
   saturatedFatG: number | null;
   transFatG: number | null;
   monounsaturatedFatG: number | null;
