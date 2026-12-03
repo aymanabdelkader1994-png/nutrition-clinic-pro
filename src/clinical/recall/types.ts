@@ -141,6 +141,8 @@ export interface RecallNutrientSummary {
   availableCarbsG: NutrientAggregationItem;
   fatG: NutrientAggregationItem;
   fiberG: NutrientAggregationItem;
+  totalSugarsG: NutrientAggregationItem;
+  addedSugarsG: NutrientAggregationItem;
   saturatedFatG: NutrientAggregationItem;
   sodiumMg: NutrientAggregationItem;
   potassiumMg: NutrientAggregationItem;
