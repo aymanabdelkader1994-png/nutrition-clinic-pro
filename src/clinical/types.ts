@@ -149,7 +149,7 @@ export interface AnthropometricAssessmentOutput {
   bmiResult: BMIClassificationResult;
   bsaMostellerM2: number;
   bsaDuboisM2: number;
-  ibwResult: IdealBodyWeightResults;
+  ibwResult: IdealBodyWeightResults | null;
   bodyComposition: BodyCompositionResult;
   cardioMetabolicRisk: CardioMetabolicRiskResult;
 }

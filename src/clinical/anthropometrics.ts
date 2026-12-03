@@ -407,7 +407,10 @@ export function runCompleteAnthropometricAssessment(params: {
 }): AnthropometricAssessmentOutput {
   const bmiResult = calculateBMI(params.weightKg, params.heightCm, params.ageYears, params.sex);
   const bsa = calculateBSA(params.heightCm, params.weightKg);
-  const ibwResult = calculateIdealBodyWeight(params.heightCm, params.weightKg, params.sex);
+  // Adult ideal/adjusted body-weight equations must not run for pediatric patients.
+  const ibwResult = bmiResult.isPediatric
+    ? null
+    : calculateIdealBodyWeight(params.heightCm, params.weightKg, params.sex);
   const bodyComposition = calculateBodyComposition(params.weightKg, params.heightCm, params.bodyFatPercentage);
   // Adult waist/hip risk cutoffs are not applied to children or adolescents.
   const cardioMetabolicRisk = params.ageYears < 19

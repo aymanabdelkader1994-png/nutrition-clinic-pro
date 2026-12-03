@@ -180,7 +180,7 @@ export default function App() {
     }
     const isObese = anthropometrics.bmiResult.bmi >= 30;
     const lbm = anthropometrics.bodyComposition.leanBodyMassKg;
-    const abw = !isPediatric ? anthropometrics.ibwResult.adjustedBodyWeightKg : undefined;
+    const abw = !isPediatric ? anthropometrics.ibwResult?.adjustedBodyWeightKg : undefined;
 
     try {
       const res = runCompleteEnergyAssessment({
@@ -241,8 +241,8 @@ export default function App() {
       return 'Ideal Body Weight and Adjusted Body Weight (ABW) formulas are calibrated for adults only and are suppressed for pediatric patients (< 19 years) to prevent diagnostic error.';
     }
     const bmiVal = anthropometrics.bmiResult.bmi;
-    const isNeeded = anthropometrics.ibwResult.isAdjustedWeightNeeded;
-    const abwVal = anthropometrics.ibwResult.adjustedBodyWeightKg;
+    const isNeeded = anthropometrics.ibwResult?.isAdjustedWeightNeeded ?? false;
+    const abwVal = anthropometrics.ibwResult?.adjustedBodyWeightKg;
     let text = isNeeded
       ? `Due to obesity (BMI ${bmiVal.toFixed(1)} kg/m² or actual weight > 120% of IBW), Adjusted Body Weight (${abwVal} kg) serves as an advisory reference value whose clinical use depends on discretionary protocol; the Academy of Nutrition and Dietetics (AND) guidelines recommend using the Mifflin-St Jeor equation with actual body weight for estimating energy requirements in overweight and obesity.`
       : 'Current body weight is within a range that does not clinically require Adjusted Body Weight.';
@@ -327,11 +327,11 @@ export default function App() {
           ? 'Pediatric Patient (< 19y)'
           : anthropometrics.bmiResult.categoryLabelEn,
         isPediatric: anthropometrics.bmiResult.isPediatric,
-        ibwDevineKg: anthropometrics.ibwResult.devineKg,
-        ibwHamwiKg: anthropometrics.ibwResult.hamwiKg,
-        ibwRobinsonKg: anthropometrics.ibwResult.robinsonKg,
-        abwKg: anthropometrics.ibwResult.adjustedBodyWeightKg,
-        isAdjustedWeightNeeded: anthropometrics.ibwResult.isAdjustedWeightNeeded,
+        ibwDevineKg: anthropometrics.ibwResult?.devineKg,
+        ibwHamwiKg: anthropometrics.ibwResult?.hamwiKg,
+        ibwRobinsonKg: anthropometrics.ibwResult?.robinsonKg,
+        abwKg: anthropometrics.ibwResult?.adjustedBodyWeightKg,
+        isAdjustedWeightNeeded: anthropometrics.ibwResult?.isAdjustedWeightNeeded,
         waistToHipRatio: anthropometrics.cardioMetabolicRisk.whr,
         whrRiskAr: anthropometrics.cardioMetabolicRisk.whrRiskLabelAr,
         whrRiskEn: anthropometrics.cardioMetabolicRisk.whrRiskLevel,
@@ -1119,10 +1119,10 @@ export default function App() {
                               {isAr ? 'الوزن المثالي الموصى به (صيغة ديفاين Devine):' : 'Ideal Body Weight (Devine):'}
                             </span>
                             <span className="block text-sm font-bold text-slate-800">
-                              {anthropometrics.ibwResult.devineKg} {isAr ? 'كجم' : 'kg'}
+                              {anthropometrics.ibwResult?.devineKg} {isAr ? 'كجم' : 'kg'}
                             </span>
                             <span className="text-[11px] text-slate-400">
-                              {isAr ? `هاموي: ${anthropometrics.ibwResult.hamwiKg} كجم | روبنسون: ${anthropometrics.ibwResult.robinsonKg} كجم` : `Hamwi: ${anthropometrics.ibwResult.hamwiKg} kg | Robinson: ${anthropometrics.ibwResult.robinsonKg} kg`}
+                              {isAr ? `هاموي: ${anthropometrics.ibwResult?.hamwiKg} كجم | روبنسون: ${anthropometrics.ibwResult?.robinsonKg} كجم` : `Hamwi: ${anthropometrics.ibwResult?.hamwiKg} kg | Robinson: ${anthropometrics.ibwResult?.robinsonKg} kg`}
                             </span>
                           </>
                         )}
@@ -1141,10 +1141,10 @@ export default function App() {
                               {isAr ? 'معادلات السمنة والوزن المعدل مخصصة للبالغين فقط' : 'ABW formulas are calibrated for adults only'}
                             </span>
                           </div>
-                        ) : anthropometrics.ibwResult.isAdjustedWeightNeeded ? (
+                        ) : anthropometrics.ibwResult?.isAdjustedWeightNeeded ? (
                           <div>
                             <span className="text-sm font-bold text-emerald-700">
-                              {anthropometrics.ibwResult.adjustedBodyWeightKg} {isAr ? 'كجم (مُطبّق)' : 'kg (Active)'}
+                              {anthropometrics.ibwResult?.adjustedBodyWeightKg} {isAr ? 'كجم (مُطبّق)' : 'kg (Active)'}
                             </span>
                             <span className="block text-[10px] text-emerald-600">
                               {isAr ? 'تم تفعيله تلقائياً لوجود سمنة' : 'Activated for obesity adjustments'}
@@ -1163,7 +1163,7 @@ export default function App() {
                       <span className="font-semibold text-slate-700">
                         {isAr ? 'السند والتوجيه السريري:' : 'Clinical Rationale & Guidance:'}
                       </span>{' '}
-                      {isAr ? anthropometrics.ibwResult.rationaleAr : ibwRationaleEn}
+                      {isAr ? anthropometrics.ibwResult?.rationaleAr : ibwRationaleEn}
                     </div>
                   </div>
 

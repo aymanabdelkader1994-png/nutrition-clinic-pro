@@ -37,6 +37,7 @@ describe('1. Anthropometrics & Adult BMI Classification', () => {
       hipCm: 100,
     });
     assert.equal(result.bmiResult.isPediatric, true);
+    assert.equal(result.ibwResult, null, 'Adult IBW/ABW formulas must not run for pediatric patients');
     assert.deepEqual(result.cardioMetabolicRisk, {});
   });
 
