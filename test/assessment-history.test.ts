@@ -207,6 +207,32 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.ok(badResult.errors.length > 0);
   });
 
+  it('rejects incomplete and implausible imported clinical records without dropping valid records', () => {
+    const valid = createMockAssessment('import_valid', '2026-08-01', 90.0);
+    const incomplete = { ...createMockAssessment('import_incomplete', '2026-08-02', 89.0) } as Partial<PatientAssessmentRecord>;
+    delete incomplete.macronutrients;
+    const implausible = createMockAssessment('import_invalid', '2026-08-03', 89.0);
+    implausible.inputs.weightKg = -5;
+
+    const result = importAssessmentsJson(JSON.stringify({ records: [valid, incomplete, implausible] }));
+    assert.equal(result.importedCount, 1);
+    assert.equal(result.errors.length, 2);
+    assert.deepEqual(getSavedAssessments().map((record) => record.id), ['import_valid']);
+  });
+
+  it('assigns a new record ID when an imported ID collides with an existing record', () => {
+    const existing = createMockAssessment('same_id', '2026-08-01', 90.0);
+    saveAssessment(existing);
+    const incoming = createMockAssessment('same_id', '2026-08-02', 88.0);
+
+    const result = importAssessmentsJson(JSON.stringify([incoming]));
+    const records = getSavedAssessments();
+    assert.equal(result.importedCount, 1);
+    assert.equal(records.length, 2);
+    assert.equal(new Set(records.map((record) => record.id)).size, 2);
+    assert.ok(records.some((record) => record.inputs.weightKg === 88.0));
+  });
+
   it('seeds demo progress data with 4 sequential visits', () => {
     const demoRecords = seedDemoProgressData('Ahmed Mansour');
     assert.equal(demoRecords.length, 4);
