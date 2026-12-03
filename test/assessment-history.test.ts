@@ -128,6 +128,8 @@ describe('Patient Assessment History & Progress Tracking', () => {
       },
     };
     try {
+      clearAllAssessments();
+      values.set('ncp_patient_assessments_v1', '{broken-json');
       const records = getSavedAssessments();
       assert.equal(records.length, 0);
       const backups = [...values.entries()].filter(([key]) => key.startsWith('ncp_patient_assessments_corrupt_backup_'));
