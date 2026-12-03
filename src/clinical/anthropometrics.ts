@@ -409,12 +409,15 @@ export function runCompleteAnthropometricAssessment(params: {
   const bsa = calculateBSA(params.heightCm, params.weightKg);
   const ibwResult = calculateIdealBodyWeight(params.heightCm, params.weightKg, params.sex);
   const bodyComposition = calculateBodyComposition(params.weightKg, params.heightCm, params.bodyFatPercentage);
-  const cardioMetabolicRisk = calculateCardioMetabolicRisk(
-    params.sex,
-    params.heightCm,
-    params.waistCm,
-    params.hipCm
-  );
+  // Adult waist/hip risk cutoffs are not applied to children or adolescents.
+  const cardioMetabolicRisk = params.ageYears < 19
+    ? {}
+    : calculateCardioMetabolicRisk(
+        params.sex,
+        params.heightCm,
+        params.waistCm,
+        params.hipCm
+      );
 
   return {
     bmiResult,
