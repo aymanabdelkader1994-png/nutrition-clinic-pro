@@ -556,13 +556,30 @@ export function createNewRecallSession(params: {
   patientId?: string;
 }): RecallSession {
   const targetDays = validateRecallPeriodDays(params.targetDays || 1);
-  const start = params.startDate ? new Date(params.startDate) : new Date();
+  let startDateUtc: Date;
+  if (params.startDate !== undefined) {
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(params.startDate)) {
+      throw new Error('Recall start date must use YYYY-MM-DD format.');
+    }
+    const [year, month, day] = params.startDate.split('-').map(Number);
+    if (year < 1900 || year > 2100) throw new Error('Recall start date is outside the supported calendar range.');
+    startDateUtc = new Date(Date.UTC(year, month - 1, day));
+    if (startDateUtc.getUTCFullYear() !== year || startDateUtc.getUTCMonth() !== month - 1 || startDateUtc.getUTCDate() !== day) {
+      throw new Error('Recall start date is not a valid calendar date.');
+    }
+  } else {
+    const now = new Date();
+    startDateUtc = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  }
 
   const days: RecallDay[] = [];
   for (let i = 1; i <= targetDays; i++) {
-    const dayDate = new Date(start);
-    dayDate.setDate(start.getDate() - (targetDays - i));
-    const dateStr = dayDate.toISOString().split('T')[0];
+    const dayDate = new Date(Date.UTC(
+      startDateUtc.getUTCFullYear(),
+      startDateUtc.getUTCMonth(),
+      startDateUtc.getUTCDate() - (targetDays - i)
+    ));
+    const dateStr = `${dayDate.getUTCFullYear()}-${String(dayDate.getUTCMonth() + 1).padStart(2, '0')}-${String(dayDate.getUTCDate()).padStart(2, '0')}`;
 
     const meals: RecallMeal[] = [
       {

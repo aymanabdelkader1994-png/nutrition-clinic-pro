@@ -54,6 +54,22 @@ describe('Phase 3: 24-Hour Dietary Recall Engine Tests', () => {
       assert.throws(() => validateRecallPeriodDays(NaN), /Recall period must be 1, 2, or 3 days/);
     });
 
+    it('creates recall calendar dates consistently across timezones and rejects invalid dates', () => {
+      const originalTimezone = process.env.TZ;
+      try {
+        for (const timezone of ['UTC', 'America/Los_Angeles', 'Asia/Kolkata', 'Africa/Cairo']) {
+          process.env.TZ = timezone;
+          const session = createNewRecallSession({ targetDays: 3, startDate: '2026-03-09' });
+          assert.deepEqual(session.days.map((day) => day.date), ['2026-03-07', '2026-03-08', '2026-03-09']);
+        }
+      } finally {
+        if (originalTimezone === undefined) delete process.env.TZ;
+        else process.env.TZ = originalTimezone;
+      }
+      assert.throws(() => createNewRecallSession({ targetDays: 1, startDate: '2026-02-30' }), /valid calendar date/);
+      assert.throws(() => createNewRecallSession({ targetDays: 1, startDate: '03/09/2026' }), /YYYY-MM-DD/);
+    });
+
     it('validates strictly positive, finite numbers for intake quantities', () => {
       assert.equal(validateIntakeQuantity(1.5), 1.5);
       assert.equal(validateIntakeQuantity(100), 100);
