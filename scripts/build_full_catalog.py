@@ -367,6 +367,7 @@ def publish_catalog_transaction(staging_dir, data_dir, filenames, simulate_fail_
     backup_dir = tempfile.mkdtemp(prefix="ncp_catalog_backup_")
     existed_before = {}
     tmp_paths = []
+    preserve_backup = False
     try:
         # 1. Backup existing production files
         for fn in filenames:
@@ -398,13 +399,27 @@ def publish_catalog_transaction(staging_dir, data_dir, filenames, simulate_fail_
             os.replace(tmp_dst, dst)
     except Exception as pub_err:
         print(f"\nPUBLICATION FAILED ({pub_err}); ROLLING BACK ALL CATALOG FILES...")
+        rollback_errors = []
         for fn in filenames:
             dst = os.path.join(data_dir, fn)
             bak = os.path.join(backup_dir, fn)
-            if existed_before.get(fn) and os.path.exists(bak):
-                shutil.copy2(bak, dst)
-            elif not existed_before.get(fn) and os.path.exists(dst):
-                os.remove(dst)
+            try:
+                if existed_before.get(fn):
+                    if not os.path.exists(bak):
+                        raise FileNotFoundError(f"Backup missing for existing catalog file {fn}")
+                    shutil.copy2(bak, dst)
+                elif os.path.exists(dst):
+                    os.remove(dst)
+            except Exception as rollback_err:
+                rollback_errors.append(f"{fn}: {rollback_err}")
+
+        if rollback_errors:
+            preserve_backup = True
+            details = "; ".join(rollback_errors)
+            raise RuntimeError(
+                f"Publication failed ({pub_err}); rollback incomplete ({details}); "
+                f"backup preserved at {backup_dir}"
+            ) from pub_err
         raise
     finally:
         for tp in tmp_paths:
@@ -413,7 +428,8 @@ def publish_catalog_transaction(staging_dir, data_dir, filenames, simulate_fail_
                     os.remove(tp)
                 except OSError:
                     pass
-        shutil.rmtree(backup_dir, ignore_errors=True)
+        if not preserve_backup:
+            shutil.rmtree(backup_dir, ignore_errors=True)
 
 
 def run_generators(scripts_dir=SCRIPTS_DIR, data_dir=DATA_DIR, staging_dir_override=None, simulate_publish_fail_after=None):
