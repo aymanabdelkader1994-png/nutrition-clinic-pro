@@ -568,15 +568,19 @@ export function runCompleteEnergyAssessment(params: {
     suitabilityNoteEn: 'WHO international baseline standard.',
   };
 
-  // Select primary recommended equation:
-  // If muscular with LBM -> Cunningham or Katch-McArdle
-  // Default general & obesity -> Mifflin-St Jeor
-  let primaryRecommended: EnergyEquationId = 'mifflin_st_jeor';
-  if (preferredEquation && results[preferredEquation]?.isAppropriate) {
-    primaryRecommended = preferredEquation;
-  } else if (leanBodyMassKg && leanBodyMassKg > 0 && results.cunningham?.isAppropriate) {
-    primaryRecommended = 'mifflin_st_jeor'; // Still keep Mifflin as primary clinical default unless preferred
+  // Select the requested equation explicitly. Never silently substitute Mifflin
+  // when a user-selected equation is unavailable or clinically inappropriate.
+  if (preferredEquation !== undefined) {
+    const preferredResult = results[preferredEquation];
+    if (!preferredResult) {
+      throw new Error(`Selected energy equation "${String(preferredEquation)}" cannot be calculated with the available patient data. Katch-McArdle and Cunningham require lean body mass.`);
+    }
+    if (!preferredResult.isAppropriate) {
+      throw new Error(`Selected energy equation "${preferredEquation}" is not clinically appropriate for this patient. Choose another equation.`);
+    }
   }
+
+  const primaryRecommended: EnergyEquationId = preferredEquation ?? 'mifflin_st_jeor';
 
   const primaryObj = results[primaryRecommended]!;
   const recommendedBmr = primaryObj.bmrKcal;

@@ -265,6 +265,12 @@ describe('5. Deterministic Energy Equations (Literature Benchmarks)', () => {
 });
 
 describe('6. Total Energy Assessment, Clinical Multipliers & Safety Alerts', () => {
+  it('does not silently substitute Mifflin when the selected energy equation is unavailable', () => {
+    const base = { actualWeightKg: 80, heightCm: 180, ageYears: 30, sex: 'male' as const, activityLevel: 'sedentary' as const };
+    assert.throws(() => runCompleteEnergyAssessment({ ...base, preferredEquation: 'katch_mcardle' }), /require lean body mass/);
+    assert.throws(() => runCompleteEnergyAssessment({ ...base, preferredEquation: 'not_an_equation' as any }), /cannot be calculated/);
+  });
+
   it('applies PAL and Clinical Stress Factor deterministically', () => {
     // Male 80kg, 180cm, 30y -> Mifflin BMR = 1780 kcal
     // Activity: Lightly active (PAL = 1.375)
