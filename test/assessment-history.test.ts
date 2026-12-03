@@ -174,6 +174,25 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.ok(stats.averageWeeklyWeightDeltaKg! < -0.8 && stats.averageWeeklyWeightDeltaKg! > -1.1);
   });
 
+  it('keeps visit calendar labels correct in western timezones and counts days across DST', () => {
+    const originalTimezone = process.env.TZ;
+    process.env.TZ = 'America/Los_Angeles';
+    try {
+      const first = createMockAssessment('tz_1', '2026-03-07', 90.0);
+      const second = createMockAssessment('tz_2', '2026-03-09', 89.0);
+      const { points, stats } = calculateProgressTrends([first, second]);
+      const expectedLabel = new Date(2026, 2, 7, 12).toLocaleDateString(undefined, {
+        month: 'short', day: 'numeric', year: 'numeric',
+      });
+      assert.equal(points[0].dateLabel, expectedLabel);
+      assert.equal(points[0].visitDate, '2026-03-07');
+      assert.equal(stats?.totalDays, 2);
+    } finally {
+      if (originalTimezone === undefined) delete process.env.TZ;
+      else process.env.TZ = originalTimezone;
+    }
+  });
+
   it('filters trends by selected patient name and lists distinct patients', () => {
     saveAssessment(createMockAssessment('asmt_1', '2026-08-01', 100.0, 175, 2100, 'Patient Alpha'));
     saveAssessment(createMockAssessment('asmt_2', '2026-09-01', 96.0, 175, 2050, 'Patient Alpha'));
