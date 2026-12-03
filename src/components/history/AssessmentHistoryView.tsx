@@ -489,6 +489,7 @@ export function AssessmentHistoryView({
               </div>
 
               {/* 3. Caloric Requirements Card */}
+              {stats.latestTargetKcal !== null && (
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-500">
@@ -518,6 +519,7 @@ export function AssessmentHistoryView({
                   </span>
                 </div>
               </div>
+              )}
 
               {/* 4. Follow-up Timeline Summary */}
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -988,6 +990,8 @@ export function AssessmentHistoryView({
                 <h4 className="font-bold text-slate-900 mb-2 border-b border-slate-100 pb-1">
                   {isAr ? 'الاحتياجات الطاقية وتوزيع المغذيات' : 'Energy & Macronutrient Distribution'}
                 </h4>
+                {inspectRecord.energy && inspectRecord.macronutrients ? (
+                <>
                 <div className="grid grid-cols-3 gap-3 mb-3">
                   <div>
                     <span className="text-slate-400 block">{isAr ? 'معدل الأيض الأساسي (BMR):' : 'BMR / REE:'}</span>
@@ -1018,6 +1022,14 @@ export function AssessmentHistoryView({
                     <span className="font-bold text-slate-800">{(inspectRecord.macronutrients?.fatGrams ?? '—')}g ({inspectRecord.inputs.fatPercent}%)</span>
                   </div>
                 </div>
+                </>
+                ) : (
+                  <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-800">
+                    {isAr
+                      ? 'لم تُحسب احتياجات الطاقة والماكروز لهذا التقييم؛ لم تُستخدم معادلات البالغين مع الأطفال والمراهقين.'
+                      : 'Energy and macronutrient targets were not calculated; adult equations were not applied to this pediatric assessment.'}
+                  </p>
+                )}
               </div>
 
               {/* Notes */}
