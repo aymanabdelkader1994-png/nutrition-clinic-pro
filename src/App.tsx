@@ -1078,15 +1078,31 @@ export default function App() {
                   <div className="rounded-xl bg-slate-50 p-3">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
-                        <span className="text-xs text-slate-500">
-                          {isAr ? 'الوزن المثالي الموصى به (صيغة ديفاين Devine):' : 'Ideal Body Weight (Devine):'}
-                        </span>
-                        <span className="block text-sm font-bold text-slate-800">
-                          {anthropometrics.ibwResult.devineKg} {isAr ? 'كجم' : 'kg'}
-                        </span>
-                        <span className="text-[11px] text-slate-400">
-                          {isAr ? `هاموي: ${anthropometrics.ibwResult.hamwiKg} كجم | روبنسون: ${anthropometrics.ibwResult.robinsonKg} كجم` : `Hamwi: ${anthropometrics.ibwResult.hamwiKg} kg | Robinson: ${anthropometrics.ibwResult.robinsonKg} kg`}
-                        </span>
+                        {anthropometrics.bmiResult.isPediatric ? (
+                          <>
+                            <span className="text-xs text-slate-500">
+                              {isAr ? 'الوزن المثالي للبالغين:' : 'Adult Ideal Body Weight:'}
+                            </span>
+                            <span className="mt-1 block text-xs font-semibold text-slate-600">
+                              {isAr ? 'غير منطبق على الأطفال والمراهقين' : 'Not applicable to children and adolescents'}
+                            </span>
+                            <span className="block text-[10px] text-slate-400">
+                              {isAr ? 'معادلات Devine وHamwi وRobinson مخصصة للبالغين' : 'Devine, Hamwi, and Robinson equations are intended for adults'}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <span className="text-xs text-slate-500">
+                              {isAr ? 'الوزن المثالي الموصى به (صيغة ديفاين Devine):' : 'Ideal Body Weight (Devine):'}
+                            </span>
+                            <span className="block text-sm font-bold text-slate-800">
+                              {anthropometrics.ibwResult.devineKg} {isAr ? 'كجم' : 'kg'}
+                            </span>
+                            <span className="text-[11px] text-slate-400">
+                              {isAr ? `هاموي: ${anthropometrics.ibwResult.hamwiKg} كجم | روبنسون: ${anthropometrics.ibwResult.robinsonKg} كجم` : `Hamwi: ${anthropometrics.ibwResult.hamwiKg} kg | Robinson: ${anthropometrics.ibwResult.robinsonKg} kg`}
+                            </span>
+                          </>
+                        )}
                       </div>
 
                       <div>
