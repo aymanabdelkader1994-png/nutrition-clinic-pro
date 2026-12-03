@@ -240,6 +240,7 @@ function isValidAssessmentRecord(item: unknown): item is PatientAssessmentRecord
 
   if (!text(record.id) || !text(record.patientName) || !text(record.timestamp) || !text(record.visitDate)) return false;
   if (!Number.isFinite(Date.parse(record.timestamp)) || !isValidCalendarDate(record.visitDate)) return false;
+  if (record.patientId !== undefined && !text(record.patientId)) return false;
   if (record.patientIdOrMrn !== undefined && typeof record.patientIdOrMrn !== 'string') return false;
   if (record.notes !== undefined && typeof record.notes !== 'string') return false;
 

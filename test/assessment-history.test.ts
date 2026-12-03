@@ -276,6 +276,16 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.equal(calculateProgressTrends([savedFirst, savedSecond], options[0].value).points.length, 1);
   });
 
+  it('keeps legacy same-name records without MRNs separate in patient filters', () => {
+    const first = createMockAssessment('legacy_a', '2026-08-01', 80, 175, 1900, 'Mohamed Ali');
+    const second = createMockAssessment('legacy_b', '2026-08-02', 70, 175, 1800, 'Mohamed Ali');
+    first.patientIdOrMrn = undefined;
+    second.patientIdOrMrn = undefined;
+    const options = getDistinctPatientOptions([first, second]);
+    assert.equal(options.length, 2);
+    assert.equal(calculateProgressTrends([first, second], options[0].value).points.length, 1);
+  });
+
   it('separates patients with identical names when their MRNs differ', () => {
     const patientA1 = createMockAssessment('mrn_a_1', '2026-08-01', 100.0, 175, 2100, 'Mohamed Ali');
     const patientA2 = createMockAssessment('mrn_a_2', '2026-09-01', 95.0, 175, 2050, 'Mohamed Ali');

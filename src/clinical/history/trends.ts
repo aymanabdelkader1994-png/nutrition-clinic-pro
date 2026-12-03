@@ -101,6 +101,9 @@ export function calculateProgressTrends(
     if (selection.startsWith('patient:')) {
       const targetId = selection.slice(8);
       filtered = records.filter((record) => record.patientId === targetId);
+    } else if (selection.startsWith('legacy:')) {
+      const targetRecordId = selection.slice(7);
+      filtered = records.filter((record) => record.id === targetRecordId);
     } else if (selection.startsWith('mrn:')) {
       const targetMrn = selection.slice(4).toLocaleLowerCase();
       filtered = records.filter((r) => (r.patientIdOrMrn ?? '').trim().toLocaleLowerCase() === targetMrn);
