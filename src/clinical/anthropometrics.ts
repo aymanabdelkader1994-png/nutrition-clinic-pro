@@ -41,6 +41,15 @@ export function calculateBMI(
   if (!Number.isFinite(ageYears) || ageYears < 0) {
     throw new Error('Age must be a valid non-negative number.');
   }
+  if (weightKg < 1 || weightKg > 500) {
+    throw new Error('Weight must be within the supported clinical input range (1-500 kg).');
+  }
+  if (heightCm < 30 || heightCm > 250) {
+    throw new Error('Height must be within the supported clinical input range (30-250 cm).');
+  }
+  if (ageYears > 120) {
+    throw new Error('Age must be within the supported clinical input range (0-120 years).');
+  }
 
   const heightMeters = heightCm / 100;
   const bmiRaw = weightKg / (heightMeters * heightMeters);
@@ -301,6 +310,12 @@ export function calculateCardioMetabolicRisk(
 
   if (waistCm === undefined || waistCm === null || !Number.isFinite(waistCm) || waistCm <= 0) {
     return {};
+  }
+  if (waistCm < 20 || waistCm > 300) {
+    throw new Error('Waist circumference must be within the supported clinical input range (20-300 cm).');
+  }
+  if (hipCm !== undefined && hipCm !== null && (!Number.isFinite(hipCm) || hipCm < 20 || hipCm > 300)) {
+    throw new Error('Hip circumference must be within the supported clinical input range (20-300 cm).');
   }
 
   let waistRiskLabelAr = 'محيط خصر طبيعي';
