@@ -391,7 +391,7 @@ describe('Patient Assessment History & Progress Tracking', () => {
     delete pediatricWithAdultIBW.macronutrients;
     const result = importAssessmentsJson(JSON.stringify({ records: [pediatricWithAdultIBW] }));
     assert.equal(result.importedCount, 0);
-    assert.equal(result.errors.length, 1);
+    assert.ok(result.errors.some((message) => message.includes('skipped:')));
   });
 
   it('continues rejecting adult assessments that omit required energy or macronutrients', () => {
