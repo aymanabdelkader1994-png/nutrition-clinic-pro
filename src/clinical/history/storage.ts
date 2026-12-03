@@ -136,12 +136,15 @@ export function clearAllAssessments(): void {
   if (isLocalStorageAvailable()) {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      memoryFallbackActive = false;
     } catch (err) {
       console.error('Failed to clear localStorage assessments:', err);
+      memoryFallbackActive = true;
     }
+  } else {
+    memoryFallbackActive = true;
   }
   memoryFallback = [];
-  memoryFallbackActive = false;
 }
 
 /**
@@ -406,10 +409,19 @@ export function seedDemoProgressData(patientName = 'Ahmed Mansour (أحمد من
     };
   });
 
+  const existing = getSavedAssessments().filter((r) => !r.id.startsWith('demo_'));
+  const merged = [...records, ...existing];
+  memoryFallback = merged;
   if (isLocalStorageAvailable()) {
-    const existing = getSavedAssessments().filter((r) => !r.id.startsWith('demo_'));
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify([...records, ...existing]));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      memoryFallbackActive = false;
+    } catch (err) {
+      console.warn('Failed to persist demo records; keeping them for this session only:', err);
+      memoryFallbackActive = true;
+    }
+  } else {
+    memoryFallbackActive = true;
   }
-  memoryFallback = [...records];
   return records;
 }
