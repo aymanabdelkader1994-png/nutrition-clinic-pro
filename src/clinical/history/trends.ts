@@ -6,15 +6,46 @@
 import { PatientAssessmentRecord, ProgressTrendPoint, TrendStatistics } from './types';
 
 /**
+ * Parses a YYYY-MM-DD calendar date as a local midday Date for display.
+ * Date-only ISO strings are parsed as UTC by JavaScript and can display as
+ * the previous day in western timezones; constructing local components avoids that.
+ */
+function parseLocalCalendarDate(value: string): Date | null {
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(year, month - 1, day, 12, 0, 0, 0);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  return date;
+}
+
+function calendarDayOrdinal(value: string, timestamp: string): number {
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value);
+  if (match) {
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day) {
+      return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+    }
+  }
+  const fallback = Date.parse(timestamp);
+  return Number.isFinite(fallback) ? Math.floor(fallback / 86400000) : 0;
+}
+
+/**
  * Sorts assessment records chronologically (oldest to newest).
  */
 export function sortAssessmentsChronologically(
   records: PatientAssessmentRecord[]
 ): PatientAssessmentRecord[] {
   return [...records].sort((a, b) => {
-    const timeA = new Date(a.visitDate || a.timestamp).getTime();
-    const timeB = new Date(b.visitDate || b.timestamp).getTime();
-    return timeA - timeB;
+    const dayA = calendarDayOrdinal(a.visitDate, a.timestamp);
+    const dayB = calendarDayOrdinal(b.visitDate, b.timestamp);
+    return dayA - dayB;
   });
 }
 
@@ -56,7 +87,7 @@ export function calculateProgressTrends(
   const sorted = sortAssessmentsChronologically(filtered);
 
   const points: ProgressTrendPoint[] = sorted.map((r) => {
-    const d = new Date(r.visitDate || r.timestamp);
+    const d = parseLocalCalendarDate(r.visitDate) ?? new Date(r.timestamp);
     const dateLabel = !isNaN(d.getTime())
       ? d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
       : r.visitDate;
@@ -79,10 +110,9 @@ export function calculateProgressTrends(
   const first = points[0];
   const latest = points[points.length - 1];
 
-  const firstDate = new Date(first.visitDate || first.timestamp);
-  const latestDate = new Date(latest.visitDate || latest.timestamp);
-  const diffMs = Math.max(0, latestDate.getTime() - firstDate.getTime());
-  const totalDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+  const firstDay = calendarDayOrdinal(first.visitDate, first.timestamp);
+  const latestDay = calendarDayOrdinal(latest.visitDate, latest.timestamp);
+  const totalDays = Math.max(0, latestDay - firstDay);
 
   const weightDeltaKg = Math.round((latest.weightKg - first.weightKg) * 10) / 10;
   const weightChangePercent =
