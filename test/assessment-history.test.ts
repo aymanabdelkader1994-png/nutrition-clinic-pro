@@ -93,6 +93,30 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.equal(isAssessmentStoragePersistent(), false);
   });
 
+  it('continues reading existing records when localStorage is full and writes are blocked', () => {
+    const previousWindow = (globalThis as any).window;
+    const values = new Map<string, string>();
+    (globalThis as any).window = {
+      localStorage: {
+        setItem() { throw new Error('QuotaExceededError'); },
+        getItem(key: string) { return values.get(key) ?? null; },
+        removeItem(key: string) { values.delete(key); },
+      },
+    };
+    try {
+      clearAllAssessments();
+      const existing = createMockAssessment('already_persisted', '2026-08-01', 90.0);
+      values.set('ncp_patient_assessments_v1', JSON.stringify([existing]));
+      assert.equal(isAssessmentStoragePersistent(), false);
+      assert.equal(getSavedAssessments().length, 1);
+      assert.equal(getSavedAssessments()[0].id, 'already_persisted');
+    } finally {
+      if (previousWindow === undefined) delete (globalThis as any).window;
+      else (globalThis as any).window = previousWindow;
+      clearAllAssessments();
+    }
+  });
+
   it('keeps a saved assessment readable and flags non-durable storage after a quota-style write failure', () => {
     const previousWindow = (globalThis as any).window;
     const values = new Map<string, string>();
