@@ -412,6 +412,23 @@ describe('8. Arabic Text Normalization & Bilingual Search', () => {
     assert.ok(punctuationQuery.some((food) => food.id === 'food_ful_medames_cooked_plain'));
   });
 
+  it('preserves the analytical-vs-exchange-only nutrient boundary across the full food catalog', () => {
+    const coreKeys = ['caloriesKcal', 'carbsG', 'proteinG', 'fatG'] as const;
+    const all = getAllFoodItems();
+    assert.ok(all.length > 0);
+    for (const food of all) {
+      for (const key of coreKeys) {
+        const value = food.nutrients100g[key];
+        if (food.compositionBasis === 'exchange_only') {
+          assert.equal(value, null, `${food.id}: exchange-only ${key} must remain unknown, not zero`);
+          assert.ok(food.nutrients100g.missingNutrientKeys.includes(key), `${food.id}: missing ${key} must be declared`);
+        } else {
+          assert.equal(typeof value, 'number', `${food.id}: ${food.compositionBasis} must provide analytical ${key}`);
+        }
+      }
+    }
+  });
+
   it('performs robust search matching normalized terms in English and Arabic', () => {
     const all = getAllFoodItems();
     const resultsRiceAr = searchFoodItems(all, 'ارز');
