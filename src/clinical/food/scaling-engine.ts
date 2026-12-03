@@ -90,6 +90,8 @@ export function scaleNutrientProfile(
     proteinG: scaleOptionalNutrient(nutrients100g.proteinG, netWeightG, 2),
     fatG: scaleOptionalNutrient(nutrients100g.fatG, netWeightG, 2),
     fiberG: scaleOptionalNutrient(nutrients100g.fiberG, netWeightG, 2),
+    totalSugarsG: scaleOptionalNutrient(nutrients100g.totalSugarsG, netWeightG, 2),
+    addedSugarsG: scaleOptionalNutrient(nutrients100g.addedSugarsG, netWeightG, 2),
     saturatedFatG: scaleOptionalNutrient(nutrients100g.saturatedFatG, netWeightG, 2),
     transFatG: scaleOptionalNutrient(nutrients100g.transFatG, netWeightG, 2),
     monounsaturatedFatG: scaleOptionalNutrient(nutrients100g.monounsaturatedFatG, netWeightG, 2),
