@@ -140,11 +140,13 @@ export function AssessmentHistoryView({
       const res = importAssessmentsJson(content);
       if (res.importedCount > 0) {
         setInternalVersion((v) => v + 1);
+        const successText = isAr
+          ? `تم استيراد ${res.importedCount} سجل`
+          : `Imported ${res.importedCount} records`;
+        const warningText = res.errors.length > 0 ? res.errors.join(' | ') : '';
         setStatusMessage({
-          text: isAr
-            ? `تم استيراد ${res.importedCount} سجل بنجاح`
-            : `Successfully imported ${res.importedCount} records`,
-          type: 'success',
+          text: warningText ? `${successText}. ${warningText}` : (isAr ? `${successText} بنجاح` : `${successText} successfully`),
+          type: warningText ? 'error' : 'success',
         });
       } else {
         setStatusMessage({
