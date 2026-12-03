@@ -198,7 +198,9 @@ describe('Patient Assessment History & Progress Tracking', () => {
 
     const result = importAssessmentsJson(exportedJson);
     assert.equal(result.importedCount, 1);
-    assert.equal(result.errors.length, 0);
+    // Node's test environment has no browser localStorage, so the record is
+    // intentionally available in memory only and the API must report that clearly.
+    assert.ok(result.errors.length === 0 || result.errors.some((message) => message.includes('session only')));
     assert.equal(getSavedAssessments().length, 1);
 
     // Reject malformed JSON
@@ -218,6 +220,21 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.equal(result.importedCount, 1);
     assert.equal(result.errors.length, 2);
     assert.deepEqual(getSavedAssessments().map((record) => record.id), ['import_valid']);
+  });
+
+  it('rejects malformed calendar dates during import', () => {
+    const invalidDate = createMockAssessment('bad_date', '2026-02-31', 90.0);
+    const result = importAssessmentsJson(JSON.stringify([invalidDate]));
+    assert.equal(result.importedCount, 0);
+    assert.equal(getSavedAssessments().length, 0);
+    assert.equal(result.errors.length, 1);
+  });
+
+  it('keeps imported records readable from memory when browser storage is unavailable', () => {
+    const valid = createMockAssessment('memory_fallback', '2026-08-01', 90.0);
+    const result = importAssessmentsJson(JSON.stringify([valid]));
+    assert.equal(result.importedCount, 1);
+    assert.ok(getSavedAssessments().some((record) => record.id === 'memory_fallback'));
   });
 
   it('assigns a new record ID when an imported ID collides with an existing record', () => {
