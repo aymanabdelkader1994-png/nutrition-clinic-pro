@@ -116,6 +116,7 @@ interface NutrientDef {
   nameEn: string;
   nameAr: string;
   unit: string;
+  optional?: boolean;
 }
 
 const TRACKED_NUTRIENTS: NutrientDef[] = [
@@ -125,6 +126,8 @@ const TRACKED_NUTRIENTS: NutrientDef[] = [
   { key: 'availableCarbsG', nameEn: 'Available Carbohydrates', nameAr: 'الكربوهيدرات المتاحة', unit: 'g' },
   { key: 'fatG', nameEn: 'Total Fat', nameAr: 'الدهون الكلية', unit: 'g' },
   { key: 'fiberG', nameEn: 'Dietary Fiber', nameAr: 'الألياف الغذائية', unit: 'g' },
+  { key: 'totalSugarsG', nameEn: 'Total Sugars', nameAr: 'إجمالي السكريات', unit: 'g', optional: true },
+  { key: 'addedSugarsG', nameEn: 'Added Sugars', nameAr: 'السكريات المضافة', unit: 'g', optional: true },
   { key: 'saturatedFatG', nameEn: 'Saturated Fat', nameAr: 'الدهون المشبعة', unit: 'g' },
   { key: 'sodiumMg', nameEn: 'Sodium', nameAr: 'الصوديوم', unit: 'mg' },
   { key: 'potassiumMg', nameEn: 'Potassium', nameAr: 'البوتاسيوم', unit: 'mg' },
@@ -167,7 +170,7 @@ export function aggregateRecallEntries(entries: RecallEntry[]): RecallNutrientSu
     }
 
     const isComplete = knownEntriesCount > 0 && missingEntriesCount === 0;
-    if (missingEntriesCount > 0) {
+    if (missingEntriesCount > 0 && !def.optional) {
       hasIncompleteNutrients = true;
     }
 
@@ -191,6 +194,8 @@ export function aggregateRecallEntries(entries: RecallEntry[]): RecallNutrientSu
     availableCarbsG: summaryAccumulator['availableCarbsG'],
     fatG: summaryAccumulator['fatG'],
     fiberG: summaryAccumulator['fiberG'],
+    totalSugarsG: summaryAccumulator['totalSugarsG'],
+    addedSugarsG: summaryAccumulator['addedSugarsG'],
     saturatedFatG: summaryAccumulator['saturatedFatG'],
     sodiumMg: summaryAccumulator['sodiumMg'],
     potassiumMg: summaryAccumulator['potassiumMg'],
