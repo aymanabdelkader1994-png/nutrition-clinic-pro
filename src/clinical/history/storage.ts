@@ -9,6 +9,7 @@ const STORAGE_KEY = 'ncp_patient_assessments_v1';
 
 // In-memory fallback for environments without localStorage access
 let memoryFallback: PatientAssessmentRecord[] = [];
+let memoryFallbackActive = false;
 
 function isLocalStorageAvailable(): boolean {
   try {
@@ -26,17 +27,22 @@ function isLocalStorageAvailable(): boolean {
  * Retrieves all saved patient assessment records.
  */
 export function getSavedAssessments(): PatientAssessmentRecord[] {
-  if (!isLocalStorageAvailable()) {
+  if (memoryFallbackActive || !isLocalStorageAvailable()) {
     return [...memoryFallback];
   }
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
+    if (!raw) {
+      memoryFallback = [];
+      return [];
+    }
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
+    if (!Array.isArray(parsed)) throw new Error('Stored assessment data is not an array');
+    memoryFallback = parsed;
     return parsed;
   } catch (err) {
     console.error('Failed to read assessments from localStorage:', err);
+    memoryFallbackActive = true;
     return [...memoryFallback];
   }
 }
@@ -75,12 +81,16 @@ export function saveAssessment(
   if (isLocalStorageAvailable()) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedList));
+      memoryFallback = updatedList;
+      memoryFallbackActive = false;
     } catch (err) {
       console.warn('LocalStorage save failed, using memory fallback:', err);
       memoryFallback = updatedList;
+      memoryFallbackActive = true;
     }
   } else {
     memoryFallback = updatedList;
+    memoryFallbackActive = true;
   }
 
   return finalRecord;
@@ -105,11 +115,17 @@ export function deleteAssessment(id: string): boolean {
   if (isLocalStorageAvailable()) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+      memoryFallback = filtered;
+      memoryFallbackActive = false;
     } catch (err) {
       console.error('Failed to update localStorage after delete:', err);
+      memoryFallback = filtered;
+      memoryFallbackActive = true;
     }
+  } else {
+    memoryFallback = filtered;
+    memoryFallbackActive = true;
   }
-  memoryFallback = filtered;
   return true;
 }
 
@@ -125,6 +141,7 @@ export function clearAllAssessments(): void {
     }
   }
   memoryFallback = [];
+  memoryFallbackActive = false;
 }
 
 /**
@@ -238,10 +255,13 @@ export function importAssessmentsJson(
     if (isLocalStorageAvailable()) {
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        memoryFallbackActive = false;
       } catch {
+        memoryFallbackActive = true;
         errors.push('Import is available in this session only: browser storage could not be written. Export a backup before closing the page.');
       }
     } else {
+      memoryFallbackActive = true;
       errors.push('Import is available in this session only: browser storage is unavailable. Export a backup before closing the page.');
     }
 
