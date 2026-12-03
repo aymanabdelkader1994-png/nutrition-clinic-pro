@@ -118,7 +118,14 @@ export function saveAssessment(
   const matchingMrnRecord = normalizedMrn
     ? current.find((item) => normalizeMrn(item.patientIdOrMrn) === normalizedMrn)
     : undefined;
-  const patientId = record.patientId || existingRecord?.patientId || matchingMrnRecord?.patientId || (normalizedMrn ? `patient_mrn:${normalizedMrn}` : createPatientId());
+  const explicitIdConflict = record.patientId
+    ? current.some((item) => item.patientId === record.patientId && normalizedMrn && normalizeMrn(item.patientIdOrMrn) && normalizeMrn(item.patientIdOrMrn) !== normalizedMrn)
+    : false;
+  const existingIdentityCompatible = existingRecord && (!normalizedMrn || !normalizeMrn(existingRecord.patientIdOrMrn) || normalizeMrn(existingRecord.patientIdOrMrn) === normalizedMrn);
+  const patientId = matchingMrnRecord?.patientId
+    || (!explicitIdConflict ? record.patientId : undefined)
+    || (existingIdentityCompatible ? existingRecord?.patientId : undefined)
+    || (normalizedMrn ? `patient_mrn:${normalizedMrn}` : createPatientId());
 
   const finalRecord: PatientAssessmentRecord = {
     ...record,
@@ -328,12 +335,20 @@ export function importAssessmentsJson(
         : `asmt_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
       const normalizedMrn = normalizeMrn(item.patientIdOrMrn);
+      const knownRecords = [...toAdd, ...current];
       const matchingPatient = normalizedMrn
-        ? [...toAdd, ...current].find((record) => normalizeMrn(record.patientIdOrMrn) === normalizedMrn)
+        ? knownRecords.find((record) => normalizeMrn(record.patientIdOrMrn) === normalizedMrn)
         : undefined;
+      const conflictingIdentity = !matchingPatient && item.patientId
+        ? knownRecords.find((record) => record.patientId === item.patientId && normalizeMrn(record.patientIdOrMrn) && normalizedMrn && normalizeMrn(record.patientIdOrMrn) !== normalizedMrn)
+        : undefined;
+      if (conflictingIdentity) {
+        errors.push(`Record #${i + 1} skipped: patient identity conflicts with a different MRN`);
+        continue;
+      }
       toAdd.push({
         ...item,
-        patientId: item.patientId || matchingPatient?.patientId || (normalizedMrn ? `patient_mrn:${normalizedMrn}` : createPatientId()),
+        patientId: matchingPatient?.patientId || item.patientId || (normalizedMrn ? `patient_mrn:${normalizedMrn}` : createPatientId()),
         id,
         patientName: item.patientName || 'Imported Patient',
         timestamp: item.timestamp || new Date().toISOString(),

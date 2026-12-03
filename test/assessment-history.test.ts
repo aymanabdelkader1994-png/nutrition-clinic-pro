@@ -289,6 +289,39 @@ describe('Patient Assessment History & Progress Tracking', () => {
     assert.equal(betaTrends.stats?.weightDeltaKg, 0);
   });
 
+  it('reconciles imported patient IDs by MRN and rejects one internal ID assigned to different MRNs', () => {
+    const first = createMockAssessment('import_same_mrn_1', '2026-08-10', 80);
+    const second = createMockAssessment('import_same_mrn_2', '2026-08-11', 79);
+    first.patientId = 'export_patient_a';
+    second.patientId = 'export_patient_b';
+    first.patientIdOrMrn = 'MRN-SHARED';
+    second.patientIdOrMrn = 'mrn-shared';
+    const samePatientImport = importAssessmentsJson(JSON.stringify({ records: [first, second] }));
+    assert.equal(samePatientImport.importedCount, 2);
+    const samePatientRecords = getSavedAssessments();
+    assert.equal(samePatientRecords[0].patientId, samePatientRecords[1].patientId);
+
+    clearAllAssessments();
+    const conflictA = createMockAssessment('import_conflict_1', '2026-08-12', 80);
+    const conflictB = createMockAssessment('import_conflict_2', '2026-08-13', 79);
+    conflictA.patientId = 'reused_internal_id';
+    conflictB.patientId = 'reused_internal_id';
+    conflictA.patientIdOrMrn = 'MRN-A';
+    conflictB.patientIdOrMrn = 'MRN-B';
+    const conflictImport = importAssessmentsJson(JSON.stringify({ records: [conflictA, conflictB] }));
+    assert.equal(conflictImport.importedCount, 1);
+    assert.ok(conflictImport.errors.some((message) => message.includes('conflicts with a different MRN')));
+  });
+
+  it('does not reuse a loaded patient ID after the MRN is changed to another patient', () => {
+    const first = saveAssessment(createMockAssessment('identity_save_1', '2026-08-14', 80));
+    const secondInput = createMockAssessment('identity_save_2', '2026-08-15', 79);
+    secondInput.patientId = first.patientId;
+    secondInput.patientIdOrMrn = 'MRN-OTHER';
+    const second = saveAssessment(secondInput);
+    assert.notEqual(first.patientId, second.patientId);
+  });
+
   it('does not merge different patients who share a name when no MRN is available', () => {
     const first = createMockAssessment('same_name_1', '2026-08-01', 80, 175, 1900, 'Mohamed Ali');
     const second = createMockAssessment('same_name_2', '2026-08-02', 70, 175, 1800, 'Mohamed Ali');
