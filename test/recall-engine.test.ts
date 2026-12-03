@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { RecallWorkbench } from '../src/components/recall/RecallWorkbench';
+import { addCalendarDays } from '../src/clinical/calendar';
 
 import {
   getAllFoodItems,
