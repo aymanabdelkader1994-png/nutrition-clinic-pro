@@ -24,6 +24,14 @@ function isLocalStorageAvailable(): boolean {
 }
 
 /**
+ * Indicates whether the current assessment set is persisted in browser storage.
+ * False means records are currently held only in memory and may be lost on reload.
+ */
+export function isAssessmentStoragePersistent(): boolean {
+  return !memoryFallbackActive && isLocalStorageAvailable();
+}
+
+/**
  * Retrieves all saved patient assessment records.
  */
 export function getSavedAssessments(): PatientAssessmentRecord[] {
