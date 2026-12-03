@@ -32,14 +32,14 @@ export function calculateBMI(
   ageYears: number,
   sex: BiologicalSex
 ): BMIClassificationResult {
-  if (!Number.isFinite(weightKg) || weightKg < 0.5 || weightKg > 500) {
-    throw new Error('Weight must be within the supported clinical range (0.5–500 kg).');
+  if (!Number.isFinite(weightKg) || weightKg <= 0) {
+    throw new Error('Weight must be a valid strictly positive number.');
   }
-  if (!Number.isFinite(heightCm) || heightCm < 30 || heightCm > 250) {
-    throw new Error('Height must be within the supported clinical range (30–250 cm).');
+  if (!Number.isFinite(heightCm) || heightCm <= 0) {
+    throw new Error('Height must be a valid strictly positive number.');
   }
-  if (!Number.isFinite(ageYears) || ageYears < 0 || ageYears > 120) {
-    throw new Error('Age must be within the supported clinical range (0–120 years).');
+  if (!Number.isFinite(ageYears) || ageYears < 0) {
+    throw new Error('Age must be a valid non-negative number.');
   }
   if (weightKg < 1 || weightKg > 500) {
     throw new Error('Weight must be within the supported clinical input range (1-500 kg).');
@@ -405,8 +405,8 @@ export function runCompleteAnthropometricAssessment(params: {
   hipCm?: number;
   bodyFatPercentage?: number;
 }): AnthropometricAssessmentOutput {
-  if (!Number.isFinite(params.weightKg) || params.weightKg < 0.5 || params.weightKg > 500) {
-    throw new Error('Weight must be within the supported clinical range (0.5–500 kg).');
+  if (!Number.isFinite(params.weightKg) || params.weightKg < 1 || params.weightKg > 500) {
+    throw new Error('Weight must be within the supported clinical range (1–500 kg).');
   }
   if (!Number.isFinite(params.heightCm) || params.heightCm < 30 || params.heightCm > 250) {
     throw new Error('Height must be within the supported clinical range (30–250 cm).');

@@ -414,8 +414,8 @@ export function runCompleteEnergyAssessment(params: {
     throw new Error('Adult energy assessment is not applicable below 19 years. Use a validated pediatric EER and growth assessment pathway.');
   }
 
-  if (!Number.isFinite(actualWeightKg) || actualWeightKg < 0.5 || actualWeightKg > 500) {
-    throw new Error('Actual weight must be within the supported clinical range (0.5–500 kg).');
+  if (!Number.isFinite(actualWeightKg) || actualWeightKg < 1 || actualWeightKg > 500) {
+    throw new Error('Actual weight must be within the supported clinical range (1–500 kg).');
   }
   if (!Number.isFinite(heightCm) || heightCm < 50 || heightCm > 250) {
     throw new Error('Height must be within the supported adult clinical range (50–250 cm).');
