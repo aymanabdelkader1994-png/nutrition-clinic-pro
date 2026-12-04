@@ -19,6 +19,8 @@
         "vitamin c"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "USDA-11529",
       "scientificName": "Solanum lycopersicum",
       "preparationState": "raw"
     },
@@ -100,6 +102,8 @@
         "low-calorie"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "USDA-11205",
       "scientificName": "Cucumis sativus",
       "preparationState": "raw"
     },
@@ -182,6 +186,8 @@
         "vitamins"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RECIPE-SALAD-001",
       "scientificName": "Mixed raw vegetables",
       "preparationState": "raw"
     },
@@ -280,6 +286,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-001",
       "preparationState": "raw"
     },
     "composition": {
@@ -374,6 +382,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-002",
       "preparationState": "raw"
     },
     "composition": {
@@ -453,6 +463,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-003",
       "preparationState": "raw"
     },
     "composition": {
@@ -532,6 +544,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-004",
       "preparationState": "raw"
     },
     "composition": {
@@ -611,6 +625,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-005",
       "preparationState": "boiled"
     },
     "composition": {
@@ -690,6 +706,8 @@
         "cooked"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-006",
       "preparationState": "cooked"
     },
     "composition": {
@@ -784,6 +802,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-007",
       "preparationState": "raw"
     },
     "composition": {
@@ -863,6 +883,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-008",
       "preparationState": "boiled"
     },
     "composition": {
@@ -942,6 +964,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-009",
       "preparationState": "raw"
     },
     "composition": {
@@ -1021,6 +1045,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-010",
       "preparationState": "boiled"
     },
     "composition": {
@@ -1100,6 +1126,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-011",
       "preparationState": "raw"
     },
     "composition": {
@@ -1179,6 +1207,8 @@
         "roasted"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-012",
       "preparationState": "roasted"
     },
     "composition": {
@@ -1273,6 +1303,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-013",
       "preparationState": "raw"
     },
     "composition": {
@@ -1352,6 +1384,8 @@
         "grilled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-014",
       "preparationState": "grilled"
     },
     "composition": {
@@ -1446,6 +1480,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-015",
       "preparationState": "boiled"
     },
     "composition": {
@@ -1525,6 +1561,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-016",
       "preparationState": "raw"
     },
     "composition": {
@@ -1604,6 +1642,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-017",
       "preparationState": "boiled"
     },
     "composition": {
@@ -1683,6 +1723,8 @@
         "roasted"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-018",
       "preparationState": "roasted"
     },
     "composition": {
@@ -1777,6 +1819,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-019",
       "preparationState": "raw"
     },
     "composition": {
@@ -1856,6 +1900,8 @@
         "grilled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-020",
       "preparationState": "grilled"
     },
     "composition": {
@@ -1950,6 +1996,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-021",
       "preparationState": "raw"
     },
     "composition": {
@@ -2029,6 +2077,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-022",
       "preparationState": "boiled"
     },
     "composition": {
@@ -2108,6 +2158,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-023",
       "preparationState": "raw"
     },
     "composition": {
@@ -2187,6 +2239,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-024",
       "preparationState": "boiled"
     },
     "composition": {
@@ -2266,6 +2320,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-025",
       "preparationState": "raw"
     },
     "composition": {
@@ -2360,6 +2416,8 @@
         "roasted"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-026",
       "preparationState": "roasted"
     },
     "composition": {
@@ -2454,6 +2512,8 @@
         "roasted"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-027",
       "preparationState": "roasted"
     },
     "composition": {
@@ -2548,6 +2608,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-028",
       "preparationState": "boiled"
     },
     "composition": {
@@ -2642,6 +2704,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-029",
       "preparationState": "raw"
     },
     "composition": {
@@ -2721,6 +2785,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-030",
       "preparationState": "canned"
     },
     "composition": {
@@ -2815,6 +2881,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-031",
       "preparationState": "raw"
     },
     "composition": {
@@ -2894,6 +2962,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-032",
       "preparationState": "boiled"
     },
     "composition": {
@@ -2973,6 +3043,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-033",
       "preparationState": "boiled"
     },
     "composition": {
@@ -3052,6 +3124,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-034",
       "preparationState": "raw"
     },
     "composition": {
@@ -3131,6 +3205,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-035",
       "preparationState": "boiled"
     },
     "composition": {
@@ -3210,6 +3286,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-036",
       "preparationState": "raw"
     },
     "composition": {
@@ -3289,6 +3367,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-037",
       "preparationState": "raw"
     },
     "composition": {
@@ -3368,6 +3448,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-038",
       "preparationState": "boiled"
     },
     "composition": {
@@ -3447,6 +3529,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-039",
       "preparationState": "raw"
     },
     "composition": {
@@ -3526,6 +3610,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-040",
       "preparationState": "raw"
     },
     "composition": {
@@ -3605,6 +3691,8 @@
         "roasted"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-041",
       "preparationState": "roasted"
     },
     "composition": {
@@ -3699,6 +3787,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-042",
       "preparationState": "raw"
     },
     "composition": {
@@ -3778,6 +3868,8 @@
         "cooked"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-043",
       "preparationState": "cooked"
     },
     "composition": {
@@ -3872,6 +3964,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-044",
       "preparationState": "raw"
     },
     "composition": {
@@ -3951,6 +4045,8 @@
         "cooked"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-045",
       "preparationState": "cooked"
     },
     "composition": {
@@ -4030,6 +4126,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-046",
       "preparationState": "raw"
     },
     "composition": {
@@ -4109,6 +4207,8 @@
         "cooked"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-047",
       "preparationState": "cooked"
     },
     "composition": {
@@ -4203,6 +4303,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-048",
       "preparationState": "raw"
     },
     "composition": {
@@ -4282,6 +4384,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-049",
       "preparationState": "boiled"
     },
     "composition": {
@@ -4361,6 +4465,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-050",
       "preparationState": "raw"
     },
     "composition": {
@@ -4440,6 +4546,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-051",
       "preparationState": "raw"
     },
     "composition": {
@@ -4519,6 +4627,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-052",
       "preparationState": "boiled"
     },
     "composition": {
@@ -4598,6 +4708,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-053",
       "preparationState": "raw"
     },
     "composition": {
@@ -4677,6 +4789,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-054",
       "preparationState": "raw"
     },
     "composition": {
@@ -4771,6 +4885,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-055",
       "preparationState": "raw"
     },
     "composition": {
@@ -4850,6 +4966,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-056",
       "preparationState": "canned"
     },
     "composition": {
@@ -4929,6 +5047,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-057",
       "preparationState": "canned"
     },
     "composition": {
@@ -5008,6 +5128,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-058",
       "preparationState": "raw"
     },
     "composition": {
@@ -5087,6 +5209,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-059",
       "preparationState": "raw"
     },
     "composition": {
@@ -5166,6 +5290,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-060",
       "preparationState": "raw"
     },
     "composition": {
@@ -5260,6 +5386,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-061",
       "preparationState": "raw"
     },
     "composition": {
@@ -5354,6 +5482,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-062",
       "preparationState": "raw"
     },
     "composition": {
@@ -5433,6 +5563,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-063",
       "preparationState": "raw"
     },
     "composition": {
@@ -5512,6 +5644,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-064",
       "preparationState": "raw"
     },
     "composition": {
@@ -5591,6 +5725,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-065",
       "preparationState": "raw"
     },
     "composition": {
@@ -5685,6 +5821,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-066",
       "preparationState": "raw"
     },
     "composition": {
@@ -5764,6 +5902,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-067",
       "preparationState": "raw"
     },
     "composition": {
@@ -5843,6 +5983,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-068",
       "preparationState": "raw"
     },
     "composition": {
@@ -5922,6 +6064,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-069",
       "preparationState": "raw"
     },
     "composition": {
@@ -6016,6 +6160,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-070",
       "preparationState": "raw"
     },
     "composition": {
@@ -6110,6 +6256,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-071",
       "preparationState": "raw"
     },
     "composition": {
@@ -6204,6 +6352,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-072",
       "preparationState": "canned"
     },
     "composition": {
@@ -6298,6 +6448,8 @@
         "dried"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-073",
       "preparationState": "dried"
     },
     "composition": {
@@ -6392,6 +6544,8 @@
         "dried"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-074",
       "preparationState": "dried"
     },
     "composition": {
@@ -6486,6 +6640,8 @@
         "dried"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-075",
       "preparationState": "dried"
     },
     "composition": {
@@ -6580,6 +6736,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-076",
       "preparationState": "canned"
     },
     "composition": {
@@ -6659,6 +6817,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-077",
       "preparationState": "canned"
     },
     "composition": {
@@ -6738,6 +6898,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-078",
       "preparationState": "canned"
     },
     "composition": {
@@ -6832,6 +6994,8 @@
         "dried"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-079",
       "preparationState": "dried"
     },
     "composition": {
@@ -6911,6 +7075,8 @@
         "dried"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-080",
       "preparationState": "dried"
     },
     "composition": {
@@ -7005,6 +7171,8 @@
         "boiled"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-081",
       "preparationState": "boiled"
     },
     "composition": {
@@ -7099,6 +7267,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-082",
       "preparationState": "raw"
     },
     "composition": {
@@ -7193,6 +7363,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-083",
       "preparationState": "raw"
     },
     "composition": {
@@ -7272,6 +7444,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-084",
       "preparationState": "raw"
     },
     "composition": {
@@ -7351,6 +7525,8 @@
         "raw"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-085",
       "preparationState": "raw"
     },
     "composition": {
@@ -7430,6 +7606,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-086",
       "preparationState": "canned"
     },
     "composition": {
@@ -7524,6 +7702,8 @@
         "canned"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-087",
       "preparationState": "canned"
     },
     "composition": {
@@ -7618,6 +7798,8 @@
         "cooked"
       ],
       "groupId": "vegetables",
+      "primaryExchangeCategoryId": "vegetable_non_starchy",
+      "internalCode": "RP-VG-088",
       "preparationState": "cooked"
     },
     "composition": {
