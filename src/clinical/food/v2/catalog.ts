@@ -14,16 +14,18 @@ import { validateFoodCatalogV2 } from './validation';
  * source for V2; the legacy TypeScript arrays remain temporarily for consumers
  * not yet migrated. No nutrient values are recalculated during this migration.
  */
-export const FOOD_CATALOG_V2: FoodCatalogRecordV2[] = [
-  ...starches,
-  ...fruits,
-  ...vegetables,
-  ...dairy,
-  ...legumes,
-  ...meats,
-  ...fats,
-  ...occasions,
-] as unknown as FoodCatalogRecordV2[];
+export const FOOD_CATALOG_V2_BY_SECTION = {
+  starches: starches as unknown as FoodCatalogRecordV2[],
+  fruits: fruits as unknown as FoodCatalogRecordV2[],
+  vegetables: vegetables as unknown as FoodCatalogRecordV2[],
+  dairy: dairy as unknown as FoodCatalogRecordV2[],
+  legumes: legumes as unknown as FoodCatalogRecordV2[],
+  meats: meats as unknown as FoodCatalogRecordV2[],
+  fats: fats as unknown as FoodCatalogRecordV2[],
+  occasions: occasions as unknown as FoodCatalogRecordV2[],
+};
+
+export const FOOD_CATALOG_V2: FoodCatalogRecordV2[] = Object.values(FOOD_CATALOG_V2_BY_SECTION).flat();
 
 export const FOOD_CATALOG_V2_VALIDATION_ISSUES =
   validateFoodCatalogV2(FOOD_CATALOG_V2);
