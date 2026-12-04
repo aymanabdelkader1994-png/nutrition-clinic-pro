@@ -29,8 +29,6 @@ export const DAIRY_FOOD_ITEMS: FoodItemRecord[] = [
       "proteinG": 3.15,
       "fatG": 3.25,
       "fiberG": 0,
-      // USDA SR Legacy NDB 01211, Sugars, total (per 100 g edible portion).
-      "totalSugarsG": 5.05,
       "saturatedFatG": 1.87,
       "transFatG": 0.12,
       "monounsaturatedFatG": 0.81,
