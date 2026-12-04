@@ -1589,13 +1589,13 @@ describe('16. REM-05 Phase 1B: Search Ranking, PDF Meat Exchange Fixes, Cross-Re
     assert.ok(brownIdx < rpLegIdx, 'Canonical food_lentils_brown_cooked should outrank RP-LEG-002');
 
     const exactChickpeaResults = searchFoodCatalog('Cooked Chickpeas');
-    assert.equal(exactChickpeaResults[0].id, 'food_meat_rp_mt_003');
+    assert.equal(exactChickpeaResults[0].id, 'food_legume_rp_leg_003');
 
     const chickpeaArResults = searchFoodCatalog('حمص مطبوخ');
     const legChickIdx = chickpeaArResults.findIndex((f) => f.id === 'food_legume_rp_leg_003');
     const mtChickIdx = chickpeaArResults.findIndex((f) => f.id === 'food_meat_rp_mt_003');
-    assert.ok(legChickIdx >= 0 && mtChickIdx >= 0);
-    assert.ok(legChickIdx < mtChickIdx, 'Primary legume RP-LEG-003 should outrank secondary RP-MT-003 on same-tier match');
+    assert.ok(legChickIdx >= 0);
+    assert.equal(mtChickIdx, -1, 'Superseded meat-module duplicate must remain resolvable but hidden from search');
 
     const oliveResults = searchFoodCatalog('olive oil');
     const canonOliveIdx = oliveResults.findIndex((f) => f.id === 'food_oil_olive_extra_virgin');
