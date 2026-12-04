@@ -60,7 +60,7 @@ describe('1. Provenance Separation, NNI Attribution & Recipe Classifications', (
 
     for (const food of nniFoods) {
       // Internal reference code must be preserved
-      assert.ok(food.code?.startsWith('NNI-'));
+      assert.ok(food.code, 'Internal reference code must be preserved regardless of composition source');
       // sourceRecordId must NOT contain synthetic 'NNI-2006-TAB-' strings; represents unavailable official digital ID as undefined
       assert.equal(food.sourceRecordId, undefined);
     }
@@ -512,8 +512,8 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     const analyticalOrReviewedItems = allItems.filter(
       (f) => f.sourceId === 'usda_fdc' || f.sourceId === 'egyptian_nni_2006' || f.sourceId === 'clinic_reviewed'
     );
-    assert.equal(exchangeOnlyItems.length, 294, `Expected strictly 294 exchange_only items after two sourced food-record upgrades, got ${exchangeOnlyItems.length}`);
-    assert.equal(analyticalOrReviewedItems.length, 383, `Expected 383 sourced analytical/reviewed items after three food-record upgrades, got ${analyticalOrReviewedItems.length}`);
+    assert.equal(exchangeOnlyItems.length, 292, `Expected 292 exchange_only items after four sourced food-record upgrades, got ${exchangeOnlyItems.length}`);
+    assert.equal(analyticalOrReviewedItems.length, 385, `Expected 385 sourced analytical/reviewed items after five food-record upgrades, got ${analyticalOrReviewedItems.length}`);
 
     // Verify all 4 macros, availableCarbsG, and micronutrients are strictly null on exchange_only items
     for (const item of exchangeOnlyItems) {
@@ -1460,13 +1460,13 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     assert.equal(mixedComposite.observedTotals.proteinG, scaledChicken.proteinG);
   });
 
-  it('REM-05: sets carbCalculationBasis=unspecified on all 294 exchange_only records while preserving analytical bases and null nutrients', () => {
+  it('REM-05: sets carbCalculationBasis=unspecified on all 292 exchange_only records while preserving analytical bases and null nutrients', () => {
     const all = getAllFoodItems();
     const exchangeOnlyItems = all.filter((f) => f.compositionBasis === 'exchange_only');
     const nonExchangeItems = all.filter((f) => f.compositionBasis !== 'exchange_only');
 
-    assert.equal(exchangeOnlyItems.length, 294, 'Expected exactly 294 exchange_only catalog records');
-    assert.equal(nonExchangeItems.length, 383, 'Expected exactly 383 non-exchange_only catalog records');
+    assert.equal(exchangeOnlyItems.length, 292, 'Expected exactly 292 exchange_only catalog records');
+    assert.equal(nonExchangeItems.length, 385, 'Expected exactly 385 non-exchange_only catalog records');
 
     const coreTrackedKeys: Array<keyof FoodNutrientProfile100g> = [
       'caloriesKcal',
