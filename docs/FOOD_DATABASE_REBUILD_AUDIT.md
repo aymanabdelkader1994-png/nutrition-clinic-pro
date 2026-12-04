@@ -9,7 +9,7 @@ Base branch for this work: `fix/clinical-food-and-planner-remediation`
 Baseline commit: `7dfb5a7d6b627e980058deb90fa82bee79d82bd4`
 Implementation branch: `feat/food-database-rebuild`
 
-The canonical V2 catalog currently contains 677 records across eight JSON sections. Two exchange-only records were upgraded using traceable NNI 2006 table rows (dried figs and raw chicken liver), bringing the exchange-only count to 292:
+The canonical V2 catalog currently contains 677 records across eight JSON sections. Three exchange-only records have been upgraded using traceable direct sources: two NNI 2006 table rows (dried figs and raw chicken liver) and one exact USDA SR Legacy match (raw mature chickpeas), bringing the exchange-only count to 291:
 
 | Module | Records | Analytical table | Clinic estimate | Recipe based | Exchange only |
 |---|---:|---:|---:|---:|---:|
@@ -17,14 +17,14 @@ The canonical V2 catalog currently contains 677 records across eight JSON sectio
 | Fruits | 66 | 45 | 0 | 0 | 21 |
 | Vegetables | 91 | 59 | 0 | 1 | 31 |
 | Dairy | 31 | 8 | 9 | 0 | 14 |
-| Legumes | 31 | 14 | 0 | 0 | 17 |
+| Legumes | 31 | 15 | 0 | 0 | 16 |
 | Meats & cheeses | 201 | 99 | 0 | 1 | 101 |
 | Fats | 86 | 65 | 0 | 0 | 21 |
 | Occasions | 38 | 2 | 0 | 0 | 36 |
-| **Total** | **677** | **369** | **13** | **3** | **292** |
+| **Total** | **677** | **370** | **13** | **3** | **291** |
 
-- 292/677 records (43.1%) have no analytical energy/macronutrient profile.
-- 159 additional records have all four primary values but at least one tracked secondary nutrient is missing. This is a completeness flag, not proof that every secondary field is clinically required.
+- 291/677 records (43.0%) have no analytical energy/macronutrient profile.
+- 160 additional records have all four primary values but at least one tracked secondary nutrient is missing. This is a completeness flag, not proof that every secondary field is clinically required.
 - Exchange-only entries are not automatically defects: some composite dishes and poorly specified foods should remain unassayed until a defensible source or standardized recipe is available.
 
 ## Confirmed architecture and maintenance risks
@@ -42,7 +42,7 @@ The canonical V2 catalog currently contains 677 records across eight JSON sectio
 - All 677 records are now stored in normalized V2 JSON sections and loaded as the runtime source of truth.
 - Existing application consumers receive a compatibility-adapted `FoodItemRecord` shape, preserving IDs, nutrient values, portions, exchange factors and internal codes.
 - Curated Egyptian Arabic/English aliases are now carried into the existing search engine for core foods including baladi bread, rice, ful medames, molokhia, buffalo milk, chicken breast, boiled egg and chicken liver.
-- Two NNI 2006 rows were imported with page-level locators. Their carbohydrate calculation basis remains `unspecified` and available carbohydrate remains null because the reproduced table does not define whether its COH value includes/excludes fibre.
+- Two NNI 2006 rows were imported with page-level locators, and raw mature chickpeas were matched directly to USDA SR Legacy FDC 173756. Their carbohydrate calculation basis remains `unspecified` and available carbohydrate remains null because the reproduced table does not define whether its COH value includes/excludes fibre.
 
 ## Target design
 
