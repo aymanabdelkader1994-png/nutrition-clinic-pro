@@ -828,17 +828,30 @@
     "identity": {
       "id": "food_legume_rp_leg_008",
       "canonicalName": {
-        "ar": "حمص حب نيء",
-        "en": "Raw Chickpeas"
+        "ar": "حمص حب جاف نيء",
+        "en": "Chickpeas (Mature Seeds), Raw"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "حمص نيء",
+          "حمص جاف",
+          "حمص حب جاف",
+          "حمص ناشف"
+        ],
+        "en": [
+          "raw chickpeas",
+          "dry chickpeas",
+          "dried chickpeas",
+          "garbanzo beans raw"
+        ]
       },
       "searchTerms": [
         "legumes",
         "plant_protein_legumes",
-        "raw"
+        "raw",
+        "mature seeds",
+        "garbanzo beans",
+        "bengal gram"
       ],
       "groupId": "legumes",
       "primaryExchangeCategoryId": "plant_protein_legumes",
@@ -849,47 +862,40 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 378,
+        "carbsG": 62.95,
         "availableCarbsG": null,
-        "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
-        "saturatedFatG": null,
-        "transFatG": null,
-        "monounsaturatedFatG": null,
-        "polyunsaturatedFatG": null,
-        "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 20.47,
+        "fatG": 6.04,
+        "fiberG": 12.2,
+        "totalSugarsG": 10.7,
+        "addedSugarsG": null,
+        "saturatedFatG": 0.604,
+        "transFatG": 0,
+        "monounsaturatedFatG": 1.358,
+        "polyunsaturatedFatG": 2.694,
+        "cholesterolMg": 0,
+        "sodiumMg": 24,
+        "potassiumMg": 718,
+        "calciumMg": 57,
+        "ironMg": 4.31,
+        "waterG": 7.68,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
-          "saturatedFatG",
-          "transFatG",
-          "monounsaturatedFatG",
-          "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
+          "availableCarbsG",
+          "addedSugarsG"
         ]
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "173756",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+        "sourceRelease": "USDA SR Legacy, final release April 2018",
+        "locator": "FoodData Central FDC 173756 / NDB 16056",
+        "rationale": "Exact USDA SR Legacy match for raw mature chickpea seeds. This profile is for dry raw seeds only, not cooked or canned chickpeas."
       }
     },
     "portions": [
@@ -910,6 +916,34 @@
         "exchange": {
           "categoryId": "plant_protein_legumes",
           "equivalentFactor": 1
+        }
+      },
+      {
+        "household": {
+          "id": "portion_raw_chickpeas_1_cup_usda",
+          "name": {
+            "ar": "كوب حمص جاف (~200 جم)",
+            "en": "1 cup raw chickpeas (200 g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 200,
+          "isDefault": false,
+          "notes": {
+            "ar": "وزن مرجعي من سجل USDA؛ الحمص الجاف يحتاج إلى نقع وطهي قبل الأكل",
+            "en": "USDA reference measure; dry chickpeas require soaking and cooking before eating"
+          }
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 5.714285714285714,
+          "evidenceStatus": "clinical_linear_scaling",
+          "notice": {
+            "ar": "تم حساب البدائل خطيًا من الحصة المرجعية المسجلة 35 جم؛ هذا ليس تحليلًا غذائيًا",
+            "en": "Exchange count linearly scaled from the existing 35 g reference portion"
+          }
         }
       }
     ],
