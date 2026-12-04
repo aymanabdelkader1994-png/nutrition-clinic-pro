@@ -245,7 +245,12 @@ export function MealPlannerWorkbench({
   const handleLoadSample = () => {
     setErrorBanner(null);
     setPlan(createSampleEgyptianMealPlan(patientName));
-    showNotice(isAr ? 'تم تحميل نموذج الخطة الغذائية بنجاح' : 'Sample balanced meal plan loaded.');
+    showNotice(
+      isAr
+        ? 'تم تحميل نموذج توضيحي ثابت، وليس خطة مضبوطة تلقائيًا على السعرات أو نسب الماكروز للمريض. راجع المقارنة وعدّل الكميات قبل اعتماد الخطة.'
+        : 'Illustrative fixed template loaded; it is not automatically matched to this patient’s calorie or macro targets. Review the comparison and adjust portions before using it.',
+      'warning'
+    );
   };
 
   const handleNewBlankPlan = () => {
