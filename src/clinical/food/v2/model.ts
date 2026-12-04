@@ -143,6 +143,8 @@ export function adaptLegacyFoodRecord(record: FoodItemRecord): FoodCatalogRecord
       aliases: { ar: [], en: [] },
       searchTerms: [...(record.tags ?? [])],
       groupId: record.foodGroupId,
+      primaryExchangeCategoryId: record.primaryExchangeCategoryId,
+      ...(record.code ? { internalCode: record.code } : {}),
       ...(record.scientificName ? { scientificName: record.scientificName } : {}),
       preparationState: record.preparationState,
     },
