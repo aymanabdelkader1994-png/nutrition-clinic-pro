@@ -1512,13 +1512,20 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
       );
     }
 
-    // All analytical, clinic_estimated, and recipe_based records preserve total_by_difference
+    // Most legacy records use total_by_difference. NNI rows imported from
+    // the reproduced 2006 table retain 'unspecified' because the table does
+    // not define whether its COH field includes or excludes dietary fibre.
     for (const item of nonExchangeItems) {
+      const nniCarbDefinitionUnspecified =
+        item.id === 'food_fruit_rp_rp_fr_031' || item.id === 'food_meat_rp_mt_047';
       assert.equal(
         item.nutrients100g.carbCalculationBasis,
-        'total_by_difference',
-        `${item.id} (${item.compositionBasis}): non-exchange_only record must retain carbCalculationBasis='total_by_difference'`
+        nniCarbDefinitionUnspecified ? 'unspecified' : 'total_by_difference',
+        `${item.id} (${item.compositionBasis}): carbohydrate calculation basis must remain source-defined`
       );
+      if (nniCarbDefinitionUnspecified) {
+        assert.equal(item.nutrients100g.availableCarbsG ?? null, null);
+      }
       assert.ok(
         item.nutrients100g.carbsG !== null && Number.isFinite(item.nutrients100g.carbsG),
         `${item.id}: analytical/reviewed record must retain numeric carbsG`
