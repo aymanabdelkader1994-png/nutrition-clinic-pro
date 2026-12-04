@@ -66,11 +66,11 @@
           "id": "portion_baladi_quarter_loaf",
           "name": {
             "ar": "ربع رغيف بلدي (الحصة القياسية)",
-            "en": "0.25 Round Loaf (Standard Serving)"
+            "en": "1/4 Round Loaf (Standard Serving)"
           },
           "measure": {
             "ar": "ربع رغيف (~35 جم)",
-            "en": "0.25 Loaf (~35g)"
+            "en": "1/4 Loaf (~35g)"
           },
           "gramWeight": 35,
           "isDefault": true
@@ -85,11 +85,11 @@
           "id": "portion_baladi_half_loaf",
           "name": {
             "ar": "نصف رغيف بلدي",
-            "en": "0.5 Round Loaf"
+            "en": "1/2 Round Loaf"
           },
           "measure": {
             "ar": "نصف رغيف (~70 جم)",
-            "en": "0.5 Loaf (~70g)"
+            "en": "1/2 Loaf (~70g)"
           },
           "gramWeight": 70,
           "isDefault": false
@@ -205,11 +205,11 @@
           "id": "portion_rice_raw_half_cup",
           "name": {
             "ar": "نصف كوب أرز جاف",
-            "en": "0.5 Cup Dry Rice"
+            "en": "1/2 Cup Dry Rice"
           },
           "measure": {
             "ar": "نصف كوب غير مطبوخ (~95 جم)",
-            "en": "0.5 dry cup (~95g)"
+            "en": "1/2 dry cup (~95g)"
           },
           "gramWeight": 95,
           "isDefault": false
@@ -287,11 +287,11 @@
           "id": "portion_rice_cooked_third_cup",
           "name": {
             "ar": "ثلث كوب أرز مطبوخ (بديل نشويات واحد)",
-            "en": "0.3333333333333333 Cup Cooked Rice (1 Starch Exchange)"
+            "en": "1/3 Cup Cooked Rice (1 Starch Exchange)"
           },
           "measure": {
             "ar": "ثلث كوب (~53 جم أو 3 ملاعق طعام ممسوحة)",
-            "en": "0.3333333333333333 cup (~53g or ~3 leveled tbsp)"
+            "en": "1/3 cup (~53g or ~3 leveled tbsp)"
           },
           "gramWeight": 53,
           "isDefault": true
@@ -306,11 +306,11 @@
           "id": "portion_rice_cooked_half_cup",
           "name": {
             "ar": "نصف كوب أرز مطبوخ",
-            "en": "0.5 Cup Cooked Rice"
+            "en": "1/2 Cup Cooked Rice"
           },
           "measure": {
             "ar": "نصف كوب (~80 جم)",
-            "en": "0.5 cup (~80g)"
+            "en": "1/2 cup (~80g)"
           },
           "gramWeight": 80,
           "isDefault": false
@@ -408,11 +408,11 @@
           "id": "portion_oats_half_cup",
           "name": {
             "ar": "نصف كوب شوفان مطبوخ (بديل نشويات واحد)",
-            "en": "0.5 Cup Cooked Oatmeal (1 Exchange)"
+            "en": "1/2 Cup Cooked Oatmeal (1 Exchange)"
           },
           "measure": {
             "ar": "نصف كوب مطبوخ (~117 جم)",
-            "en": "0.5 cup cooked (~117g)"
+            "en": "1/2 cup cooked (~117g)"
           },
           "gramWeight": 117,
           "isDefault": true
@@ -509,11 +509,11 @@
           "id": "portion_sweet_potato_small",
           "name": {
             "ar": "حبة بطاطا حلوة صغيرة أو نصف متوسطة",
-            "en": "0.5 Medium or 1 Small Sweet Potato"
+            "en": "1/2 Medium or 1 Small Sweet Potato"
           },
           "measure": {
             "ar": "نصف حبة متوسطة (~75 جم)",
-            "en": "0.5 medium (~75g)"
+            "en": "1/2 medium (~75g)"
           },
           "gramWeight": 75,
           "isDefault": true
@@ -595,7 +595,7 @@
           },
           "measure": {
             "ar": "نصف حبة",
-            "en": "0.5 piece"
+            "en": "1/2 piece"
           },
           "gramWeight": 27,
           "isDefault": true
@@ -608,7 +608,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 18041). وزن بديل النشويات من RegimePlan 2026 (ص 1): 27 جم (نصف حبة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 18041). RegimePlan Food Exchange Lists (2026, p. 1) starch exchange portion: 27g (0.5 piece)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 18041). RegimePlan Food Exchange Lists (2026, p. 1) starch exchange portion: 27g (1/2 piece)."
     },
     "isCustom": false
   },
@@ -867,7 +867,7 @@
           },
           "measure": {
             "ar": "نصف شريحة",
-            "en": "0.5 slice"
+            "en": "1/2 slice"
           },
           "gramWeight": 29,
           "isDefault": true
@@ -880,7 +880,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 1). وزن الحصة البديلة: 29 جم (نصف شريحة). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 1). Standard starch exchange portion: 29g (0.5 slice). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 1). Standard starch exchange portion: 29g (1/2 slice). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -947,7 +947,7 @@
           },
           "measure": {
             "ar": "ربع حبة متوسطة",
-            "en": "0.25 medium bagel"
+            "en": "1/4 medium bagel"
           },
           "gramWeight": 29,
           "isDefault": true
@@ -960,7 +960,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 18001). وزن بديل النشويات من RegimePlan 2026 (ص 1): 29 جم (ربع حبة متوسطة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 18001). RegimePlan Food Exchange Lists (2026, p. 1) starch exchange portion: 29g (0.25 medium bagel)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 18001). RegimePlan Food Exchange Lists (2026, p. 1) starch exchange portion: 29g (1/4 medium bagel)."
     },
     "isCustom": false
   },
@@ -1029,7 +1029,7 @@
           },
           "measure": {
             "ar": "نصف حبة",
-            "en": "0.5 muffin"
+            "en": "1/2 muffin"
           },
           "gramWeight": 34,
           "isDefault": true
@@ -1042,7 +1042,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 18437). وزن بديل النشويات من RegimePlan 2026 (ص 1): 34 جم (نصف حبة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 18437). RegimePlan Food Exchange Lists (2026, p. 1) starch exchange portion: 34g (0.5 muffin)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 18437). RegimePlan Food Exchange Lists (2026, p. 1) starch exchange portion: 34g (1/2 muffin)."
     },
     "isCustom": false
   },
@@ -1119,7 +1119,7 @@
           },
           "measure": {
             "ar": "نصف رغيف",
-            "en": "0.5 roll"
+            "en": "1/2 roll"
           },
           "gramWeight": 27,
           "isDefault": true
@@ -1132,7 +1132,7 @@
     ],
     "notes": {
       "ar": "نموذج وصفي محسوب للعيش الفينو المصري التجاري لكل 100 جم مخبوز (ناتج خبز 142 جم بنسبة رطوبة مستهدفة ~32%): ~70.4% دقيق خبز أبيض استخلاص 72% (USDA 20083)، ~2.1% سكر أبيض، ~2.1% زيت نباتي، و~25.4% ماء خبيز متبقي وملح وخميرة. المغذيات الدقيقة والأحماض الدهنية والصوديوم والرطوبة المتغيرة بين المخابز محفوظة كقيم غير محللة (null). وزن الحصة البديلة وفق RegimePlan 2026 (ص 1): 27 جم (نصف رغيف).",
-      "en": "Egyptian commercial Afrangi fino bread recipe model calculated per 100g baked roll from 142g baked yield (~32% target moisture): ~70.4% high-protein 72%-extraction bread flour (RP-ST-076 / USDA 20083), ~2.1% granulated white sugar (RP-ST-121), ~2.1% vegetable oil (RP-FT-060 / USDA 04506), and ~25.4% retained baking water/salt/yeast (Atwater check: 276.5 kcal, delta +0.5 kcal). Unassayed bakery-variable lipids, minerals, sodium, and moisture remain null. RegimePlan Food Exchange Lists (2026, p. 1) starch exchange portion: 27g (0.5 roll)."
+      "en": "Egyptian commercial Afrangi fino bread recipe model calculated per 100g baked roll from 142g baked yield (~32% target moisture): ~70.4% high-protein 72%-extraction bread flour (RP-ST-076 / USDA 20083), ~2.1% granulated white sugar (RP-ST-121), ~2.1% vegetable oil (RP-FT-060 / USDA 04506), and ~25.4% retained baking water/salt/yeast (Atwater check: 276.5 kcal, delta +0.5 kcal). Unassayed bakery-variable lipids, minerals, sodium, and moisture remain null. RegimePlan Food Exchange Lists (2026, p. 1) starch exchange portion: 27g (1/2 roll)."
     },
     "isCustom": false
   },
@@ -1214,7 +1214,7 @@
           },
           "measure": {
             "ar": "ربع رغيف سن",
-            "en": "0.25 sunn loaf"
+            "en": "1/4 sunn loaf"
           },
           "gramWeight": 28,
           "isDefault": true
@@ -1227,7 +1227,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 1). وزن الحصة البديلة: 28 جم (ربع رغيف سن). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 1). Standard starch exchange portion: 28g (0.25 sunn loaf). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 1). Standard starch exchange portion: 28g (1/4 sunn loaf). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -1646,7 +1646,7 @@
           },
           "measure": {
             "ar": "ثلث حلقة (27غ)",
-            "en": "0.3333333333333333 ring (27g)"
+            "en": "1/3 ring (27g)"
           },
           "gramWeight": 27,
           "isDefault": true
@@ -1659,7 +1659,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 27 جم (ثلث حلقة (27غ)). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 27g (0.3333333333333333 ring (27g)). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 27g (1/3 ring (27g)). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -1998,7 +1998,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 20,
           "isDefault": true
@@ -2011,7 +2011,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 20 جم (ثلث كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 20g (0.3333333333333333 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 20g (1/3 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2093,7 +2093,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 20,
           "isDefault": true
@@ -2106,7 +2106,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 20 جم (ثلثا كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 20g (0.6666666666666666 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 20g (2/3 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2283,7 +2283,7 @@
           },
           "measure": {
             "ar": "نصف شريحة",
-            "en": "0.5 sheet"
+            "en": "1/2 sheet"
           },
           "gramWeight": 18,
           "isDefault": true
@@ -2296,7 +2296,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 18 جم (نصف شريحة). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 18g (0.5 sheet). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 18g (1/2 sheet). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2460,7 +2460,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 86,
           "isDefault": true
@@ -2473,7 +2473,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 86 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 86g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 86g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2795,7 +2795,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 49,
           "isDefault": true
@@ -2808,7 +2808,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 20121). وزن بديل النشويات من RegimePlan 2026 (ص 2): 49 جم (ثلث كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20121). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 49g (0.3333333333333333 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20121). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 49g (1/3 cup)."
     },
     "isCustom": false
   },
@@ -2955,7 +2955,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 50,
           "isDefault": true
@@ -2968,7 +2968,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 20125). وزن بديل النشويات من RegimePlan 2026 (ص 2): 50 جم (ثلث كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20125). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 50g (0.3333333333333333 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20125). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 50g (1/3 cup)."
     },
     "isCustom": false
   },
@@ -3117,7 +3117,7 @@
           },
           "measure": {
             "ar": "ربع كوب",
-            "en": "0.25 cup"
+            "en": "1/4 cup"
           },
           "gramWeight": 22,
           "isDefault": true
@@ -3130,7 +3130,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 08120). وزن بديل النشويات من RegimePlan 2026 (ص 2): 22 جم (ربع كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 08120). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 22g (0.25 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 08120). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 22g (1/4 cup)."
     },
     "isCustom": false
   },
@@ -3527,7 +3527,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 53,
           "isDefault": true
@@ -3540,7 +3540,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 20006). وزن بديل النشويات من RegimePlan 2026 (ص 2): 53 جم (ثلث كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20006). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 53g (0.3333333333333333 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20006). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 53g (1/3 cup)."
     },
     "isCustom": false
   },
@@ -3704,7 +3704,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 63,
           "isDefault": true
@@ -3717,7 +3717,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 63 جم (ثلث كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 63g (0.3333333333333333 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 63g (1/3 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -3799,7 +3799,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 81,
           "isDefault": true
@@ -3812,7 +3812,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 81 جم (ثلث كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 81g (0.3333333333333333 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 81g (1/3 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -3963,7 +3963,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 75,
           "isDefault": true
@@ -3976,7 +3976,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 20010). وزن بديل النشويات من RegimePlan 2026 (ص 2): 75 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20010). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 75g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20010). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 75g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -4131,7 +4131,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 80,
           "isDefault": true
@@ -4144,7 +4144,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 20002). وزن بديل النشويات من RegimePlan 2026 (ص 2): 80 جم (ثلث كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20002). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 80g (0.3333333333333333 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20002). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 80g (1/3 cup)."
     },
     "isCustom": false
   },
@@ -4295,7 +4295,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 63,
           "isDefault": true
@@ -4308,7 +4308,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 20032). وزن بديل النشويات من RegimePlan 2026 (ص 2): 63 جم (ثلث كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20032). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 63g (0.3333333333333333 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20032). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 63g (1/3 cup)."
     },
     "isCustom": false
   },
@@ -4717,7 +4717,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 17,
           "isDefault": true
@@ -4730,7 +4730,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 17 جم (ثلثا كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 17g (0.6666666666666666 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 17g (2/3 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -4812,7 +4812,7 @@
           },
           "measure": {
             "ar": "ربع كوب",
-            "en": "0.25 cup"
+            "en": "1/4 cup"
           },
           "gramWeight": 20,
           "isDefault": true
@@ -4825,7 +4825,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 20 جم (ربع كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 20g (0.25 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 20g (1/4 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -4907,7 +4907,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 19,
           "isDefault": true
@@ -4920,7 +4920,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 19 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 19g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 19g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -5080,7 +5080,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 49,
           "isDefault": true
@@ -5433,7 +5433,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 70,
           "isDefault": true
@@ -5446,7 +5446,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 20115). وزن بديل النشويات من RegimePlan 2026 (ص 2): 70 جم (ثلثا كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20115). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 70g (0.6666666666666666 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20115). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 70g (2/3 cup)."
     },
     "isCustom": false
   },
@@ -5623,7 +5623,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 53,
           "isDefault": true
@@ -5636,7 +5636,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 53 جم (ثلث كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 53g (0.3333333333333333 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 53g (1/3 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -6344,7 +6344,7 @@
           },
           "measure": {
             "ar": "ربع كوب",
-            "en": "0.25 cup"
+            "en": "1/4 cup"
           },
           "gramWeight": 40,
           "isDefault": true
@@ -6357,7 +6357,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 40 جم (ربع كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 40g (0.25 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 40g (1/4 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -6849,7 +6849,7 @@
           },
           "measure": {
             "ar": "ربع كوب",
-            "en": "0.25 cup"
+            "en": "1/4 cup"
           },
           "gramWeight": 23,
           "isDefault": true
@@ -6862,7 +6862,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 20132). وزن بديل النشويات من RegimePlan 2026 (ص 2): 23 جم (ربع كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20132). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 23g (0.25 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 20132). RegimePlan Food Exchange Lists (2026, p. 2) starch exchange portion: 23g (1/4 cup)."
     },
     "isCustom": false
   },
@@ -7719,7 +7719,7 @@
           },
           "measure": {
             "ar": "ثلاثة أرباع كوز",
-            "en": "0.75 ear"
+            "en": "3/4 ear"
           },
           "gramWeight": 71,
           "isDefault": true
@@ -7732,7 +7732,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11168). وزن بديل النشويات من RegimePlan 2026 (ص 3): 71 جم (ثلاثة أرباع كوز).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11168). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 71g (0.75 ear)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11168). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 71g (3/4 ear)."
     },
     "isCustom": false
   },
@@ -7799,7 +7799,7 @@
           },
           "measure": {
             "ar": "نصف حبة متوسطة",
-            "en": "0.5 medium potato"
+            "en": "1/2 medium potato"
           },
           "gramWeight": 75,
           "isDefault": true
@@ -7812,7 +7812,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11507). وزن بديل النشويات من RegimePlan 2026 (ص 3): 75 جم (نصف حبة متوسطة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11507). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 75g (0.5 medium potato)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11507). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 75g (1/2 medium potato)."
     },
     "isCustom": false
   },
@@ -7879,7 +7879,7 @@
           },
           "measure": {
             "ar": "نصف حبة متوسطة",
-            "en": "0.5 medium potato"
+            "en": "1/2 medium potato"
           },
           "gramWeight": 85,
           "isDefault": true
@@ -7892,7 +7892,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11510). وزن بديل النشويات من RegimePlan 2026 (ص 3): 85 جم (نصف حبة متوسطة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11510). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 85g (0.5 medium potato)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11510). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 85g (1/2 medium potato)."
     },
     "isCustom": false
   },
@@ -7959,7 +7959,7 @@
           },
           "measure": {
             "ar": "نصف كوب مكعبات",
-            "en": "0.5 cup diced"
+            "en": "1/2 cup diced"
           },
           "gramWeight": 86,
           "isDefault": true
@@ -7972,7 +7972,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11354). وزن بديل النشويات من RegimePlan 2026 (ص 3): 86 جم (نصف كوب مكعبات).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11354). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 86g (0.5 cup diced)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11354). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 86g (1/2 cup diced)."
     },
     "isCustom": false
   },
@@ -8039,7 +8039,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 75,
           "isDefault": true
@@ -8052,7 +8052,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11367). وزن بديل النشويات من RegimePlan 2026 (ص 3): 75 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11367). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 75g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11367). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 75g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -8199,7 +8199,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 96,
           "isDefault": true
@@ -8212,7 +8212,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11305). وزن بديل النشويات من RegimePlan 2026 (ص 3): 96 جم (ثلثا كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11305). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 96g (0.6666666666666666 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11305). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 96g (2/3 cup)."
     },
     "isCustom": false
   },
@@ -8549,7 +8549,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 145,
           "isDefault": true
@@ -8562,7 +8562,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11486). وزن بديل النشويات من RegimePlan 2026 (ص 3): 145 جم (ثلثا كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11486). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 145g (0.6666666666666666 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11486). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 145g (2/3 cup)."
     },
     "isCustom": false
   },
@@ -8629,7 +8629,7 @@
           },
           "measure": {
             "ar": "نصف كوب مكعبات",
-            "en": "0.5 cup diced"
+            "en": "1/2 cup diced"
           },
           "gramWeight": 57,
           "isDefault": true
@@ -8642,7 +8642,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11518). وزن بديل النشويات من RegimePlan 2026 (ص 3): 57 جم (نصف كوب مكعبات).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11518). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 57g (0.5 cup diced)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11518). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 57g (1/2 cup diced)."
     },
     "isCustom": false
   },
@@ -8709,7 +8709,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 43,
           "isDefault": true
@@ -8722,7 +8722,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11519). وزن بديل النشويات من RegimePlan 2026 (ص 3): 43 جم (ثلث كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11519). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 43g (0.3333333333333333 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11519). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 43g (1/3 cup)."
     },
     "isCustom": false
   },
@@ -8899,7 +8899,7 @@
           },
           "measure": {
             "ar": "ثلاثة أرباع كوز",
-            "en": "0.75 ear"
+            "en": "3/4 ear"
           },
           "gramWeight": 68,
           "isDefault": true
@@ -8912,7 +8912,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 3). وزن الحصة البديلة: 68 جم (ثلاثة أرباع كوز). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 68g (0.75 ear). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 68g (3/4 ear). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -8979,7 +8979,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 105,
           "isDefault": true
@@ -8992,7 +8992,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11172). وزن بديل النشويات من RegimePlan 2026 (ص 3): 105 جم (ثلثا كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11172). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 105g (0.6666666666666666 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11172). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 105g (2/3 cup)."
     },
     "isCustom": false
   },
@@ -9059,7 +9059,7 @@
           },
           "measure": {
             "ar": "ثلاثة أرباع كوب",
-            "en": "0.75 cup"
+            "en": "3/4 cup"
           },
           "gramWeight": 105,
           "isDefault": true
@@ -9072,7 +9072,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11304). وزن بديل النشويات من RegimePlan 2026 (ص 3): 105 جم (ثلاثة أرباع كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11304). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 105g (0.75 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11304). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 105g (3/4 cup)."
     },
     "isCustom": false
   },
@@ -9219,7 +9219,7 @@
           },
           "measure": {
             "ar": "ثلاثة أرباع كوب",
-            "en": "0.75 cup"
+            "en": "3/4 cup"
           },
           "gramWeight": 110,
           "isDefault": true
@@ -9232,7 +9232,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11584). وزن بديل النشويات من RegimePlan 2026 (ص 3): 110 جم (ثلاثة أرباع كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11584). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 110g (0.75 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11584). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 110g (3/4 cup)."
     },
     "isCustom": false
   },
@@ -9299,7 +9299,7 @@
           },
           "measure": {
             "ar": "ربع حبة متوسطة",
-            "en": "0.25 medium fruit"
+            "en": "1/4 medium fruit"
           },
           "gramWeight": 47,
           "isDefault": true
@@ -9312,7 +9312,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09277). وزن بديل النشويات من RegimePlan 2026 (ص 3): 47 جم (ربع حبة متوسطة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09277). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 47g (0.25 medium fruit)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09277). RegimePlan Food Exchange Lists (2026, p. 3) starch exchange portion: 47g (1/4 medium fruit)."
     },
     "isCustom": false
   },
@@ -9731,7 +9731,7 @@
           },
           "measure": {
             "ar": "ربع كوب",
-            "en": "0.25 cup"
+            "en": "1/4 cup"
           },
           "gramWeight": 28,
           "isDefault": true
@@ -9744,7 +9744,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 3). وزن الحصة البديلة: 28 جم (ربع كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 28g (0.25 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 28g (1/4 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -9826,7 +9826,7 @@
           },
           "measure": {
             "ar": "ربع قالب",
-            "en": "0.25 block"
+            "en": "1/4 block"
           },
           "gramWeight": 25,
           "isDefault": true
@@ -9839,7 +9839,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 3). وزن الحصة البديلة: 25 جم (ربع قالب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 25g (0.25 block). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 25g (1/4 block). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -9921,7 +9921,7 @@
           },
           "measure": {
             "ar": "نصف حبة كبيرة",
-            "en": "0.5 large croissant"
+            "en": "1/2 large croissant"
           },
           "gramWeight": 33,
           "isDefault": true
@@ -9934,7 +9934,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 3). وزن الحصة البديلة: 33 جم (نصف حبة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 33g (0.5 large croissant). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 33g (1/2 large croissant). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -10016,7 +10016,7 @@
           },
           "measure": {
             "ar": "ثلاثة أرباع شريحة",
-            "en": "0.75 slice"
+            "en": "3/4 slice"
           },
           "gramWeight": 34,
           "isDefault": true
@@ -10029,7 +10029,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 3). وزن الحصة البديلة: 34 جم (ثلاثة أرباع شريحة). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 34g (0.75 slice). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 34g (3/4 slice). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
