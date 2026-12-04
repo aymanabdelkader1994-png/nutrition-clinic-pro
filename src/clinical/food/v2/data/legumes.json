@@ -21,6 +21,8 @@
         "breakfast"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "NNI-03-001",
       "scientificName": "Vicia faba",
       "preparationState": "boiled"
     },
@@ -132,6 +134,8 @@
         "plant protein"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "USDA-16070",
       "scientificName": "Lens culinaris",
       "preparationState": "boiled"
     },
@@ -217,6 +221,8 @@
         "raw"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-001",
       "preparationState": "raw"
     },
     "composition": {
@@ -311,6 +317,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-002",
       "preparationState": "cooked"
     },
     "composition": {
@@ -390,6 +398,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-003",
       "preparationState": "cooked"
     },
     "composition": {
@@ -469,6 +479,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-004",
       "preparationState": "cooked"
     },
     "composition": {
@@ -548,6 +560,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-005",
       "preparationState": "cooked"
     },
     "composition": {
@@ -642,6 +656,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-006",
       "preparationState": "cooked"
     },
     "composition": {
@@ -721,6 +737,8 @@
         "raw"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-007",
       "preparationState": "raw"
     },
     "composition": {
@@ -815,6 +833,8 @@
         "raw"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-008",
       "preparationState": "raw"
     },
     "composition": {
@@ -909,6 +929,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-009",
       "preparationState": "cooked"
     },
     "composition": {
@@ -988,6 +1010,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-010",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1069,6 +1093,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-011",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1148,6 +1174,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-012",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1227,6 +1255,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-013",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1321,6 +1351,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-014",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1400,6 +1432,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-015",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1479,6 +1513,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-016",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1573,6 +1609,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-017",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1667,6 +1705,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-018",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1761,6 +1801,8 @@
         "ready-to-eat"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-019",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1855,6 +1897,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-020",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1949,6 +1993,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-021",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2043,6 +2089,8 @@
         "cooked"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-022",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2137,6 +2185,8 @@
         "ready-to-eat"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-023",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2231,6 +2281,8 @@
         "raw"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-024",
       "preparationState": "raw"
     },
     "composition": {
@@ -2325,6 +2377,8 @@
         "raw"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-025",
       "preparationState": "raw"
     },
     "composition": {
@@ -2419,6 +2473,8 @@
         "ready-to-eat"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-026",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2513,6 +2569,8 @@
         "raw"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-027",
       "preparationState": "raw"
     },
     "composition": {
@@ -2607,6 +2665,8 @@
         "raw"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-028",
       "preparationState": "raw"
     },
     "composition": {
@@ -2686,6 +2746,8 @@
         "raw"
       ],
       "groupId": "legumes",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-LEG-029",
       "preparationState": "raw"
     },
     "composition": {
