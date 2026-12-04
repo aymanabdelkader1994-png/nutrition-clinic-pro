@@ -513,7 +513,7 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
       (f) => f.sourceId === 'usda_fdc' || f.sourceId === 'egyptian_nni_2006' || f.sourceId === 'clinic_reviewed'
     );
     assert.equal(exchangeOnlyItems.length, 294, `Expected strictly 294 exchange_only items after two sourced food-record upgrades, got ${exchangeOnlyItems.length}`);
-    assert.equal(analyticalOrReviewedItems.length, 382, `Expected 382 sourced analytical/reviewed items after two food-record upgrades, got ${analyticalOrReviewedItems.length}`);
+    assert.equal(analyticalOrReviewedItems.length, 383, `Expected 383 sourced analytical/reviewed items after three food-record upgrades, got ${analyticalOrReviewedItems.length}`);
 
     // Verify all 4 macros, availableCarbsG, and micronutrients are strictly null on exchange_only items
     for (const item of exchangeOnlyItems) {
