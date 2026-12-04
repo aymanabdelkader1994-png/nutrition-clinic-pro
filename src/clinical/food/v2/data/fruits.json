@@ -1,0 +1,5780 @@
+[
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_apple_raw_skin",
+      "canonicalName": {
+        "ar": "تفاح طازج بقشره",
+        "en": "Apple, Raw, with Skin"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "apple",
+        "fruit",
+        "pectin",
+        "fiber",
+        "fresh"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "USDA-09003",
+      "scientificName": "Malus domestica",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 52,
+        "carbsG": 13.81,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.26,
+        "fatG": 0.17,
+        "fiberG": 2.4,
+        "saturatedFatG": 0.03,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.01,
+        "polyunsaturatedFatG": 0.05,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 107,
+        "calciumMg": 6,
+        "ironMg": 0.12,
+        "waterG": 85.56,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09003",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_apple_small",
+          "name": {
+            "ar": "تفاحة صغيرة (~115 جم، بديل فاكهة واحد)",
+            "en": "1 Small Apple (~115g, 1 Fruit Exchange)"
+          },
+          "measure": {
+            "ar": "حبة صغيرة (~115 جم)",
+            "en": "1 small (~115g)"
+          },
+          "gramWeight": 115,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      },
+      {
+        "household": {
+          "id": "portion_apple_medium",
+          "name": {
+            "ar": "تفاحة متوسطة (~182 جم)",
+            "en": "1 Medium Apple (~182g)"
+          },
+          "measure": {
+            "ar": "حبة متوسطة (~182 جم)",
+            "en": "1 medium (~182g, ~1.5 exchanges)"
+          },
+          "gramWeight": 182,
+          "isDefault": false
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1.5
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تفاح طازج؛ قشره غني بألياف البكتين والبوليفينول المضادة للأكسدة.",
+      "en": "Raw fresh apple with peel; good source of pectin and flavonoids."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_banana_raw",
+      "canonicalName": {
+        "ar": "موز طازج مقشر",
+        "en": "Banana, Raw (Peeled)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "banana",
+        "fruit",
+        "potassium",
+        "quick carb",
+        "energy"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "USDA-09040",
+      "scientificName": "Musa acuminata",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 89,
+        "carbsG": 22.84,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.09,
+        "fatG": 0.33,
+        "fiberG": 2.6,
+        "saturatedFatG": 0.11,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.03,
+        "polyunsaturatedFatG": 0.07,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 358,
+        "calciumMg": 5,
+        "ironMg": 0.26,
+        "waterG": 74.91,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09040",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_banana_half_medium",
+          "name": {
+            "ar": "نصف موزة متوسطة أو حبة صغيرة (~65 جم، بديل فاكهة واحد)",
+            "en": "1/2 Medium Banana or 1 Small (~65g, 1 Fruit Exchange)"
+          },
+          "measure": {
+            "ar": "نصف موزة متوسطة (~65 جم)",
+            "en": "1/2 medium (~65g)"
+          },
+          "gramWeight": 65,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      },
+      {
+        "household": {
+          "id": "portion_banana_whole_medium",
+          "name": {
+            "ar": "موزة كاملة متوسطة (~118 جم)",
+            "en": "1 Whole Medium Banana (~118g)"
+          },
+          "measure": {
+            "ar": "موزة كاملة (~118 جم)",
+            "en": "1 medium (~118g, ~1.8 exchanges)"
+          },
+          "gramWeight": 118,
+          "isDefault": false
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1.8
+        }
+      }
+    ],
+    "notes": {
+      "ar": "موز طازج؛ غني بالبوتاسيوم وفيتامين ب6، مصدر سريع للطاقة.",
+      "en": "Raw peeled banana; rich in potassium and fast-acting carbohydrates."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_guava_raw_egyptian",
+      "canonicalName": {
+        "ar": "جوافة بلدية مصرية طازجة بالبذر",
+        "en": "Egyptian Baladi Guava, Fresh with Seeds"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "guava",
+        "fruit",
+        "vitamin c",
+        "fiber",
+        "egyptian"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "NNI-05-014",
+      "scientificName": "Psidium guajava",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 68,
+        "carbsG": 14.3,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 2.55,
+        "fatG": 0.95,
+        "fiberG": 5.4,
+        "saturatedFatG": 0.27,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.09,
+        "polyunsaturatedFatG": 0.4,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 417,
+        "calciumMg": 18,
+        "ironMg": 0.26,
+        "waterG": 80.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_guava_one_medium",
+          "name": {
+            "ar": "حبة جوافة متوسطة (~90 جم، بديل فاكهة واحد)",
+            "en": "1 Medium Guava (~90g, 1 Fruit Exchange)"
+          },
+          "measure": {
+            "ar": "حبة واحدة متوسطة (~90 جم)",
+            "en": "1 medium guava (~90g)"
+          },
+          "gramWeight": 90,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الجوافة البلدية؛ من أغنى الفواكه الإقليمية بفيتامين ج والألياف مع مؤشر جلايسيمي منخفض.",
+      "en": "Egyptian Baladi guava; extremely high in vitamin C and dietary fiber."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dates_semi_dry_siwi",
+      "canonicalName": {
+        "ar": "بلح سيوي / صعيدي مصري نصف جاف",
+        "en": "Egyptian Semi-Dry Dates (Siwi / Saidi Dates)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dates",
+        "fruit",
+        "potassium",
+        "energy",
+        "traditional",
+        "egyptian"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "NNI-05-021",
+      "scientificName": "Phoenix dactylifera",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 277,
+        "carbsG": 75,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.8,
+        "fatG": 0.2,
+        "fiberG": 6.7,
+        "saturatedFatG": 0.03,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.04,
+        "polyunsaturatedFatG": 0.02,
+        "cholesterolMg": 0,
+        "sodiumMg": 3,
+        "potassiumMg": 656,
+        "calciumMg": 64,
+        "ironMg": 1,
+        "waterG": 21.3,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_dates_three_pieces",
+          "name": {
+            "ar": "3 حبات بلح سيوي صغيرة (~25 جم، بديل فاكهة واحد)",
+            "en": "3 Small Dates (~25g, 1 Fruit Exchange)"
+          },
+          "measure": {
+            "ar": "3 حبات تمر (~25 جم)",
+            "en": "3 dates (~25g)"
+          },
+          "gramWeight": 25,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "البلح السيوي النصف جاف؛ غني بالسكريات الطبيعية والبوتاسيوم والمغنيسيوم، 3 حبات صغيرة تعادل بديل فاكهة واحد (15 جم كربوهيدرات و60 سعرة).",
+      "en": "Egyptian semi-dry Siwi dates; 3 dates provide approximately 1 fruit exchange."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_001",
+      "canonicalName": {
+        "ar": "دبس تمر طبيعي",
+        "en": "Natural Date Molasses / Silan"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "cooked"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-001",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_001_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~21 جم)",
+            "en": "1 Fruit Exchange (~21g)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 21,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 21 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 21g (1 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_002",
+      "canonicalName": {
+        "ar": "شوكولاتة داكنة 70%",
+        "en": "Dark Chocolate 70% Cacao"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "confectionery",
+        "sweets",
+        "ready-to-eat"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-002",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_002_serving",
+          "name": {
+            "ar": "حصة واحدة (~33 جم، حلويات مركبة)",
+            "en": "1 Serving (~33g, Composite Confectionery)"
+          },
+          "measure": {
+            "ar": "3 مربعات",
+            "en": "3 squares"
+          },
+          "gramWeight": 33,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف حلويات وسكريات مركب: يتطلب مراجعة سريرية؛ لا يمكن حسابه كبديل فاكهة بسيط.",
+            "en": "Composite confectionery food: requires clinical review; cannot be represented as a simple single-exchange fruit portion."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة: 33 جم (3 مربعات). التركيبة التحليلية لكل 100 جم غير محللة؛ صنف حلويات مركب يتطلب مراجعة سريرية للبدائل.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Serving weight: 33g (3 squares). Analytical 100g composition is unassayed; composite confectionery item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_003",
+      "canonicalName": {
+        "ar": "شوكولاتة بالحليب",
+        "en": "Milk Chocolate Bar"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "confectionery",
+        "sweets",
+        "ready-to-eat"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-003",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_003_serving",
+          "name": {
+            "ar": "حصة واحدة (~25 جم، حلويات مركبة)",
+            "en": "1 Serving (~25g, Composite Confectionery)"
+          },
+          "measure": {
+            "ar": "مربعان ونصف",
+            "en": "2.5 squares"
+          },
+          "gramWeight": 25,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف حلويات وسكريات مركب: يتطلب مراجعة سريرية؛ لا يمكن حسابه كبديل فاكهة بسيط.",
+            "en": "Composite confectionery food: requires clinical review; cannot be represented as a simple single-exchange fruit portion."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة: 25 جم (مربعان ونصف). التركيبة التحليلية لكل 100 جم غير محللة؛ صنف حلويات مركب يتطلب مراجعة سريرية للبدائل.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Serving weight: 25g (2.5 squares). Analytical 100g composition is unassayed; composite confectionery item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_004",
+      "canonicalName": {
+        "ar": "مربى فراولة طبيعية",
+        "en": "Strawberry Jam"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "cooked"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-004",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_004_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~22 جم)",
+            "en": "1 Fruit Exchange (~22g)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 22,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 22 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 22g (1 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_005",
+      "canonicalName": {
+        "ar": "مربى مشمش طبيعية",
+        "en": "Apricot Jam"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "cooked"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-005",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_005_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~23 جم)",
+            "en": "1 Fruit Exchange (~23g)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 23,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 23 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 23g (1 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_006",
+      "canonicalName": {
+        "ar": "مربى برتقال طبيعية",
+        "en": "Orange Marmalade"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "cooked"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-006",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_006_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~23 جم)",
+            "en": "1 Fruit Exchange (~23g)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 23,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 23 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 23g (1 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_007",
+      "canonicalName": {
+        "ar": "مرزبان لوز حلو",
+        "en": "Almond Marzipan Paste"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "confectionery",
+        "sweets",
+        "ready-to-eat"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-007",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_007_serving",
+          "name": {
+            "ar": "حصة واحدة (~21 جم، حلويات مركبة)",
+            "en": "1 Serving (~21g, Composite Confectionery)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة ونصف",
+            "en": "1.5 tbsp"
+          },
+          "gramWeight": 21,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف حلويات وسكريات مركب: يتطلب مراجعة سريرية؛ لا يمكن حسابه كبديل فاكهة بسيط.",
+            "en": "Composite confectionery food: requires clinical review; cannot be represented as a simple single-exchange fruit portion."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة: 21 جم (ملعقة كبيرة ونصف). التركيبة التحليلية لكل 100 جم غير محللة؛ صنف حلويات مركب يتطلب مراجعة سريرية للبدائل.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Serving weight: 21g (1.5 tbsp). Analytical 100g composition is unassayed; composite confectionery item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_008",
+      "canonicalName": {
+        "ar": "شوكولاتة بالبندق للدهن",
+        "en": "Hazelnut Cocoa Spread"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "confectionery",
+        "sweets",
+        "ready-to-eat"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-008",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_008_serving",
+          "name": {
+            "ar": "حصة واحدة (~25 جم، حلويات مركبة)",
+            "en": "1 Serving (~25g, Composite Confectionery)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 25,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف حلويات وسكريات مركب: يتطلب مراجعة سريرية؛ لا يمكن حسابه كبديل فاكهة بسيط.",
+            "en": "Composite confectionery food: requires clinical review; cannot be represented as a simple single-exchange fruit portion."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة: 25 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة؛ صنف حلويات مركب يتطلب مراجعة سريرية للبدائل.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Serving weight: 25g (1 tbsp). Analytical 100g composition is unassayed; composite confectionery item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_009",
+      "canonicalName": {
+        "ar": "شراب ذرة حلو",
+        "en": "Corn Syrup"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-009",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_009_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~20 جم)",
+            "en": "1 Fruit Exchange (~20g)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 20,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 20 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 20g (1 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_010",
+      "canonicalName": {
+        "ar": "دبس خروب طبيعي",
+        "en": "Carob Molasses"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "cooked"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-010",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_010_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~21 جم)",
+            "en": "1 Fruit Exchange (~21g)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 21,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 21 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 21g (1 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_011",
+      "canonicalName": {
+        "ar": "شربات سكر تقليدي",
+        "en": "Sugar Syrup (Qatr / Shira)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "cooked"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-011",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_011_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~22 جم)",
+            "en": "1 Fruit Exchange (~22g)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 22,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 22 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 22g (1 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_012",
+      "canonicalName": {
+        "ar": "حلاوة طحينية سمسم",
+        "en": "Sesame Halva (Halawa Tahiniya)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "confectionery",
+        "sweets",
+        "ready-to-eat"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-012",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_012_serving",
+          "name": {
+            "ar": "حصة واحدة (~27 جم، حلويات مركبة)",
+            "en": "1 Serving (~27g, Composite Confectionery)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة ونصف",
+            "en": "1.5 tbsp"
+          },
+          "gramWeight": 27,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف حلويات وسكريات مركب: يتطلب مراجعة سريرية؛ لا يمكن حسابه كبديل فاكهة بسيط.",
+            "en": "Composite confectionery food: requires clinical review; cannot be represented as a simple single-exchange fruit portion."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة: 27 جم (ملعقة كبيرة ونصف). التركيبة التحليلية لكل 100 جم غير محللة؛ صنف حلويات مركب يتطلب مراجعة سريرية للبدائل.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Serving weight: 27g (1.5 tbsp). Analytical 100g composition is unassayed; composite confectionery item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_013",
+      "canonicalName": {
+        "ar": "حبيبات شوكولاتة نصف حلوة",
+        "en": "Semi-Sweet Chocolate Chips"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "confectionery",
+        "sweets",
+        "ready-to-eat"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-013",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_013_serving",
+          "name": {
+            "ar": "حصة واحدة (~23 جم، حلويات مركبة)",
+            "en": "1 Serving (~23g, Composite Confectionery)"
+          },
+          "measure": {
+            "ar": "ملعقتان كبيرتان",
+            "en": "2 tbsp"
+          },
+          "gramWeight": 23,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف حلويات وسكريات مركب: يتطلب مراجعة سريرية؛ لا يمكن حسابه كبديل فاكهة بسيط.",
+            "en": "Composite confectionery food: requires clinical review; cannot be represented as a simple single-exchange fruit portion."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة: 23 جم (ملعقتان كبيرتان). التركيبة التحليلية لكل 100 جم غير محللة؛ صنف حلويات مركب يتطلب مراجعة سريرية للبدائل.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Serving weight: 23g (2 tbsp). Analytical 100g composition is unassayed; composite confectionery item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_014",
+      "canonicalName": {
+        "ar": "تمر مجدول فاخر",
+        "en": "Medjool Dates"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-014",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 277,
+        "carbsG": 75,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.81,
+        "fatG": 0.15,
+        "fiberG": 6.7,
+        "saturatedFatG": null,
+        "transFatG": 0,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": 1,
+        "potassiumMg": 696,
+        "calciumMg": 64,
+        "ironMg": 0.9,
+        "waterG": 21.3,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg"
+        ]
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09421",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_014_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~20 جم)",
+            "en": "1 Fruit Exchange (~20g)"
+          },
+          "measure": {
+            "ar": "حبة كبيرة",
+            "en": "1 large date"
+          },
+          "gramWeight": 20,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09421). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 20 جم (حبة كبيرة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09421). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 20g (1 large date)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_015",
+      "canonicalName": {
+        "ar": "برتقال طازج نيء",
+        "en": "Fresh Orange"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-015",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 47,
+        "carbsG": 11.8,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.94,
+        "fatG": 0.12,
+        "fiberG": 2.4,
+        "saturatedFatG": 0.015,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.023,
+        "polyunsaturatedFatG": 0.025,
+        "cholesterolMg": 0,
+        "sodiumMg": 0,
+        "potassiumMg": 181,
+        "calciumMg": 40,
+        "ironMg": 0.1,
+        "waterG": 86.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09200",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_015_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~125 جم)",
+            "en": "1 Fruit Exchange (~125g)"
+          },
+          "measure": {
+            "ar": "حبة متوسطة",
+            "en": "1 medium orange"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09200). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 125 جم (حبة متوسطة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09200). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 125g (1 medium orange)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_016",
+      "canonicalName": {
+        "ar": "فراولة طازجة نيئة",
+        "en": "Fresh Strawberries"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-016",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 32,
+        "carbsG": 7.68,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.67,
+        "fatG": 0.3,
+        "fiberG": 2,
+        "saturatedFatG": 0.015,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.043,
+        "polyunsaturatedFatG": 0.155,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 153,
+        "calciumMg": 16,
+        "ironMg": 0.41,
+        "waterG": 91,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09316",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_016_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~195 جم)",
+            "en": "1 Fruit Exchange (~195g)"
+          },
+          "measure": {
+            "ar": "16 حبة متوسطة",
+            "en": "16 medium berries"
+          },
+          "gramWeight": 195,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09316). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 195 جم (16 حبة متوسطة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09316). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 195g (16 medium berries)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_017",
+      "canonicalName": {
+        "ar": "عنب طازج أحمر/أخضر",
+        "en": "Fresh Grapes"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-017",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 69,
+        "carbsG": 18.1,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.72,
+        "fatG": 0.16,
+        "fiberG": 0.9,
+        "saturatedFatG": 0.054,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.007,
+        "polyunsaturatedFatG": 0.048,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 191,
+        "calciumMg": 10,
+        "ironMg": 0.36,
+        "waterG": 80.5,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09132",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_017_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~83 جم)",
+            "en": "1 Fruit Exchange (~83g)"
+          },
+          "measure": {
+            "ar": "17 حبة",
+            "en": "17 grapes"
+          },
+          "gramWeight": 83,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09132). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 83 جم (17 حبة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09132). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 83g (17 grapes)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_018",
+      "canonicalName": {
+        "ar": "مانجو طازجة نيئة",
+        "en": "Fresh Mango"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-018",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 60,
+        "carbsG": 15,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.82,
+        "fatG": 0.38,
+        "fiberG": 1.6,
+        "saturatedFatG": 0.092,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.14,
+        "polyunsaturatedFatG": 0.071,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 168,
+        "calciumMg": 11,
+        "ironMg": 0.16,
+        "waterG": 83.5,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09176",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_018_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~100 جم)",
+            "en": "1 Fruit Exchange (~100g)"
+          },
+          "measure": {
+            "ar": "نصف حبة متوسطة",
+            "en": "1/2 medium mango"
+          },
+          "gramWeight": 100,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09176). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 100 جم (نصف حبة متوسطة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09176). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 100g (1/2 medium mango)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_st_019",
+      "canonicalName": {
+        "ar": "أناناس طازج نيء",
+        "en": "Fresh Pineapple"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-019",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 50,
+        "carbsG": 13.1,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.54,
+        "fatG": 0.12,
+        "fiberG": 1.4,
+        "saturatedFatG": 0.009,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.013,
+        "polyunsaturatedFatG": 0.04,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 109,
+        "calciumMg": 13,
+        "ironMg": 0.29,
+        "waterG": 86,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09266",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_st_019_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~115 جم)",
+            "en": "1 Fruit Exchange (~115g)"
+          },
+          "measure": {
+            "ar": "ثلثا كوب مكعبات",
+            "en": "2/3 cup chunks"
+          },
+          "gramWeight": 115,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09266). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 115 جم (ثلثا كوب مكعبات).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09266). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 115g (2/3 cup chunks)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_020",
+      "canonicalName": {
+        "ar": "بطيخ أحمر طازج",
+        "en": "Fresh Watermelon"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-020",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 30,
+        "carbsG": 7.55,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.61,
+        "fatG": 0.15,
+        "fiberG": 0.4,
+        "saturatedFatG": 0.016,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.037,
+        "polyunsaturatedFatG": 0.05,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 112,
+        "calciumMg": 7,
+        "ironMg": 0.24,
+        "waterG": 91.4,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09326",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_020_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~200 جم)",
+            "en": "1 Fruit Exchange (~200g)"
+          },
+          "measure": {
+            "ar": "ثلاثة أرباع قطعة كبيرة (كوب وربع مكعبات)",
+            "en": "1.25 cup cubes"
+          },
+          "gramWeight": 200,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09326). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 200 جم (ثلاثة أرباع قطعة كبيرة (كوب وربع مكعبات)).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09326). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 200g (1.25 cup cubes)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_021",
+      "canonicalName": {
+        "ar": "زبيب مجفف",
+        "en": "Dried Raisins"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-021",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 299,
+        "carbsG": 79.3,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.3,
+        "fatG": 0.25,
+        "fiberG": 4.5,
+        "saturatedFatG": 0.094,
+        "transFatG": 0.001,
+        "monounsaturatedFatG": 0.024,
+        "polyunsaturatedFatG": 0.053,
+        "cholesterolMg": 0,
+        "sodiumMg": 26,
+        "potassiumMg": 744,
+        "calciumMg": 62,
+        "ironMg": 1.79,
+        "waterG": 15.5,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09298",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_021_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~19 جم)",
+            "en": "1 Fruit Exchange (~19g)"
+          },
+          "measure": {
+            "ar": "ملعقتان كبيرتان",
+            "en": "2 tbsp"
+          },
+          "gramWeight": 19,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09298). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 19 جم (ملعقتان كبيرتان).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09298). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 19g (2 tbsp)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_022",
+      "canonicalName": {
+        "ar": "كمثرى طازجة نيئة",
+        "en": "Fresh Pear"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-022",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 57,
+        "carbsG": 15.2,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.36,
+        "fatG": 0.14,
+        "fiberG": 3.1,
+        "saturatedFatG": 0.022,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.084,
+        "polyunsaturatedFatG": 0.094,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 116,
+        "calciumMg": 9,
+        "ironMg": 0.18,
+        "waterG": 84,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09252",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_022_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~99 جم)",
+            "en": "1 Fruit Exchange (~99g)"
+          },
+          "measure": {
+            "ar": "نصف حبة متوسطة",
+            "en": "1/2 medium pear"
+          },
+          "gramWeight": 99,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09252). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 99 جم (نصف حبة متوسطة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09252). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 99g (1/2 medium pear)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_023",
+      "canonicalName": {
+        "ar": "خوخ طازج نيء",
+        "en": "Fresh Peach"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-023",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 39,
+        "carbsG": 9.54,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.91,
+        "fatG": 0.25,
+        "fiberG": 1.5,
+        "saturatedFatG": 0.019,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.067,
+        "polyunsaturatedFatG": 0.086,
+        "cholesterolMg": 0,
+        "sodiumMg": 0,
+        "potassiumMg": 190,
+        "calciumMg": 6,
+        "ironMg": 0.25,
+        "waterG": 88.9,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09236",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_023_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~160 جم)",
+            "en": "1 Fruit Exchange (~160g)"
+          },
+          "measure": {
+            "ar": "حبة متوسطة",
+            "en": "1 medium peach"
+          },
+          "gramWeight": 160,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09236). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 160 جم (حبة متوسطة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09236). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 160g (1 medium peach)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_024",
+      "canonicalName": {
+        "ar": "برقوق طازج نيء",
+        "en": "Fresh Plums"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-024",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 46,
+        "carbsG": 11.4,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.7,
+        "fatG": 0.28,
+        "fiberG": 1.4,
+        "saturatedFatG": 0.017,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.134,
+        "polyunsaturatedFatG": 0.044,
+        "cholesterolMg": 0,
+        "sodiumMg": 0,
+        "potassiumMg": 157,
+        "calciumMg": 6,
+        "ironMg": 0.17,
+        "waterG": 87.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09279",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_024_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~130 جم)",
+            "en": "1 Fruit Exchange (~130g)"
+          },
+          "measure": {
+            "ar": "حبتان متوسطتان",
+            "en": "2 medium plums"
+          },
+          "gramWeight": 130,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09279). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 130 جم (حبتان متوسطتان).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09279). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 130g (2 medium plums)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_025",
+      "canonicalName": {
+        "ar": "كيوي طازج نيء",
+        "en": "Fresh Kiwi Fruit"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-025",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 61,
+        "carbsG": 14.7,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.14,
+        "fatG": 0.52,
+        "fiberG": 3,
+        "saturatedFatG": 0.029,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.047,
+        "polyunsaturatedFatG": 0.287,
+        "cholesterolMg": 0,
+        "sodiumMg": 3,
+        "potassiumMg": 312,
+        "calciumMg": 34,
+        "ironMg": 0.31,
+        "waterG": 83.1,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09148",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_025_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~100 جم)",
+            "en": "1 Fruit Exchange (~100g)"
+          },
+          "measure": {
+            "ar": "حبة متوسطة ونصف",
+            "en": "1.5 medium kiwi"
+          },
+          "gramWeight": 100,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09148). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 100 جم (حبة متوسطة ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09148). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 100g (1.5 medium kiwi)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_026",
+      "canonicalName": {
+        "ar": "توت أزرق طازج",
+        "en": "Fresh Blueberries"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-026",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 57,
+        "carbsG": 14.5,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.74,
+        "fatG": 0.33,
+        "fiberG": 2.4,
+        "saturatedFatG": 0.028,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.047,
+        "polyunsaturatedFatG": 0.146,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 77,
+        "calciumMg": 6,
+        "ironMg": 0.28,
+        "waterG": 84.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09050",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_026_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~105 جم)",
+            "en": "1 Fruit Exchange (~105g)"
+          },
+          "measure": {
+            "ar": "ثلثا كوب",
+            "en": "2/3 cup"
+          },
+          "gramWeight": 105,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09050). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 105 جم (ثلثا كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09050). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 105g (2/3 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_027",
+      "canonicalName": {
+        "ar": "توت العليق الأحمر طازج",
+        "en": "Fresh Raspberries"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-027",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 52,
+        "carbsG": 11.9,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.2,
+        "fatG": 0.65,
+        "fiberG": 6.5,
+        "saturatedFatG": 0.019,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.064,
+        "polyunsaturatedFatG": 0.375,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 151,
+        "calciumMg": 25,
+        "ironMg": 0.69,
+        "waterG": 85.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09302",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_027_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~125 جم)",
+            "en": "1 Fruit Exchange (~125g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09302). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 125 جم (كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09302). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 125g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_028",
+      "canonicalName": {
+        "ar": "رمان طازج نيء حبوب",
+        "en": "Fresh Pomegranate Arils"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-028",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 83,
+        "carbsG": 18.7,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.67,
+        "fatG": 1.17,
+        "fiberG": 4,
+        "saturatedFatG": 0.12,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.093,
+        "polyunsaturatedFatG": 0.079,
+        "cholesterolMg": 0,
+        "sodiumMg": 3,
+        "potassiumMg": 236,
+        "calciumMg": 10,
+        "ironMg": 0.3,
+        "waterG": 77.9,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09286",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_028_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~80 جم)",
+            "en": "1 Fruit Exchange (~80g)"
+          },
+          "measure": {
+            "ar": "ربع حبة متوسطة (نصف كوب حب)",
+            "en": "1/2 cup arils"
+          },
+          "gramWeight": 80,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09286). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 80 جم (ربع حبة متوسطة (نصف كوب حب)).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09286). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 80g (1/2 cup arils)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_029",
+      "canonicalName": {
+        "ar": "شمام طازج (كنتالوب)",
+        "en": "Fresh Cantaloupe / Sweet Melon"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-029",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 34,
+        "carbsG": 8.16,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.84,
+        "fatG": 0.19,
+        "fiberG": 0.9,
+        "saturatedFatG": 0.051,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.003,
+        "polyunsaturatedFatG": 0.081,
+        "cholesterolMg": 0,
+        "sodiumMg": 16,
+        "potassiumMg": 267,
+        "calciumMg": 9,
+        "ironMg": 0.21,
+        "waterG": 90.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09181",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_029_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~185 جم)",
+            "en": "1 Fruit Exchange (~185g)"
+          },
+          "measure": {
+            "ar": "قطعتان وثلاثة أرباع (كوب مكعبات)",
+            "en": "1 cup cubes"
+          },
+          "gramWeight": 185,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09181). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 185 جم (قطعتان وثلاثة أرباع (كوب مكعبات)).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09181). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 185g (1 cup cubes)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_030",
+      "canonicalName": {
+        "ar": "تين برشومي طازج نيء",
+        "en": "Fresh Figs (Barshoomi)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-030",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 74,
+        "carbsG": 19.2,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.75,
+        "fatG": 0.3,
+        "fiberG": 2.9,
+        "saturatedFatG": 0.06,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.066,
+        "polyunsaturatedFatG": 0.144,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 232,
+        "calciumMg": 35,
+        "ironMg": 0.37,
+        "waterG": 79.1,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09089",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_030_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~78 جم)",
+            "en": "1 Fruit Exchange (~78g)"
+          },
+          "measure": {
+            "ar": "حبة متوسطة ونصف",
+            "en": "1.5 medium figs"
+          },
+          "gramWeight": 78,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09089). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 78 جم (حبة متوسطة ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09089). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 78g (1.5 medium figs)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_031",
+      "canonicalName": {
+        "ar": "تين مجفف",
+        "en": "Dried Figs"
+      },
+      "aliases": {
+        "ar": [
+          "تين ناشف"
+        ],
+        "en": [
+          "dried fig",
+          "dried figs"
+        ]
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried",
+        "figs dry"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-031",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 293,
+        "carbsG": 66.6,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": 4.1,
+        "fatG": 1.1,
+        "fiberG": 5.7,
+        "totalSugarsG": null,
+        "addedSugarsG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": 13,
+        "potassiumMg": 901,
+        "calciumMg": 130,
+        "ironMg": 3.53,
+        "waterG": 20,
+        "missingNutrientKeys": [
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg"
+        ]
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Figs dry",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006",
+        "locator": "MOHP Applied Nutrition course PDF, printed p. 58, NNI 2006 food composition table",
+        "rationale": "Direct match to the NNI table row 'Figs dry'; values are transcribed per 100 g edible portion. Carbohydrate definition is not sufficiently explicit to derive available carbohydrate."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_031_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~23 جم)",
+            "en": "1 Fruit Exchange (~23g)"
+          },
+          "measure": {
+            "ar": "3 حبات",
+            "en": "3 dried figs"
+          },
+          "gramWeight": 23,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 23 جم (3 حبات). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 23g (3 dried figs). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_032",
+      "canonicalName": {
+        "ar": "كرز طازج نيء",
+        "en": "Fresh Sweet Cherries"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-032",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 63,
+        "carbsG": 16,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.06,
+        "fatG": 0.2,
+        "fiberG": 2.1,
+        "saturatedFatG": 0.038,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.047,
+        "polyunsaturatedFatG": 0.052,
+        "cholesterolMg": 0,
+        "sodiumMg": 0,
+        "potassiumMg": 222,
+        "calciumMg": 13,
+        "ironMg": 0.36,
+        "waterG": 82.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09070",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_032_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~94 جم)",
+            "en": "1 Fruit Exchange (~94g)"
+          },
+          "measure": {
+            "ar": "11 حبة",
+            "en": "11 cherries"
+          },
+          "gramWeight": 94,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09070). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 94 جم (11 حبة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09070). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 94g (11 cherries)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_033",
+      "canonicalName": {
+        "ar": "جريب فروت طازج نيء",
+        "en": "Fresh Grapefruit"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-033",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 42,
+        "carbsG": 10.7,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.77,
+        "fatG": 0.14,
+        "fiberG": 1.6,
+        "saturatedFatG": 0.021,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.02,
+        "polyunsaturatedFatG": 0.036,
+        "cholesterolMg": 0,
+        "sodiumMg": 0,
+        "potassiumMg": 135,
+        "calciumMg": 22,
+        "ironMg": 0.08,
+        "waterG": 88.1,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09112",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_033_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~140 جم)",
+            "en": "1 Fruit Exchange (~140g)"
+          },
+          "measure": {
+            "ar": "نصف حبة كبيرة",
+            "en": "1/2 large grapefruit"
+          },
+          "gramWeight": 140,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09112). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 140 جم (نصف حبة كبيرة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09112). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 140g (1/2 large grapefruit)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_034",
+      "canonicalName": {
+        "ar": "بابايا طازجة نيئة",
+        "en": "Fresh Papaya"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-034",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 43,
+        "carbsG": 10.8,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.47,
+        "fatG": 0.26,
+        "fiberG": 1.7,
+        "saturatedFatG": 0.081,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.072,
+        "polyunsaturatedFatG": 0.058,
+        "cholesterolMg": 0,
+        "sodiumMg": 8,
+        "potassiumMg": 182,
+        "calciumMg": 20,
+        "ironMg": 0.25,
+        "waterG": 88.1,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09226",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_034_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~140 جم)",
+            "en": "1 Fruit Exchange (~140g)"
+          },
+          "measure": {
+            "ar": "كوب مكعبات",
+            "en": "1 cup cubes"
+          },
+          "gramWeight": 140,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09226). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 140 جم (كوب مكعبات).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09226). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 140g (1 cup cubes)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_035",
+      "canonicalName": {
+        "ar": "تمر دقلة نور",
+        "en": "Deglet Noor Dates"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-035",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 282,
+        "carbsG": 75,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 2.45,
+        "fatG": 0.39,
+        "fiberG": 8,
+        "saturatedFatG": 0.032,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.036,
+        "polyunsaturatedFatG": 0.019,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 656,
+        "calciumMg": 39,
+        "ironMg": 1.02,
+        "waterG": 20.5,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09087",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_035_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~20 جم)",
+            "en": "1 Fruit Exchange (~20g)"
+          },
+          "measure": {
+            "ar": "3 حبات",
+            "en": "3 dates"
+          },
+          "gramWeight": 20,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09087). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 20 جم (3 حبات).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09087). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 20g (3 dates)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_036",
+      "canonicalName": {
+        "ar": "توت بري أحمر مجفف (كرانبيري)",
+        "en": "Dried Cranberries"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-036",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 308,
+        "carbsG": 82.8,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.17,
+        "fatG": 1.09,
+        "fiberG": 5.3,
+        "saturatedFatG": 0.088,
+        "transFatG": 0.003,
+        "monounsaturatedFatG": 0.298,
+        "polyunsaturatedFatG": 0.182,
+        "cholesterolMg": 0,
+        "sodiumMg": 5,
+        "potassiumMg": 49,
+        "calciumMg": 9,
+        "ironMg": 0.39,
+        "waterG": 15.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09079",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_036_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~18 جم)",
+            "en": "1 Fruit Exchange (~18g)"
+          },
+          "measure": {
+            "ar": "ملعقتان كبيرتان",
+            "en": "2 tbsp"
+          },
+          "gramWeight": 18,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09079). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 18 جم (ملعقتان كبيرتان).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09079). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 18g (2 tbsp)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_037",
+      "canonicalName": {
+        "ar": "توت أسود طازج (بلاك بيري)",
+        "en": "Fresh Blackberries"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-037",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 43,
+        "carbsG": 9.61,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.39,
+        "fatG": 0.49,
+        "fiberG": 5.3,
+        "saturatedFatG": 0.014,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.047,
+        "polyunsaturatedFatG": 0.28,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 162,
+        "calciumMg": 29,
+        "ironMg": 0.62,
+        "waterG": 88.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09042",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_037_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~155 جم)",
+            "en": "1 Fruit Exchange (~155g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 155,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09042). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 155 جم (كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09042). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 155g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_038",
+      "canonicalName": {
+        "ar": "ليتشي طازجة نيئة",
+        "en": "Fresh Lychee"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-038",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 66,
+        "carbsG": 16.5,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.83,
+        "fatG": 0.44,
+        "fiberG": 1.3,
+        "saturatedFatG": 0.099,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.12,
+        "polyunsaturatedFatG": 0.132,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 171,
+        "calciumMg": 5,
+        "ironMg": 0.31,
+        "waterG": 81.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09164",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_038_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~91 جم)",
+            "en": "1 Fruit Exchange (~91g)"
+          },
+          "measure": {
+            "ar": "9 حبات",
+            "en": "9 fruits"
+          },
+          "gramWeight": 91,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09164). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 91 جم (9 حبات).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09164). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 91g (9 fruits)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_039",
+      "canonicalName": {
+        "ar": "فاكهة التنين طازجة نيئة (دراجون فروت)",
+        "en": "Fresh Dragon Fruit (Pitaya)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-039",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_039_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~115 جم)",
+            "en": "1 Fruit Exchange (~115g)"
+          },
+          "measure": {
+            "ar": "نصف حبة متوسطة",
+            "en": "1/2 medium fruit"
+          },
+          "gramWeight": 115,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 115 جم (نصف حبة متوسطة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 115g (1/2 medium fruit). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_040",
+      "canonicalName": {
+        "ar": "باشن فروت طازجة (ماراكويا)",
+        "en": "Fresh Passion Fruit"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-040",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 97,
+        "carbsG": 23.4,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 2.2,
+        "fatG": 0.7,
+        "fiberG": 10.4,
+        "saturatedFatG": 0.059,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.086,
+        "polyunsaturatedFatG": 0.411,
+        "cholesterolMg": 0,
+        "sodiumMg": 28,
+        "potassiumMg": 348,
+        "calciumMg": 12,
+        "ironMg": 1.6,
+        "waterG": 72.9,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09231",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_040_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~64 جم)",
+            "en": "1 Fruit Exchange (~64g)"
+          },
+          "measure": {
+            "ar": "4 حبات",
+            "en": "4 fruits"
+          },
+          "gramWeight": 64,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09231). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 64 جم (4 حبات).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09231). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 64g (4 fruits)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_041",
+      "canonicalName": {
+        "ar": "كاكا طازجة نيئة (برسيمون)",
+        "en": "Fresh Persimmon (Kaka)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-041",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 70,
+        "carbsG": 18.6,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.58,
+        "fatG": 0.19,
+        "fiberG": 3.6,
+        "saturatedFatG": 0.02,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.037,
+        "polyunsaturatedFatG": 0.043,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 161,
+        "calciumMg": 8,
+        "ironMg": 0.15,
+        "waterG": 80.3,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09263",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_041_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~81 جم)",
+            "en": "1 Fruit Exchange (~81g)"
+          },
+          "measure": {
+            "ar": "نصف حبة متوسطة",
+            "en": "1/2 medium fruit"
+          },
+          "gramWeight": 81,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09263). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 81 جم (نصف حبة متوسطة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09263). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 81g (1/2 medium fruit)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_042",
+      "canonicalName": {
+        "ar": "نكتارين طازجة نيئة",
+        "en": "Fresh Nectarine"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-042",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 44,
+        "carbsG": 10.6,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.06,
+        "fatG": 0.32,
+        "fiberG": 1.7,
+        "saturatedFatG": 0.025,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.088,
+        "polyunsaturatedFatG": 0.113,
+        "cholesterolMg": 0,
+        "sodiumMg": 0,
+        "potassiumMg": 201,
+        "calciumMg": 6,
+        "ironMg": 0.28,
+        "waterG": 87.6,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09191",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_042_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~140 جم)",
+            "en": "1 Fruit Exchange (~140g)"
+          },
+          "measure": {
+            "ar": "حبة متوسطة",
+            "en": "1 medium nectarine"
+          },
+          "gramWeight": 140,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09191). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 140 جم (حبة متوسطة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09191). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 140g (1 medium nectarine)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_043",
+      "canonicalName": {
+        "ar": "مشمش طازج نيء",
+        "en": "Fresh Apricots"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-043",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 48,
+        "carbsG": 11.1,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.4,
+        "fatG": 0.39,
+        "fiberG": 2,
+        "saturatedFatG": 0.027,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.17,
+        "polyunsaturatedFatG": 0.077,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 259,
+        "calciumMg": 13,
+        "ironMg": 0.39,
+        "waterG": 86.4,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09021",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_043_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~135 جم)",
+            "en": "1 Fruit Exchange (~135g)"
+          },
+          "measure": {
+            "ar": "4 حبات متوسطة",
+            "en": "4 medium apricots"
+          },
+          "gramWeight": 135,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09021). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 135 جم (4 حبات متوسطة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09021). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 135g (4 medium apricots)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_044",
+      "canonicalName": {
+        "ar": "مشمش مجفف (مشمشية)",
+        "en": "Dried Apricots (Mishmishiya)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-044",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_044_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~24 جم)",
+            "en": "1 Fruit Exchange (~24g)"
+          },
+          "measure": {
+            "ar": "3 ملاعق كبيرة (4-5 أنصاف)",
+            "en": "4-5 halves"
+          },
+          "gramWeight": 24,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 24 جم (3 ملاعق كبيرة (4-5 أنصاف)). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 24g (4-5 halves). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_045",
+      "canonicalName": {
+        "ar": "برقوق مجفف (قراصيا)",
+        "en": "Dried Prunes (Qarasya)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-045",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 240,
+        "carbsG": 63.9,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 2.18,
+        "fatG": 0.38,
+        "fiberG": 7.1,
+        "saturatedFatG": 0.088,
+        "transFatG": null,
+        "monounsaturatedFatG": 0.053,
+        "polyunsaturatedFatG": 0.062,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 732,
+        "calciumMg": 43,
+        "ironMg": 0.93,
+        "waterG": 30.9,
+        "missingNutrientKeys": [
+          "transFatG"
+        ]
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09291",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_045_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~23 جم)",
+            "en": "1 Fruit Exchange (~23g)"
+          },
+          "measure": {
+            "ar": "حبتان ونصف",
+            "en": "2.5 prunes"
+          },
+          "gramWeight": 23,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09291). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 23 جم (حبتان ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09291). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 23g (2.5 prunes)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_046",
+      "canonicalName": {
+        "ar": "جاك فروت طازجة نيئة",
+        "en": "Fresh Jackfruit"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-046",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 95,
+        "carbsG": 23.2,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.72,
+        "fatG": 0.64,
+        "fiberG": 1.5,
+        "saturatedFatG": 0.195,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.155,
+        "polyunsaturatedFatG": 0.094,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 448,
+        "calciumMg": 24,
+        "ironMg": 0.23,
+        "waterG": 73.5,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09144",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_046_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~65 جم)",
+            "en": "1 Fruit Exchange (~65g)"
+          },
+          "measure": {
+            "ar": "6 ملاعق كبيرة ونصف",
+            "en": "6.5 tbsp"
+          },
+          "gramWeight": 65,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09144). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 65 جم (6 ملاعق كبيرة ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09144). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 65g (6.5 tbsp)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_047",
+      "canonicalName": {
+        "ar": "مانجو مجففة طبيعية",
+        "en": "Dried Mango Slices"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-047",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_047_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~19 جم)",
+            "en": "1 Fruit Exchange (~19g)"
+          },
+          "measure": {
+            "ar": "حبتان ونصف شرائح",
+            "en": "2.5 slices"
+          },
+          "gramWeight": 19,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 19 جم (حبتان ونصف شرائح). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 19g (2.5 slices). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_048",
+      "canonicalName": {
+        "ar": "فاكهة النجمة طازجة نيئة (كارامبولا)",
+        "en": "Fresh Starfruit (Carambola)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-048",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 31,
+        "carbsG": 6.73,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.04,
+        "fatG": 0.33,
+        "fiberG": 2.8,
+        "saturatedFatG": 0.019,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.03,
+        "polyunsaturatedFatG": 0.184,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 133,
+        "calciumMg": 3,
+        "ironMg": 0.08,
+        "waterG": 91.4,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09060",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_048_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~225 جم)",
+            "en": "1 Fruit Exchange (~225g)"
+          },
+          "measure": {
+            "ar": "حبتان متوسطتان ونصف",
+            "en": "2.5 fruits"
+          },
+          "gramWeight": 225,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09060). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 225 جم (حبتان متوسطتان ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09060). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 225g (2.5 fruits)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_049",
+      "canonicalName": {
+        "ar": "مانغوستين طازجة نيئة",
+        "en": "Fresh Mangosteen"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-049",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_049_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~86 جم)",
+            "en": "1 Fruit Exchange (~86g)"
+          },
+          "measure": {
+            "ar": "حبتان وثلاثة أرباع",
+            "en": "2.75 fruits"
+          },
+          "gramWeight": 86,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 86 جم (حبتان وثلاثة أرباع). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 86g (2.75 fruits). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_050",
+      "canonicalName": {
+        "ar": "يوسفي طازج نيء (كلمنتينا)",
+        "en": "Fresh Tangerine / Clementine"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-050",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 53,
+        "carbsG": 13.3,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.81,
+        "fatG": 0.31,
+        "fiberG": 1.8,
+        "saturatedFatG": 0.039,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.06,
+        "polyunsaturatedFatG": 0.065,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 166,
+        "calciumMg": 37,
+        "ironMg": 0.15,
+        "waterG": 85.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09218",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_050_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~115 جم)",
+            "en": "1 Fruit Exchange (~115g)"
+          },
+          "measure": {
+            "ar": "حبة صغيرة ونصف",
+            "en": "1.5 small fruits"
+          },
+          "gramWeight": 115,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09218). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 115 جم (حبة صغيرة ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09218). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 115g (1.5 small fruits)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_051",
+      "canonicalName": {
+        "ar": "تين شوكي بلدي طازج مقشر",
+        "en": "Fresh Prickly Pear (Tin Shoki)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-051",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 41,
+        "carbsG": 9.57,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.73,
+        "fatG": 0.51,
+        "fiberG": 3.6,
+        "saturatedFatG": 0.067,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.075,
+        "polyunsaturatedFatG": 0.213,
+        "cholesterolMg": 0,
+        "sodiumMg": 5,
+        "potassiumMg": 220,
+        "calciumMg": 56,
+        "ironMg": 0.3,
+        "waterG": 87.6,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09287",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_051_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~155 جم)",
+            "en": "1 Fruit Exchange (~155g)"
+          },
+          "measure": {
+            "ar": "حبة متوسطة ونصف",
+            "en": "1.5 fruits"
+          },
+          "gramWeight": 155,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09287). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 155 جم (حبة متوسطة ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09287). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 155g (1.5 fruits)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_052",
+      "canonicalName": {
+        "ar": "فاكهة القشطة طازجة نيئة",
+        "en": "Fresh Custard Apple (Cherimoya / Qeshta)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-052",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 75,
+        "carbsG": 17.7,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.57,
+        "fatG": 0.68,
+        "fiberG": 3,
+        "saturatedFatG": 0.233,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.055,
+        "polyunsaturatedFatG": 0.188,
+        "cholesterolMg": 0,
+        "sodiumMg": 7,
+        "potassiumMg": 287,
+        "calciumMg": 10,
+        "ironMg": 0.27,
+        "waterG": 79.4,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09062",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_052_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~85 جم)",
+            "en": "1 Fruit Exchange (~85g)"
+          },
+          "measure": {
+            "ar": "نصف كوب لب",
+            "en": "1/2 cup pulp"
+          },
+          "gramWeight": 85,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09062). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 85 جم (نصف كوب لب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09062). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 85g (1/2 cup pulp)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_053",
+      "canonicalName": {
+        "ar": "توت بلدي مصري طازج",
+        "en": "Fresh Egyptian Mulberries (Toot Baladi)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-053",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 43,
+        "carbsG": 9.8,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 1.44,
+        "fatG": 0.39,
+        "fiberG": 1.7,
+        "saturatedFatG": 0.027,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.041,
+        "polyunsaturatedFatG": 0.207,
+        "cholesterolMg": 0,
+        "sodiumMg": 10,
+        "potassiumMg": 194,
+        "calciumMg": 39,
+        "ironMg": 1.85,
+        "waterG": 87.7,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09190",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_053_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~155 جم)",
+            "en": "1 Fruit Exchange (~155g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 155,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09190). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 155 جم (كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09190). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 155g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_054",
+      "canonicalName": {
+        "ar": "بشملة طازجة نيئة (أسكدنيا)",
+        "en": "Fresh Loquat (Eskadnya / Bashmala)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-054",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 47,
+        "carbsG": 12.1,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.43,
+        "fatG": 0.2,
+        "fiberG": 1.7,
+        "saturatedFatG": 0.04,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.008,
+        "polyunsaturatedFatG": 0.091,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 266,
+        "calciumMg": 16,
+        "ironMg": 0.28,
+        "waterG": 86.7,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09174",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_054_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~125 جم)",
+            "en": "1 Fruit Exchange (~125g)"
+          },
+          "measure": {
+            "ar": "6 حبات كبيرة",
+            "en": "6 large fruits"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09174). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 125 جم (6 حبات كبيرة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09174). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 125g (6 large fruits)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_055",
+      "canonicalName": {
+        "ar": "بلح أصفر/أحمر زغلول طازج",
+        "en": "Fresh Zaghloul / Samani Dates (Balah)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-055",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_055_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~38 جم)",
+            "en": "1 Fruit Exchange (~38g)"
+          },
+          "measure": {
+            "ar": "تمرتان ونصف",
+            "en": "2.5 fresh dates"
+          },
+          "gramWeight": 38,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 38 جم (تمرتان ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 38g (2.5 fresh dates). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_056",
+      "canonicalName": {
+        "ar": "عجوة تمر مهروسة",
+        "en": "Date Paste (Ajwa)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "ready-to-eat"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-056",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_056_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~20 جم)",
+            "en": "1 Fruit Exchange (~20g)"
+          },
+          "measure": {
+            "ar": "ملعقة كبيرة",
+            "en": "1 tbsp"
+          },
+          "gramWeight": 20,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 20 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 20g (1 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_057",
+      "canonicalName": {
+        "ar": "قمر الدين جاف (لفائف مشمش)",
+        "en": "Qamar el-Din (Dried Apricot Paste Sheet)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "dried"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-057",
+      "preparationState": "dried"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_057_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~19 جم)",
+            "en": "1 Fruit Exchange (~19g)"
+          },
+          "measure": {
+            "ar": "قطعة مربعة",
+            "en": "Square piece"
+          },
+          "gramWeight": 19,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 19 جم (قطعة مربعة). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 19g (Square piece). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_058",
+      "canonicalName": {
+        "ar": "عصير برتقال طبيعي طازج",
+        "en": "Fresh Orange Juice"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-058",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 45,
+        "carbsG": 10.4,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.7,
+        "fatG": 0.2,
+        "fiberG": 0.2,
+        "saturatedFatG": 0.024,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.036,
+        "polyunsaturatedFatG": 0.04,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 200,
+        "calciumMg": 11,
+        "ironMg": 0.2,
+        "waterG": 88.3,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09206",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_058_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~145 جم)",
+            "en": "1 Fruit Exchange (~145g)"
+          },
+          "measure": {
+            "ar": "ثلثا كوب",
+            "en": "2/3 cup"
+          },
+          "gramWeight": 145,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09206). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 145 جم (ثلثا كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09206). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 145g (2/3 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_059",
+      "canonicalName": {
+        "ar": "عصير تفاح طبيعي غير محلى",
+        "en": "Unsweetened Apple Juice"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-059",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 46,
+        "carbsG": 11.3,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.1,
+        "fatG": 0.13,
+        "fiberG": 0.2,
+        "saturatedFatG": 0.022,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.006,
+        "polyunsaturatedFatG": 0.039,
+        "cholesterolMg": 0,
+        "sodiumMg": 4,
+        "potassiumMg": 101,
+        "calciumMg": 8,
+        "ironMg": 0.12,
+        "waterG": 88.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09400",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_059_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~135 جم)",
+            "en": "1 Fruit Exchange (~135g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "1/2 cup"
+          },
+          "gramWeight": 135,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09400). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 135 جم (نصف كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09400). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 135g (1/2 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_060",
+      "canonicalName": {
+        "ar": "عصير رمان طبيعي طازج",
+        "en": "Fresh Pomegranate Juice"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-060",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 54,
+        "carbsG": 13.1,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.15,
+        "fatG": 0.29,
+        "fiberG": 0.1,
+        "saturatedFatG": 0.077,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.059,
+        "polyunsaturatedFatG": 0.05,
+        "cholesterolMg": 0,
+        "sodiumMg": 9,
+        "potassiumMg": 214,
+        "calciumMg": 11,
+        "ironMg": 0.1,
+        "waterG": 86,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09442",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_060_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~115 جم)",
+            "en": "1 Fruit Exchange (~115g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "1/2 cup"
+          },
+          "gramWeight": 115,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09442). وزن بديل الفاكهة من RegimePlan 2026 (ص 5): 115 جم (نصف كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09442). RegimePlan Food Exchange Lists (2026, p. 5) fruit exchange portion: 115g (1/2 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_061",
+      "canonicalName": {
+        "ar": "عصير توت بري كوكتيل (كرانبيري)",
+        "en": "Cranberry Juice Cocktail"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "ready-to-eat"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-061",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 54,
+        "carbsG": 13.5,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0,
+        "fatG": 0.1,
+        "fiberG": 0,
+        "saturatedFatG": 0.009,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.019,
+        "polyunsaturatedFatG": 0.059,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 14,
+        "calciumMg": 3,
+        "ironMg": 0.1,
+        "waterG": 86.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "14242",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_061_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~110 جم)",
+            "en": "1 Fruit Exchange (~110g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "1/2 cup"
+          },
+          "gramWeight": 110,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 14242). وزن بديل الفاكهة من RegimePlan 2026 (ص 5): 110 جم (نصف كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 14242). RegimePlan Food Exchange Lists (2026, p. 5) fruit exchange portion: 110g (1/2 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_fruit_rp_rp_fr_062",
+      "canonicalName": {
+        "ar": "عصير مانجو طبيعي غير محلى",
+        "en": "Natural Mango Juice (No Added Sugar)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "fruits",
+        "fruit",
+        "raw"
+      ],
+      "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-062",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_fruit_rp_rp_fr_062_serving",
+          "name": {
+            "ar": "بديل فاكهة واحد (~115 جم)",
+            "en": "1 Fruit Exchange (~115g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "1/2 cup"
+          },
+          "gramWeight": 115,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "fruit",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 115 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard fruit exchange portion: 115g (1/2 cup). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  }
+]

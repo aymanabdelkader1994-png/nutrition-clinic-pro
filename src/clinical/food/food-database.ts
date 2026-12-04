@@ -76,7 +76,7 @@ export const DATA_SOURCES: Record<string, FoodDataSource> = {
 };
 
 /**
- * The standard compiled database containing 676 food records across analytical food tables
+ * The legacy compatibility database containing 677 records, adapted from the canonical V2 JSON catalog across analytical food tables
  * (verified_standard), clinic-reviewed reference / exchange-only records (clinic_reviewed),
  * and standardized composite recipes (recipe_based).
  */

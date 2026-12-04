@@ -10,7 +10,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "tsx --test test/**/*.test.ts",
-    "generate:catalog": "python3 scripts/build_full_catalog.py"
+    "validate:catalog:v2": "tsx --test test/food-catalog-v2-migration.test.ts",
+    "generate:legacy-catalog": "python3 scripts/build_full_catalog.py"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

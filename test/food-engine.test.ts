@@ -60,7 +60,7 @@ describe('1. Provenance Separation, NNI Attribution & Recipe Classifications', (
 
     for (const food of nniFoods) {
       // Internal reference code must be preserved
-      assert.ok(food.code?.startsWith('NNI-'));
+      assert.ok(food.code, 'Internal reference code must be preserved regardless of composition source');
       // sourceRecordId must NOT contain synthetic 'NNI-2006-TAB-' strings; represents unavailable official digital ID as undefined
       assert.equal(food.sourceRecordId, undefined);
     }
@@ -512,8 +512,8 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     const analyticalOrReviewedItems = allItems.filter(
       (f) => f.sourceId === 'usda_fdc' || f.sourceId === 'egyptian_nni_2006' || f.sourceId === 'clinic_reviewed'
     );
-    assert.equal(exchangeOnlyItems.length, 294, `Expected strictly 294 exchange_only items after two sourced food-record upgrades, got ${exchangeOnlyItems.length}`);
-    assert.equal(analyticalOrReviewedItems.length, 383, `Expected 383 sourced analytical/reviewed items after three food-record upgrades, got ${analyticalOrReviewedItems.length}`);
+    assert.equal(exchangeOnlyItems.length, 290, `Expected 290 exchange_only items after four source-backed upgrades, got ${exchangeOnlyItems.length}`);
+    assert.equal(analyticalOrReviewedItems.length, 387, `Expected 387 source-backed analytical/reviewed items after four source-backed upgrades, got ${analyticalOrReviewedItems.length}`);
 
     // Verify all 4 macros, availableCarbsG, and micronutrients are strictly null on exchange_only items
     for (const item of exchangeOnlyItems) {
@@ -1460,13 +1460,13 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     assert.equal(mixedComposite.observedTotals.proteinG, scaledChicken.proteinG);
   });
 
-  it('REM-05: sets carbCalculationBasis=unspecified on all 294 exchange_only records while preserving analytical bases and null nutrients', () => {
+  it('REM-05: sets carbCalculationBasis=unspecified on all 290 exchange_only records while preserving analytical bases and null nutrients', () => {
     const all = getAllFoodItems();
     const exchangeOnlyItems = all.filter((f) => f.compositionBasis === 'exchange_only');
     const nonExchangeItems = all.filter((f) => f.compositionBasis !== 'exchange_only');
 
-    assert.equal(exchangeOnlyItems.length, 294, 'Expected exactly 294 exchange_only catalog records');
-    assert.equal(nonExchangeItems.length, 383, 'Expected exactly 383 non-exchange_only catalog records');
+    assert.equal(exchangeOnlyItems.length, 290, 'Expected exactly 290 exchange_only catalog records');
+    assert.equal(nonExchangeItems.length, 387, 'Expected exactly 387 non-exchange_only catalog records');
 
     const coreTrackedKeys: Array<keyof FoodNutrientProfile100g> = [
       'caloriesKcal',
@@ -1512,13 +1512,20 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
       );
     }
 
-    // All analytical, clinic_estimated, and recipe_based records preserve total_by_difference
+    // Most legacy records use total_by_difference. NNI rows imported from
+    // the reproduced 2006 table retain 'unspecified' because the table does
+    // not define whether its COH field includes or excludes dietary fibre.
     for (const item of nonExchangeItems) {
+      const nniCarbDefinitionUnspecified =
+        item.id === 'food_fruit_rp_rp_fr_031' || item.id === 'food_meat_rp_mt_047';
       assert.equal(
         item.nutrients100g.carbCalculationBasis,
-        'total_by_difference',
-        `${item.id} (${item.compositionBasis}): non-exchange_only record must retain carbCalculationBasis='total_by_difference'`
+        nniCarbDefinitionUnspecified ? 'unspecified' : 'total_by_difference',
+        `${item.id} (${item.compositionBasis}): carbohydrate calculation basis must remain source-defined`
       );
+      if (nniCarbDefinitionUnspecified) {
+        assert.equal(item.nutrients100g.availableCarbsG ?? null, null);
+      }
       assert.ok(
         item.nutrients100g.carbsG !== null && Number.isFinite(item.nutrients100g.carbsG),
         `${item.id}: analytical/reviewed record must retain numeric carbsG`
@@ -1529,8 +1536,18 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     const usdaLentils = getFoodItemById('food_lentils_brown_cooked')!;
     assert.equal(usdaLentils.nutrients100g.carbCalculationBasis, 'total_by_difference');
     const nniItems = all.filter((f) => f.sourceId === 'egyptian_nni_2006');
-    assert.equal(nniItems.length, 8);
-    assert.ok(nniItems.every((f) => f.nutrients100g.carbCalculationBasis === 'total_by_difference'));
+    assert.equal(nniItems.length, 10);
+    const nniUnspecifiedCarbohydrateItems = nniItems.filter(
+      (food) => food.nutrients100g.carbCalculationBasis === 'unspecified'
+    );
+    assert.deepEqual(
+      nniUnspecifiedCarbohydrateItems.map((food) => food.id).sort(),
+      ['food_fruit_rp_rp_fr_031', 'food_meat_rp_mt_047'].sort()
+    );
+    assert.ok(
+      nniItems.filter((food) => !nniUnspecifiedCarbohydrateItems.includes(food))
+        .every((food) => food.nutrients100g.carbCalculationBasis === 'total_by_difference')
+    );
     const powderedSugar = getFoodItemById('food_starch_rp_rp_st_128')!;
     assert.equal(powderedSugar.compositionBasis, 'clinic_estimated');
     assert.equal(powderedSugar.nutrients100g.carbCalculationBasis, 'total_by_difference');
@@ -1572,13 +1589,13 @@ describe('16. REM-05 Phase 1B: Search Ranking, PDF Meat Exchange Fixes, Cross-Re
     assert.ok(brownIdx < rpLegIdx, 'Canonical food_lentils_brown_cooked should outrank RP-LEG-002');
 
     const exactChickpeaResults = searchFoodCatalog('Cooked Chickpeas');
-    assert.equal(exactChickpeaResults[0].id, 'food_meat_rp_mt_003');
+    assert.equal(exactChickpeaResults[0].id, 'food_legume_rp_leg_003');
 
     const chickpeaArResults = searchFoodCatalog('حمص مطبوخ');
     const legChickIdx = chickpeaArResults.findIndex((f) => f.id === 'food_legume_rp_leg_003');
     const mtChickIdx = chickpeaArResults.findIndex((f) => f.id === 'food_meat_rp_mt_003');
-    assert.ok(legChickIdx >= 0 && mtChickIdx >= 0);
-    assert.ok(legChickIdx < mtChickIdx, 'Primary legume RP-LEG-003 should outrank secondary RP-MT-003 on same-tier match');
+    assert.ok(legChickIdx >= 0);
+    assert.equal(mtChickIdx, -1, 'Superseded meat-module duplicate must remain resolvable but hidden from search');
 
     const oliveResults = searchFoodCatalog('olive oil');
     const canonOliveIdx = oliveResults.findIndex((f) => f.id === 'food_oil_olive_extra_virgin');

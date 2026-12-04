@@ -1,0 +1,2861 @@
+[
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_milk_cow_whole",
+      "canonicalName": {
+        "ar": "حليب بقري كامل الدسم (3.25% دسم)",
+        "en": "Cow's Milk, Whole (3.25% Milkfat)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "milk",
+        "dairy",
+        "calcium",
+        "cow milk",
+        "whole milk"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "USDA-01211",
+      "scientificName": "Bos taurus",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 61,
+        "carbsG": 4.8,
+        "availableCarbsG": 4.8,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.15,
+        "fatG": 3.25,
+        "fiberG": 0,
+        "saturatedFatG": 1.87,
+        "transFatG": 0.12,
+        "monounsaturatedFatG": 0.81,
+        "polyunsaturatedFatG": 0.2,
+        "cholesterolMg": 10,
+        "sodiumMg": 43,
+        "potassiumMg": 132,
+        "calciumMg": 113,
+        "ironMg": 0.03,
+        "waterG": 88.13,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "01211",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_milk_cup",
+          "name": {
+            "ar": "كوب حليب (240 مل / ~245 جم)",
+            "en": "1 Cup (240 ml / ~245g)"
+          },
+          "measure": {
+            "ar": "كوب واحد (~245 جم، بديل حليب كامل الدسم)",
+            "en": "1 cup (~245g, 1 Whole Milk Exchange)"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "حليب بقري مبستر كامل الدسم؛ كوب واحد 240 مل يوفر قرابة 150 سعرة حرارية و8 جم بروتين و8 جم دهون. السجل القياسي المرجعي في قاعدة USDA (01211) — يرتبط بسجل بديل قوائم RegimePlan المماثل (RP-DA-001).",
+      "en": "Pasteurized whole cow milk with 3.25% milkfat. Canonical multi-portion reference for USDA NDB 01211; cross-referenced with RegimePlan 2026 exchange item RP-DA-001 (255g exchange serving)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_milk_cow_skim",
+      "canonicalName": {
+        "ar": "حليب بقري منزوع الدسم (خالي الدسم)",
+        "en": "Cow's Milk, Skim / Non-Fat (0.2% Fat)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "milk",
+        "dairy",
+        "skim",
+        "non-fat",
+        "calcium"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "USDA-01085",
+      "scientificName": "Bos taurus",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 34,
+        "carbsG": 4.96,
+        "availableCarbsG": 4.96,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.37,
+        "fatG": 0.08,
+        "fiberG": 0,
+        "saturatedFatG": 0.056,
+        "transFatG": 0.01,
+        "monounsaturatedFatG": 0.022,
+        "polyunsaturatedFatG": 0.003,
+        "cholesterolMg": 2,
+        "sodiumMg": 42,
+        "potassiumMg": 156,
+        "calciumMg": 122,
+        "ironMg": 0.03,
+        "waterG": 90.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "01085",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_skim_milk_cup",
+          "name": {
+            "ar": "كوب حليب خالي الدسم (240 مل / ~245 جم)",
+            "en": "1 Cup (240 ml / ~245g, 1 Skim Milk Exchange)"
+          },
+          "measure": {
+            "ar": "كوب واحد (~245 جم)",
+            "en": "1 cup (~245g)"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_skim",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "حليب بقري خالي الدسم؛ كوب واحد يوفر قرابة 90 سعرة حرارية و8 جم بروتين و12 جم كربوهيدرات (لاكتوز) دون دهون.",
+      "en": "Fat-free skim cow milk; high calcium and protein without saturated fat."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_milk_buffalo_whole_egypt",
+      "canonicalName": {
+        "ar": "حليب جاموسي بلدي مصري كامل الدسم",
+        "en": "Egyptian Buffalo Milk, Whole (Traditional High-Fat)"
+      },
+      "aliases": {
+        "ar": [
+          "لبن جاموسي",
+          "لبن جاموس",
+          "حليب جاموسي"
+        ],
+        "en": [
+          "egyptian buffalo milk",
+          "whole buffalo milk"
+        ]
+      },
+      "searchTerms": [
+        "milk",
+        "buffalo",
+        "egyptian",
+        "dairy",
+        "high fat",
+        "calcium"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "NNI-02-005",
+      "scientificName": "Bubalus bubalis",
+      "preparationState": "boiled"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 97,
+        "carbsG": 5.18,
+        "availableCarbsG": 5.18,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.75,
+        "fatG": 6.87,
+        "fiberG": 0,
+        "saturatedFatG": 4.6,
+        "transFatG": 0.22,
+        "monounsaturatedFatG": 1.7,
+        "polyunsaturatedFatG": 0.25,
+        "cholesterolMg": 19,
+        "sodiumMg": 52,
+        "potassiumMg": 178,
+        "calciumMg": 169,
+        "ironMg": 0.12,
+        "waterG": 83.4,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_buffalo_cup",
+          "name": {
+            "ar": "كوب حليب جاموسي مصري (240 مل / ~245 جم)",
+            "en": "1 Cup Egyptian Buffalo Milk (240 ml / ~245g)"
+          },
+          "measure": {
+            "ar": "كوب واحد (~245 جم، نحو 1.3 بديل حليب كامل الدسم)",
+            "en": "1 cup (~245g, ~1.3 Whole Milk Exchanges)"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1.3
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الحليب الجاموسي البلدي الشائع في مصر؛ يحتوي على نسبة دهون تفوق الحليب البقري وتصل إلى 7%، مما يرفع سعرات الكوب إلى قرابة 230 سعرة حرارية.",
+      "en": "Traditional Egyptian water buffalo milk with elevated milkfat (6.5-7.5%) and higher calcium density than cow milk."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_yogurt_lowfat_plain",
+      "canonicalName": {
+        "ar": "زبادي طبيعي قليل الدسم (1.5% دسم)",
+        "en": "Yogurt, Plain, Low-Fat (1.5% Milkfat)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "yogurt",
+        "dairy",
+        "probiotics",
+        "calcium",
+        "low-fat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "USDA-01117",
+      "scientificName": "Lactobacillus bulgaricus fermented milk",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 63,
+        "carbsG": 7.04,
+        "availableCarbsG": 7.04,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 5.25,
+        "fatG": 1.55,
+        "fiberG": 0,
+        "saturatedFatG": 1,
+        "transFatG": 0.04,
+        "monounsaturatedFatG": 0.42,
+        "polyunsaturatedFatG": 0.05,
+        "cholesterolMg": 6,
+        "sodiumMg": 70,
+        "potassiumMg": 234,
+        "calciumMg": 183,
+        "ironMg": 0.08,
+        "waterG": 85.07,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "01117",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_yogurt_small_cup",
+          "name": {
+            "ar": "كوب زبادي فردي (~170 جم، بديل حليب قليل الدسم واحد)",
+            "en": "Standard Cup (~170g / 6 oz, 1 Low-Fat Milk Exchange)"
+          },
+          "measure": {
+            "ar": "عبوة فردية زنة 170 جم",
+            "en": "1 individual container (~170g)"
+          },
+          "gramWeight": 170,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      },
+      {
+        "household": {
+          "id": "portion_yogurt_egypt_pot",
+          "name": {
+            "ar": "علبة زبادي مصرية صغيرة (~105 جم)",
+            "en": "Egyptian Small Pot (~105g)"
+          },
+          "measure": {
+            "ar": "علبة صغيرة (~105 جم)",
+            "en": "Small pot (~105g, ~0.6 exchange)"
+          },
+          "gramWeight": 105,
+          "isDefault": false
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 0.6
+        }
+      }
+    ],
+    "notes": {
+      "ar": "زبادي طبيعي قليل الدسم؛ غني بالبكتيريا النافعة (البروبيوتيك) والكالسيوم وسهل الهضم لمن يعانون من حساسية اللاكتوز الجزئية.",
+      "en": "Low-fat plain cultured yogurt with active probiotics."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_001",
+      "canonicalName": {
+        "ar": "لبن كامل الدسم",
+        "en": "Whole Cow Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_whole",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-001",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 61,
+        "carbsG": 4.8,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.2,
+        "fatG": 3.3,
+        "fiberG": 0,
+        "saturatedFatG": 1.86,
+        "transFatG": null,
+        "monounsaturatedFatG": 0.812,
+        "polyunsaturatedFatG": 0.195,
+        "cholesterolMg": 10,
+        "sodiumMg": 43,
+        "potassiumMg": 132,
+        "calciumMg": 113,
+        "ironMg": 0.03,
+        "waterG": 88.1,
+        "missingNutrientKeys": [
+          "transFatG"
+        ]
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "01211",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_001_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~255 جم)",
+            "en": "1 Dairy Exchange (~255g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 255,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 01211). وزن بديل الألبان من RegimePlan 2026 (ص 6): 255 جم (كوب). سجل بديل RegimePlan (255 جم) المرتبط بمرجع USDA 01211؛ يطابق السجل القياسي متعدد الحصص food_milk_cow_whole (USDA-01211).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 01211). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 255g (1 cup). RegimePlan exchange sibling (255g) for USDA NDB 01211; cross-referenced with canonical multi-portion record food_milk_cow_whole (USDA-01211)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_002",
+      "canonicalName": {
+        "ar": "زبادي سادة كامل الدسم",
+        "en": "Plain Whole Milk Yogurt"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_whole",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-002",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 61,
+        "carbsG": 4.7,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.5,
+        "fatG": 3.3,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_002_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~240 جم)",
+            "en": "1 Dairy Exchange (~240g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 240,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً للزبادي السادة كامل الدسم (~3.3% دهون، ~4.7% لاكتوز، ~3.5% بروتين ألبان). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 240 جم (كوب).",
+      "en": "Clinically reviewed unflavored whole-milk yogurt standard (~3.3% milkfat, ~4.7% lactose/galactose, ~3.5% dairy protein; Atwater check: 62.5 kcal vs 61.0 kcal, delta -1.5 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 240g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_003",
+      "canonicalName": {
+        "ar": "زبادي يوناني سادة",
+        "en": "Plain Greek Yogurt (Whole)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_whole",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-003",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 97,
+        "carbsG": 4,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 9,
+        "fatG": 5,
+        "fiberG": 0,
+        "saturatedFatG": 2.4,
+        "transFatG": 0,
+        "monounsaturatedFatG": 2.14,
+        "polyunsaturatedFatG": 0.469,
+        "cholesterolMg": 13,
+        "sodiumMg": 35,
+        "potassiumMg": 141,
+        "calciumMg": 100,
+        "ironMg": 0,
+        "waterG": 81.3,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "01293",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_003_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~165 جم)",
+            "en": "1 Dairy Exchange (~165g)"
+          },
+          "measure": {
+            "ar": "علبة",
+            "en": "1 container (165g)"
+          },
+          "gramWeight": 165,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 01293). وزن بديل الألبان من RegimePlan 2026 (ص 6): 165 جم (علبة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 01293). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 165g (1 container (165g))."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_004",
+      "canonicalName": {
+        "ar": "لبن مبخر كامل الدسم",
+        "en": "Evaporated Whole Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_whole",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-004",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 134,
+        "carbsG": 10,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 6.8,
+        "fatG": 7.6,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_004_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~120 جم)",
+            "en": "1 Dairy Exchange (~120g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "1/2 cup"
+          },
+          "gramWeight": 120,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً للحليب المبخر غير المحلى كامل الدسم (~2.1 ضعف تركيز الحليب الكامل). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 120 جم (نصف كوب).",
+      "en": "Clinically reviewed ~2.1x concentrated unsweetened evaporated whole cow milk (~7.6% milkfat, ~10.0% lactose, ~6.8% protein; Atwater check: 135.6 kcal vs 134.0 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 120g (1/2 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_005",
+      "canonicalName": {
+        "ar": "كيفير سادة كامل الدسم",
+        "en": "Plain Whole Milk Kefir"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_whole",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-005",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 60,
+        "carbsG": 4.5,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.3,
+        "fatG": 3.3,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_005_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~260 جم)",
+            "en": "1 Dairy Exchange (~260g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 260,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً لمشروب الكيفير السادة كامل الدسم (~3.3% دهون، ~4.5% كربوهيدرات، ~3.3% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 260 جم (كوب).",
+      "en": "Clinically reviewed cultured whole-milk kefir standard (~3.3% milkfat, ~4.5% fermented lactose, ~3.3% dairy protein; Atwater delta -0.9 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 260g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_006",
+      "canonicalName": {
+        "ar": "لبن رايب كامل الدسم",
+        "en": "Whole Rayeb Buttermilk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_whole",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-006",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 58,
+        "carbsG": 4.6,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.3,
+        "fatG": 3,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_006_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~240 جم)",
+            "en": "1 Dairy Exchange (~240g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 240,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً للبن الرايب المصري كامل الدسم (~3.0% دهون، ~4.6% لاكتوز، ~3.3% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 240 جم (كوب).",
+      "en": "Clinically reviewed Egyptian whole fermented Rayeb milk (~3.0% milkfat, ~4.6% lactose, ~3.3% dairy protein; Atwater delta -0.6 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 240g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_007",
+      "canonicalName": {
+        "ar": "لبن زبادي طازج",
+        "en": "Fresh Traditional Yogurt"
+      },
+      "aliases": {
+        "ar": [
+          "زبادي بلدي",
+          "لبن رايب متخثر"
+        ],
+        "en": [
+          "traditional yogurt",
+          "plain traditional yogurt"
+        ]
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_whole",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-007",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_007_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_008",
+      "canonicalName": {
+        "ar": "لبن بودرة كامل الدسم",
+        "en": "Whole Dry Milk Powder"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_whole",
+        "raw"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-008",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 496,
+        "carbsG": 38.4,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 26.3,
+        "fatG": 26.7,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_008_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~31 جم)",
+            "en": "1 Dairy Exchange (~31g)"
+          },
+          "measure": {
+            "ar": "ربع كوب",
+            "en": "1/4 cup"
+          },
+          "gramWeight": 31,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_whole",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً للحليب البودرة كامل الدسم المجفف (~26.7% دهون، ~38.4% لاكتوز، ~26.3% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 31 جم (ربع كوب).",
+      "en": "Clinically reviewed spray-dried whole cow milk powder (~26.7% milkfat, ~38.4% lactose, ~26.3% milk protein, low moisture; Atwater delta -3.1 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 31g (1/4 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_009",
+      "canonicalName": {
+        "ar": "لبن قليل الدسم (1%-2%)",
+        "en": "Low-Fat Milk (1%-2%)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-009",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 47,
+        "carbsG": 4.9,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.3,
+        "fatG": 1.5,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_009_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً للحليب البقري قليل الدسم (~1.5% دهون، ~4.9% لاكتوز، ~3.3% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 245 جم (كوب).",
+      "en": "Clinically reviewed 1.5% reduced-fat fluid cow milk midpoint (~1.5% milkfat, ~4.9% lactose, ~3.3% dairy protein; Atwater delta +0.7 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 245g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_010",
+      "canonicalName": {
+        "ar": "زبادي سادة قليل الدسم",
+        "en": "Low-Fat Plain Yogurt"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-010",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 63,
+        "carbsG": 7,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 5.3,
+        "fatG": 1.6,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_010_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~160 جم)",
+            "en": "1 Dairy Exchange (~160g)"
+          },
+          "measure": {
+            "ar": "ثلثا كوب",
+            "en": "2/3 cup"
+          },
+          "gramWeight": 160,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً للزبادي قليل الدسم (~1.6% دهون، ~7.0% كربوهيدرات، ~5.3% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 160 جم (ثلثا كوب).",
+      "en": "Clinically reviewed plain low-fat yogurt standard (~1.6% milkfat, concentrated milk solids ~7.0% lactose, ~5.3% dairy protein; Atwater delta -0.6 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 160g (2/3 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_011",
+      "canonicalName": {
+        "ar": "لبن فرز (خالي الدسم)",
+        "en": "Skim Milk (Fat-Free)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_skim",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-011",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 34,
+        "carbsG": 5,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.4,
+        "fatG": 0.1,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_011_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~240 جم)",
+            "en": "1 Dairy Exchange (~240g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 240,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_skim",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً للحليب الفرز خالي الدسم (~0.1% دهون، ~5.0% لاكتوز، ~3.4% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 240 جم (كوب).",
+      "en": "Clinically reviewed fat-free fluid skim cow milk (~0.1% residual milkfat, ~5.0% lactose, ~3.4% dairy protein; Atwater delta -0.5 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 240g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_012",
+      "canonicalName": {
+        "ar": "لبن مخيض (خالي الدسم)",
+        "en": "Nonfat Cultured Buttermilk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_skim",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-012",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 40,
+        "carbsG": 4.8,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 3.3,
+        "fatG": 0.9,
+        "fiberG": 0,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "clinic_reviewed",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_012_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_skim",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "تركيبة قياسية مراجعة سريرياً للبن المخيض منخفض/خالي الدسم (~0.9% دهون، ~4.8% لاكتوز، ~3.3% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 245 جم (كوب).",
+      "en": "Clinically reviewed cultured low-fat/nonfat buttermilk (~0.9% residual milkfat, ~4.8% lactose, ~3.3% dairy protein; Atwater delta -0.5 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 245g (1 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_013",
+      "canonicalName": {
+        "ar": "لبن بودرة خالي الدسم",
+        "en": "Nonfat Dry Milk Powder"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_skim",
+        "raw"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-013",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 362,
+        "carbsG": 52,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 36.2,
+        "fatG": 0.8,
+        "fiberG": 0,
+        "saturatedFatG": 0.499,
+        "transFatG": null,
+        "monounsaturatedFatG": 0.201,
+        "polyunsaturatedFatG": 0.03,
+        "cholesterolMg": 20,
+        "sodiumMg": 535,
+        "potassiumMg": 1790,
+        "calciumMg": 1260,
+        "ironMg": 0.32,
+        "waterG": 3.16,
+        "missingNutrientKeys": [
+          "transFatG"
+        ]
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "01091",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_013_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~23 جم)",
+            "en": "1 Dairy Exchange (~23g)"
+          },
+          "measure": {
+            "ar": "ثلث كوب",
+            "en": "1/3 cup"
+          },
+          "gramWeight": 23,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_skim",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 01091). وزن بديل الألبان من RegimePlan 2026 (ص 6): 23 جم (ثلث كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 01091). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 23g (1/3 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_014",
+      "canonicalName": {
+        "ar": "لبن خالي اللاكتوز منزوع الدسم",
+        "en": "Lactose-Free Skim Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_skim",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-014",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_014_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~240 جم)",
+            "en": "1 Dairy Exchange (~240g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 240,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_skim",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 240 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard dairy/milk-substitute exchange portion: 240g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_015",
+      "canonicalName": {
+        "ar": "زبادي يوناني خالي الدسم",
+        "en": "Nonfat Greek Yogurt"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_skim",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-015",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 59,
+        "carbsG": 3.6,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 10.2,
+        "fatG": 0.4,
+        "fiberG": 0,
+        "saturatedFatG": 0.117,
+        "transFatG": 0.006,
+        "monounsaturatedFatG": 0.053,
+        "polyunsaturatedFatG": 0.012,
+        "cholesterolMg": 5,
+        "sodiumMg": 36,
+        "potassiumMg": 141,
+        "calciumMg": 110,
+        "ironMg": 0.07,
+        "waterG": 85.1,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "01256",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_015_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~160 جم)",
+            "en": "1 Dairy Exchange (~160g)"
+          },
+          "measure": {
+            "ar": "علبة",
+            "en": "1 container (160g)"
+          },
+          "gramWeight": 160,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_skim",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 01256). وزن بديل الألبان من RegimePlan 2026 (ص 6): 160 جم (علبة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 01256). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 160g (1 container (160g))."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_016",
+      "canonicalName": {
+        "ar": "لبن لوز بدون سكر",
+        "en": "Unsweetened Almond Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-016",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_016_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_017",
+      "canonicalName": {
+        "ar": "لبن شوفان بدون سكر",
+        "en": "Unsweetened Oat Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-017",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_017_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_018",
+      "canonicalName": {
+        "ar": "لبن صويا بدون سكر",
+        "en": "Unsweetened Soy Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-018",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_018_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_019",
+      "canonicalName": {
+        "ar": "لبن أرز غير محلى",
+        "en": "Unsweetened Rice Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-019",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_019_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_020",
+      "canonicalName": {
+        "ar": "لبن كاجو غير محلى",
+        "en": "Unsweetened Cashew Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-020",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_020_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_021",
+      "canonicalName": {
+        "ar": "لبن قنب غير محلى",
+        "en": "Hemp Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-021",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_021_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_022",
+      "canonicalName": {
+        "ar": "لبن بسلة غير محلى",
+        "en": "Pea Protein Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-022",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_022_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_023",
+      "canonicalName": {
+        "ar": "لبن كتان غير محلى",
+        "en": "Flax Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-023",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_023_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_024",
+      "canonicalName": {
+        "ar": "لبن مكاداميا غير محلى",
+        "en": "Macadamia Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-024",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_024_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_025",
+      "canonicalName": {
+        "ar": "لبن جوز الهند للشرب",
+        "en": "Coconut Milk Beverage (Carton)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-025",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_025_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_026",
+      "canonicalName": {
+        "ar": "لبن لوز محلى خفيفاً",
+        "en": "Lightly Sweetened Almond Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-026",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_026_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_dairy_rp_da_027",
+      "canonicalName": {
+        "ar": "لبن شوفان محلى خفيفاً",
+        "en": "Lightly Sweetened Oat Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "dairy",
+        "milk_lowfat",
+        "ready-to-eat"
+      ],
+      "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-027",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_dairy_rp_da_027_serving",
+          "name": {
+            "ar": "بديل حليب/ألبان واحد (~245 جم)",
+            "en": "1 Dairy Exchange (~245g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 245,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "milk_lowfat",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+    },
+    "isCustom": false
+  }
+]

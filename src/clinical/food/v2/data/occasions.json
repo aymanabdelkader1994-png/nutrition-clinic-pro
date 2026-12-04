@@ -1,0 +1,3917 @@
+[
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_lemon_juice_fresh",
+      "canonicalName": {
+        "ar": "عصير ليمون طازج معصور بدون سكر",
+        "en": "Lemon Juice, Raw Freshly Squeezed"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "lemon",
+        "free food",
+        "seasoning",
+        "vitamin c"
+      ],
+      "groupId": "free_foods",
+      "primaryExchangeCategoryId": "free_food",
+      "internalCode": "USDA-09152",
+      "scientificName": "Citrus limon",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 22,
+        "carbsG": 6.9,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0.35,
+        "fatG": 0.24,
+        "fiberG": 0.3,
+        "saturatedFatG": 0.04,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.01,
+        "polyunsaturatedFatG": 0.09,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 103,
+        "calciumMg": 6,
+        "ironMg": 0.08,
+        "waterG": 92.31,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "09152",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_lemon_juice_tbsp",
+          "name": {
+            "ar": "ملعقة طعام عصير ليمون (~15 جم، طعام حر)",
+            "en": "1 Tablespoon (~15g, Free Food)"
+          },
+          "measure": {
+            "ar": "ملعقة طعام (~15 جم)",
+            "en": "1 tbsp (~15g, <4 kcal)"
+          },
+          "gramWeight": 15,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "free_food",
+          "equivalentFactor": 0
+        }
+      }
+    ],
+    "notes": {
+      "ar": "عصير ليمون طبيعي؛ يدرج كطعام حر بالكميات المعتدلة، يساعد في زيادة امتصاص الحديد غير الهيمي.",
+      "en": "Fresh lemon juice; counts as a Free Food in typical culinary quantities."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_hibiscus_tea_karkadeh",
+      "canonicalName": {
+        "ar": "كركديه مصري مغلي أو منقوع (بدون سكر)",
+        "en": "Egyptian Hibiscus Infusion (Karkadeh, Unsweetened)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "hibiscus",
+        "karkadeh",
+        "beverage",
+        "free food",
+        "antioxidants",
+        "egyptian"
+      ],
+      "groupId": "free_foods",
+      "primaryExchangeCategoryId": "free_food",
+      "internalCode": "USDA-171946",
+      "scientificName": "Hibiscus sabdariffa",
+      "preparationState": "boiled"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 0,
+        "carbsG": 0,
+        "availableCarbsG": 0,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 0,
+        "fatG": 0,
+        "fiberG": 0,
+        "saturatedFatG": 0,
+        "transFatG": 0,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": 0,
+        "sodiumMg": 3,
+        "potassiumMg": 20,
+        "calciumMg": 8,
+        "ironMg": 0.08,
+        "waterG": 99.8,
+        "missingNutrientKeys": [
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG"
+        ]
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "171946",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_karkadeh_glass",
+          "name": {
+            "ar": "كوب كركديه بارد أو ساخن دون سكر (~240 مل، مشروب حر)",
+            "en": "1 Glass (~240 ml, 0 kcal Free Beverage)"
+          },
+          "measure": {
+            "ar": "كوب واحد (~240 مل)",
+            "en": "1 glass (~240 ml)"
+          },
+          "gramWeight": 240,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "free_food",
+          "equivalentFactor": 0
+        }
+      }
+    ],
+    "notes": {
+      "ar": "مشروب الكركديه المصري التقليدي غير المحلى؛ نموذج استخلاص مائي لمشروب حر خالٍ من السعرات مطابق لبيانات وزارة الزراعة الأمريكية FDC 171946 لشاي الكركديه المغلي ومصدر للأنثوسيانين.",
+      "en": "Unsweetened Egyptian hibiscus tea (Karkadeh); culinary aqueous extraction model for a calorie-free herbal beverage corresponding to USDA FoodData Central record 171946 (Tea, hibiscus, brewed)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_001",
+      "canonicalName": {
+        "ar": "بلح باللبن",
+        "en": "Ramadan Dates with Milk Drink"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-001",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_001_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~200 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~200 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~200 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~200 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~200 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~200 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_002",
+      "canonicalName": {
+        "ar": "قمر الدين",
+        "en": "Qamar Al-Din Apricot Nectar"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-002",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_002_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~180 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~180 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~180 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~180 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~180 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~180 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_003",
+      "canonicalName": {
+        "ar": "عرقسوس مصري",
+        "en": "Traditional Licorice Infusion (Erq Sous)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-003",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_003_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~100 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~100 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~100 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~100 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~100 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~100 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_004",
+      "canonicalName": {
+        "ar": "كركديه بالسكر",
+        "en": "Sweetened Hibiscus Drink (Karkadeh)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-004",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_004_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~150 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~150 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~150 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~150 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~150 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~150 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_005",
+      "canonicalName": {
+        "ar": "تمر هندي طبيعي بدون سكر",
+        "en": "Unsweetened Tamarind Drink"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-005",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_005_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~45 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~45 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~45 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~45 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~45 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~45 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_006",
+      "canonicalName": {
+        "ar": "تمر هندي بالسكر",
+        "en": "Sweetened Tamarind Drink"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-006",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_006_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~150 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~150 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~150 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~150 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~150 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~150 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_007",
+      "canonicalName": {
+        "ar": "دوم طبيعي بدون سكر",
+        "en": "Unsweetened Doum Palm Drink"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-007",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_007_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~70 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~70 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~70 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~70 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~70 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~70 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_008",
+      "canonicalName": {
+        "ar": "دوم باللبن",
+        "en": "Doum Palm Drink with Milk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-008",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_008_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~110 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~110 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~110 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~110 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~110 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~110 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_009",
+      "canonicalName": {
+        "ar": "كوب خروب طبيعي",
+        "en": "Traditional Carob Drink (Kharroub)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-009",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_009_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~150 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~150 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~150 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~150 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~150 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~150 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_010",
+      "canonicalName": {
+        "ar": "سوبيا مصرية",
+        "en": "Egyptian Sobia Coconut Milk Drink"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "beverages"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-010",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_010_serving",
+          "name": {
+            "ar": "حصة واحدة (كوب متوسط، ~250 جم؛ مرجع الدليل ~180 سعرة)",
+            "en": "1 Serving (1 medium glass, ~250g; guide ref ~180 kcal)"
+          },
+          "measure": {
+            "ar": "كوب متوسط",
+            "en": "1 medium glass"
+          },
+          "gramWeight": 250,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 250 جم (مرجع السعرات المصور ~180 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 250g (visual leaflet reference ~180 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية كوب متوسط (250 جم، مرجع تقريبي ~180 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 medium glass (250g, leaflet reference ~180 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_011",
+      "canonicalName": {
+        "ar": "طبق خشاف رمضاني (7 قطع فواكه مجففة)",
+        "en": "Ramadan Khoshaf Dried Fruit Compote (7 pieces)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-011",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_011_serving",
+          "name": {
+            "ar": "حصة واحدة (طبق صغير، ~180 جم؛ مرجع الدليل ~135 سعرة)",
+            "en": "1 Serving (1 small bowl (7 pieces), ~180g; guide ref ~135 kcal)"
+          },
+          "measure": {
+            "ar": "طبق صغير",
+            "en": "1 small bowl (7 pieces)"
+          },
+          "gramWeight": 180,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 180 جم (مرجع السعرات المصور ~135 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 180g (visual leaflet reference ~135 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية طبق صغير (180 جم، مرجع تقريبي ~135 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 small bowl (7 pieces) (180g, leaflet reference ~135 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_012",
+      "canonicalName": {
+        "ar": "كنافة محشية بالقشطة/المكسرات",
+        "en": "Stuffed Kunafa with Cream / Nuts (Palm Size)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-012",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_012_serving",
+          "name": {
+            "ar": "حصة واحدة (قطعة حجم كف اليد، ~140 جم؛ مرجع الدليل ~630 سعرة)",
+            "en": "1 Serving (1 piece (palm size), ~140g; guide ref ~630 kcal)"
+          },
+          "measure": {
+            "ar": "قطعة حجم كف اليد",
+            "en": "1 piece (palm size)"
+          },
+          "gramWeight": 140,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 140 جم (مرجع السعرات المصور ~630 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 140g (visual leaflet reference ~630 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية قطعة حجم كف اليد (140 جم، مرجع تقريبي ~630 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (palm size) (140g, leaflet reference ~630 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_013",
+      "canonicalName": {
+        "ar": "بسبوسة بالسمن والقطر",
+        "en": "Traditional Semolina Basbousa (Palm Size)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-013",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_013_serving",
+          "name": {
+            "ar": "حصة واحدة (قطعة حجم كف اليد، ~125 جم؛ مرجع الدليل ~480 سعرة)",
+            "en": "1 Serving (1 piece (palm size), ~125g; guide ref ~480 kcal)"
+          },
+          "measure": {
+            "ar": "قطعة حجم كف اليد",
+            "en": "1 piece (palm size)"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 125 جم (مرجع السعرات المصور ~480 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 125g (visual leaflet reference ~480 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية قطعة حجم كف اليد (125 جم، مرجع تقريبي ~480 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (palm size) (125g, leaflet reference ~480 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_014",
+      "canonicalName": {
+        "ar": "بقلاوة شرقية محشية",
+        "en": "Stuffed Baklava (3 pieces)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-014",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_014_serving",
+          "name": {
+            "ar": "حصة واحدة (3 قطع متوسطة، ~75 جم؛ مرجع الدليل ~360 سعرة)",
+            "en": "1 Serving (3 pieces, ~75g; guide ref ~360 kcal)"
+          },
+          "measure": {
+            "ar": "3 قطع متوسطة",
+            "en": "3 pieces"
+          },
+          "gramWeight": 75,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 75 جم (مرجع السعرات المصور ~360 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 75g (visual leaflet reference ~360 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية 3 قطع متوسطة (75 جم، مرجع تقريبي ~360 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 3 pieces (75g, leaflet reference ~360 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_015",
+      "canonicalName": {
+        "ar": "قطايف مقلية بالمسكرات",
+        "en": "Fried Qatayef with Nuts and Syrup (2 pieces)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-015",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_015_serving",
+          "name": {
+            "ar": "حصة واحدة (قطعتان، ~90 جم؛ مرجع الدليل ~400 سعرة)",
+            "en": "1 Serving (2 pieces, ~90g; guide ref ~400 kcal)"
+          },
+          "measure": {
+            "ar": "قطعتان",
+            "en": "2 pieces"
+          },
+          "gramWeight": 90,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 90 جم (مرجع السعرات المصور ~400 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 90g (visual leaflet reference ~400 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية قطعتان (90 جم، مرجع تقريبي ~400 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 2 pieces (90g, leaflet reference ~400 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_016",
+      "canonicalName": {
+        "ar": "بلح الشام المقلي بالقطر",
+        "en": "Balah El Sham with Sugar Syrup (2 pieces)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-016",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_016_serving",
+          "name": {
+            "ar": "حصة واحدة (قطعتان، ~90 جم؛ مرجع الدليل ~380 سعرة)",
+            "en": "1 Serving (2 pieces, ~90g; guide ref ~380 kcal)"
+          },
+          "measure": {
+            "ar": "قطعتان",
+            "en": "2 pieces"
+          },
+          "gramWeight": 90,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 90 جم (مرجع السعرات المصور ~380 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 90g (visual leaflet reference ~380 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية قطعتان (90 جم، مرجع تقريبي ~380 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 2 pieces (90g, leaflet reference ~380 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_017",
+      "canonicalName": {
+        "ar": "زلابية / لقمة القاضي",
+        "en": "Zalabia / Luqaimat Dumplings (5 pieces)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-017",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_017_serving",
+          "name": {
+            "ar": "حصة واحدة (5 حبات، ~85 جم؛ مرجع الدليل ~300 سعرة)",
+            "en": "1 Serving (5 pieces, ~85g; guide ref ~300 kcal)"
+          },
+          "measure": {
+            "ar": "5 حبات",
+            "en": "5 pieces"
+          },
+          "gramWeight": 85,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 85 جم (مرجع السعرات المصور ~300 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 85g (visual leaflet reference ~300 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية 5 حبات (85 جم، مرجع تقريبي ~300 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 5 pieces (85g, leaflet reference ~300 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_018",
+      "canonicalName": {
+        "ar": "قراقيش سادة فلاحي",
+        "en": "Plain Egyptian Qaraqeesh"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "baked"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-018",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_018_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~25 جم؛ مرجع الدليل ~90 سعرة)",
+            "en": "1 Serving (1 piece, ~25g; guide ref ~90 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 25,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 25 جم (مرجع السعرات المصور ~90 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 25g (visual leaflet reference ~90 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (25 جم، مرجع تقريبي ~90 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (25g, leaflet reference ~90 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_019",
+      "canonicalName": {
+        "ar": "منين بالعجوة والتمر",
+        "en": "Meneen Date Paste Stuffed Roll"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "baked"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-019",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_019_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~30 جم؛ مرجع الدليل ~110 سعرة)",
+            "en": "1 Serving (1 piece, ~30g; guide ref ~110 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 30,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 30 جم (مرجع السعرات المصور ~110 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 30g (visual leaflet reference ~110 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (30 جم، مرجع تقريبي ~110 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (30g, leaflet reference ~110 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_020",
+      "canonicalName": {
+        "ar": "سمبوسك مقلية بالجبن/اللحم",
+        "en": "Fried Sambousek Pastry"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "savory"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-020",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_020_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~35 جم؛ مرجع الدليل ~105 سعرة)",
+            "en": "1 Serving (1 piece, ~35g; guide ref ~105 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 35,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 35 جم (مرجع السعرات المصور ~105 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 35g (visual leaflet reference ~105 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (35 جم، مرجع تقريبي ~105 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (35g, leaflet reference ~105 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_021",
+      "canonicalName": {
+        "ar": "جلاش أو رقاق باللحم المفروم",
+        "en": "Phyllo / Roqaq Pie with Minced Meat (1/2 Palm)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "savory"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-021",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_021_serving",
+          "name": {
+            "ar": "حصة واحدة (نصف حجم كف اليد، ~80 جم؛ مرجع الدليل ~300 سعرة)",
+            "en": "1 Serving (1/2 palm size piece, ~80g; guide ref ~300 kcal)"
+          },
+          "measure": {
+            "ar": "نصف حجم كف اليد",
+            "en": "1/2 palm size piece"
+          },
+          "gramWeight": 80,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 80 جم (مرجع السعرات المصور ~300 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 80g (visual leaflet reference ~300 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية نصف حجم كف اليد (80 جم، مرجع تقريبي ~300 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/2 palm size piece (80g, leaflet reference ~300 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_022",
+      "canonicalName": {
+        "ar": "قطايف باللحم المفروم",
+        "en": "Savory Qatayef with Minced Beef"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "savory"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-022",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_022_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~40 جم؛ مرجع الدليل ~115 سعرة)",
+            "en": "1 Serving (1 piece, ~40g; guide ref ~115 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 40,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 40 جم (مرجع السعرات المصور ~115 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 40g (visual leaflet reference ~115 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (40 جم، مرجع تقريبي ~115 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (40g, leaflet reference ~115 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_023",
+      "canonicalName": {
+        "ar": "قطايف بالجبنة المقلية",
+        "en": "Savory Qatayef with White Cheese"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "savory"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-023",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_023_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~40 جم؛ مرجع الدليل ~105 سعرة)",
+            "en": "1 Serving (1 piece, ~40g; guide ref ~105 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 40,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 40 جم (مرجع السعرات المصور ~105 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 40g (visual leaflet reference ~105 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (40 جم، مرجع تقريبي ~105 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (40g, leaflet reference ~105 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_024",
+      "canonicalName": {
+        "ar": "سبرنج رولز بالخضار",
+        "en": "Vegetable Spring Roll"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "savory"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-024",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_024_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~40 جم؛ مرجع الدليل ~65 سعرة)",
+            "en": "1 Serving (1 roll, ~40g; guide ref ~65 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 roll"
+          },
+          "gramWeight": 40,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 40 جم (مرجع السعرات المصور ~65 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 40g (visual leaflet reference ~65 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (40 جم، مرجع تقريبي ~65 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 roll (40g, leaflet reference ~65 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_025",
+      "canonicalName": {
+        "ar": "سبرنج رولز باللحم",
+        "en": "Meat Spring Roll"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "savory"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-025",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_025_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~40 جم؛ مرجع الدليل ~70 سعرة)",
+            "en": "1 Serving (1 roll, ~40g; guide ref ~70 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 roll"
+          },
+          "gramWeight": 40,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 40 جم (مرجع السعرات المصور ~70 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 40g (visual leaflet reference ~70 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (40 جم، مرجع تقريبي ~70 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 roll (40g, leaflet reference ~70 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_026",
+      "canonicalName": {
+        "ar": "كحك العيد سادة بالسمن البلدي",
+        "en": "Traditional Plain Eid Kahk"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-026",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_026_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~35 جم؛ مرجع الدليل ~170 سعرة)",
+            "en": "1 Serving (1 piece, ~35g; guide ref ~170 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 35,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 35 جم (مرجع السعرات المصور ~170 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 35g (visual leaflet reference ~170 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (35 جم، مرجع تقريبي ~170 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (35g, leaflet reference ~170 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_027",
+      "canonicalName": {
+        "ar": "كحك العيد بالعجوة",
+        "en": "Eid Kahk with Date Filling (Agwa)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-027",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_027_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~42 جم؛ مرجع الدليل ~200 سعرة)",
+            "en": "1 Serving (1 piece, ~42g; guide ref ~200 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 42,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 42 جم (مرجع السعرات المصور ~200 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 42g (visual leaflet reference ~200 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (42 جم، مرجع تقريبي ~200 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (42g, leaflet reference ~200 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_028",
+      "canonicalName": {
+        "ar": "كحك العيد بالمكسرات وعين الجمل",
+        "en": "Eid Kahk with Walnut / Nut Filling"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-028",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_028_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~42 جم؛ مرجع الدليل ~220 سعرة)",
+            "en": "1 Serving (1 piece, ~42g; guide ref ~220 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 42,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 42 جم (مرجع السعرات المصور ~220 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 42g (visual leaflet reference ~220 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (42 جم، مرجع تقريبي ~220 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (42g, leaflet reference ~220 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_029",
+      "canonicalName": {
+        "ar": "بسكويت العيد بالنشادر والزبدة",
+        "en": "Eid Ammonia Butter Biscuit"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-029",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_029_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~20 جم؛ مرجع الدليل ~90 سعرة)",
+            "en": "1 Serving (1 piece, ~20g; guide ref ~90 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 20,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 20 جم (مرجع السعرات المصور ~90 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 20g (visual leaflet reference ~90 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (20 جم، مرجع تقريبي ~90 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (20g, leaflet reference ~90 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_030",
+      "canonicalName": {
+        "ar": "بيتي فور مشكل بالسمن والشوكولاتة",
+        "en": "Petit Four Butter Cookie with Jam / Chocolate"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-030",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_030_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~20 جم؛ مرجع الدليل ~90 سعرة)",
+            "en": "1 Serving (1 piece, ~20g; guide ref ~90 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 20,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 20 جم (مرجع السعرات المصور ~90 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 20g (visual leaflet reference ~90 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (20 جم، مرجع تقريبي ~90 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (20g, leaflet reference ~90 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_031",
+      "canonicalName": {
+        "ar": "غريبة دايبة بالسمن البلدي",
+        "en": "Ghorayeba Melt-in-Mouth Butter Cookie"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "sweets"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-031",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_031_serving",
+          "name": {
+            "ar": "حصة واحدة (حبة واحدة، ~30 جم؛ مرجع الدليل ~160 سعرة)",
+            "en": "1 Serving (1 piece, ~30g; guide ref ~160 kcal)"
+          },
+          "measure": {
+            "ar": "حبة واحدة",
+            "en": "1 piece"
+          },
+          "gramWeight": 30,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 30 جم (مرجع السعرات المصور ~160 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 30g (visual leaflet reference ~160 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية حبة واحدة (30 جم، مرجع تقريبي ~160 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1 piece (30g, leaflet reference ~160 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_032",
+      "canonicalName": {
+        "ar": "لب أسمر مصري (بذر بطيخ أسود)",
+        "en": "Egyptian Black Watermelon Seeds (El-Leb El-Asmar, 1/8 kg)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "seeds"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-032",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_032_serving",
+          "name": {
+            "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~604 سعرة)",
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~604 kcal)"
+          },
+          "measure": {
+            "ar": "ثمن كيلو (125 جم)",
+            "en": "1/8 kg (125g)"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 125 جم (مرجع السعرات المصور ~604 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 125g (visual leaflet reference ~604 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~604 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~604 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_033",
+      "canonicalName": {
+        "ar": "لب سوري (بذور دوار الشمس بقشرها)",
+        "en": "Syrian Sunflower Seeds (El-Leb El-Souri, 1/8 kg)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "seeds"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-033",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_033_serving",
+          "name": {
+            "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~584 سعرة)",
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~584 kcal)"
+          },
+          "measure": {
+            "ar": "ثمن كيلو (125 جم)",
+            "en": "1/8 kg (125g)"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 125 جم (مرجع السعرات المصور ~584 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 125g (visual leaflet reference ~584 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~584 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~584 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_034",
+      "canonicalName": {
+        "ar": "لب أبيض مصري (بذور القرع/اليقطين)",
+        "en": "Egyptian White Pumpkin Seeds (El-Leb El-Abyad, 1/8 kg)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "seeds"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-034",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_034_serving",
+          "name": {
+            "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~446 سعرة)",
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~446 kcal)"
+          },
+          "measure": {
+            "ar": "ثمن كيلو (125 جم)",
+            "en": "1/8 kg (125g)"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 125 جم (مرجع السعرات المصور ~446 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 125g (visual leaflet reference ~446 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~446 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~446 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_035",
+      "canonicalName": {
+        "ar": "لب خشب مصري",
+        "en": "Egyptian Wood / Squash Seeds (El-Leb El-Khashab, 1/8 kg)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "seeds"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-035",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_035_serving",
+          "name": {
+            "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~450 سعرة)",
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~450 kcal)"
+          },
+          "measure": {
+            "ar": "ثمن كيلو (125 جم)",
+            "en": "1/8 kg (125g)"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 125 جم (مرجع السعرات المصور ~450 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 125g (visual leaflet reference ~450 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~450 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~450 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_occasion_rp_occ_036",
+      "canonicalName": {
+        "ar": "لب بطيخ أصفر/أحمر مصري",
+        "en": "Egyptian Salted Watermelon Seeds (Leb El-Bateekh, 1/8 kg)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "occasions",
+        "holiday",
+        "ramadan",
+        "eid",
+        "seeds"
+      ],
+      "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-036",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "egyptian_exchange_guide_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_occasion_rp_occ_036_serving",
+          "name": {
+            "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~680 سعرة)",
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~680 kcal)"
+          },
+          "measure": {
+            "ar": "ثمن كيلو (125 جم)",
+            "en": "1/8 kg (125g)"
+          },
+          "gramWeight": 125,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "combination_food",
+          "equivalentFactor": 0,
+          "evidenceStatus": "unclassified_composite",
+          "isUnclassified": true,
+          "notice": {
+            "ar": "صنف مناسبات وأعياد مركب: وزن الحصة في الدليل 125 جم (مرجع السعرات المصور ~680 سعرة/حصة)؛ التركيبة التحليلية لكل 100 جم غير محللة.",
+            "en": "Composite occasion/holiday food: portion guide weight 125g (visual leaflet reference ~680 kcal/serving); 100g macronutrients are unassayed (exchange_only null)."
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~680 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~680 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+    },
+    "isCustom": false
+  }
+]

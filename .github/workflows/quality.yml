@@ -25,7 +25,9 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-      - name: Verify deterministic food catalog generation
+      - name: Validate canonical V2 food catalog
+        run: npm run validate:catalog:v2
+      - name: Verify legacy generator reproducibility
         run: python3 scripts/verify_catalog_reproducibility.py
       - name: Run unit tests
         run: npm test

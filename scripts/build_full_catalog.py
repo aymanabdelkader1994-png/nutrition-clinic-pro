@@ -120,7 +120,7 @@ def validate_catalog(all_items):
     seen_non_ref_macro_tuples = {}
 
     if len(all_items) != 676:
-        errors.append(f"Expected 676 total catalog records, got {len(all_items)}")
+        errors.append(f"Expected 676 total legacy snapshot records, got {len(all_items)}")
 
     for item in all_items:
         item_id = item.get("id")
