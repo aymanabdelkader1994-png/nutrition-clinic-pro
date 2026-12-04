@@ -58,6 +58,9 @@ export interface FoodIdentityV2 {
   groupId: string;
   primaryExchangeCategoryId: ExchangeCategoryId;
   internalCode?: string;
+  /** Keep old IDs resolvable while hiding duplicate search results. */
+  canonicalRecordId?: string;
+  isSearchable?: boolean;
   scientificName?: string;
   preparationState: PreparationState;
   ediblePart?: string;
@@ -145,6 +148,8 @@ export function adaptLegacyFoodRecord(record: FoodItemRecord): FoodCatalogRecord
       groupId: record.foodGroupId,
       primaryExchangeCategoryId: record.primaryExchangeCategoryId,
       ...(record.code ? { internalCode: record.code } : {}),
+      ...(record.isSearchable !== undefined ? { isSearchable: record.isSearchable } : {}),
+      ...(record.canonicalFoodId ? { canonicalRecordId: record.canonicalFoodId } : {}),
       ...(record.scientificName ? { scientificName: record.scientificName } : {}),
       preparationState: record.preparationState,
     },
@@ -220,6 +225,8 @@ export function adaptV2FoodRecordToLegacy(record: FoodCatalogRecordV2): FoodItem
   return {
     id: record.identity.id,
     ...(record.identity.internalCode ? { code: record.identity.internalCode } : {}),
+    ...(record.identity.isSearchable !== undefined ? { isSearchable: record.identity.isSearchable } : {}),
+    ...(record.identity.canonicalRecordId ? { canonicalFoodId: record.identity.canonicalRecordId } : {}),
     sourceId: record.composition.provenance.datasetId,
     sourceRecordId: record.composition.provenance.sourceRecordId,
     dataSourceId: record.composition.provenance.datasetId,
