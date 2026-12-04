@@ -19,6 +19,8 @@
         "fresh"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "USDA-09003",
       "scientificName": "Malus domestica",
       "preparationState": "raw"
     },
@@ -120,6 +122,8 @@
         "energy"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "USDA-09040",
       "scientificName": "Musa acuminata",
       "preparationState": "raw"
     },
@@ -221,6 +225,8 @@
         "egyptian"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "NNI-05-014",
       "scientificName": "Psidium guajava",
       "preparationState": "raw"
     },
@@ -303,6 +309,8 @@
         "egyptian"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "NNI-05-021",
       "scientificName": "Phoenix dactylifera",
       "preparationState": "dried"
     },
@@ -382,6 +390,8 @@
         "cooked"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-001",
       "preparationState": "cooked"
     },
     "composition": {
@@ -477,6 +487,8 @@
         "ready-to-eat"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-002",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -578,6 +590,8 @@
         "ready-to-eat"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-003",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -678,6 +692,8 @@
         "cooked"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-004",
       "preparationState": "cooked"
     },
     "composition": {
@@ -772,6 +788,8 @@
         "cooked"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-005",
       "preparationState": "cooked"
     },
     "composition": {
@@ -866,6 +884,8 @@
         "cooked"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-006",
       "preparationState": "cooked"
     },
     "composition": {
@@ -961,6 +981,8 @@
         "ready-to-eat"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-007",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1062,6 +1084,8 @@
         "ready-to-eat"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-008",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1162,6 +1186,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-009",
       "preparationState": "raw"
     },
     "composition": {
@@ -1256,6 +1282,8 @@
         "cooked"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-010",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1350,6 +1378,8 @@
         "cooked"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-011",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1445,6 +1475,8 @@
         "ready-to-eat"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-012",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1546,6 +1578,8 @@
         "ready-to-eat"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-FR-013",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1646,6 +1680,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-014",
       "preparationState": "dried"
     },
     "composition": {
@@ -1730,6 +1766,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-015",
       "preparationState": "raw"
     },
     "composition": {
@@ -1809,6 +1847,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-016",
       "preparationState": "raw"
     },
     "composition": {
@@ -1888,6 +1928,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-017",
       "preparationState": "raw"
     },
     "composition": {
@@ -1967,6 +2009,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-018",
       "preparationState": "raw"
     },
     "composition": {
@@ -2046,6 +2090,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-019",
       "preparationState": "raw"
     },
     "composition": {
@@ -2125,6 +2171,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-020",
       "preparationState": "raw"
     },
     "composition": {
@@ -2204,6 +2252,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-021",
       "preparationState": "dried"
     },
     "composition": {
@@ -2283,6 +2333,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-022",
       "preparationState": "raw"
     },
     "composition": {
@@ -2362,6 +2414,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-023",
       "preparationState": "raw"
     },
     "composition": {
@@ -2441,6 +2495,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-024",
       "preparationState": "raw"
     },
     "composition": {
@@ -2520,6 +2576,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-025",
       "preparationState": "raw"
     },
     "composition": {
@@ -2599,6 +2657,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-026",
       "preparationState": "raw"
     },
     "composition": {
@@ -2678,6 +2738,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-027",
       "preparationState": "raw"
     },
     "composition": {
@@ -2757,6 +2819,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-028",
       "preparationState": "raw"
     },
     "composition": {
@@ -2836,6 +2900,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-029",
       "preparationState": "raw"
     },
     "composition": {
@@ -2915,6 +2981,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-030",
       "preparationState": "raw"
     },
     "composition": {
@@ -2994,6 +3062,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-031",
       "preparationState": "dried"
     },
     "composition": {
@@ -3088,6 +3158,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-032",
       "preparationState": "raw"
     },
     "composition": {
@@ -3167,6 +3239,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-033",
       "preparationState": "raw"
     },
     "composition": {
@@ -3246,6 +3320,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-034",
       "preparationState": "raw"
     },
     "composition": {
@@ -3325,6 +3401,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-035",
       "preparationState": "dried"
     },
     "composition": {
@@ -3404,6 +3482,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-036",
       "preparationState": "dried"
     },
     "composition": {
@@ -3483,6 +3563,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-037",
       "preparationState": "raw"
     },
     "composition": {
@@ -3562,6 +3644,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-038",
       "preparationState": "raw"
     },
     "composition": {
@@ -3641,6 +3725,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-039",
       "preparationState": "raw"
     },
     "composition": {
@@ -3735,6 +3821,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-040",
       "preparationState": "raw"
     },
     "composition": {
@@ -3814,6 +3902,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-041",
       "preparationState": "raw"
     },
     "composition": {
@@ -3893,6 +3983,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-042",
       "preparationState": "raw"
     },
     "composition": {
@@ -3972,6 +4064,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-043",
       "preparationState": "raw"
     },
     "composition": {
@@ -4051,6 +4145,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-044",
       "preparationState": "dried"
     },
     "composition": {
@@ -4145,6 +4241,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-045",
       "preparationState": "dried"
     },
     "composition": {
@@ -4226,6 +4324,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-046",
       "preparationState": "raw"
     },
     "composition": {
@@ -4305,6 +4405,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-047",
       "preparationState": "dried"
     },
     "composition": {
@@ -4399,6 +4501,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-048",
       "preparationState": "raw"
     },
     "composition": {
@@ -4478,6 +4582,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-049",
       "preparationState": "raw"
     },
     "composition": {
@@ -4572,6 +4678,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-050",
       "preparationState": "raw"
     },
     "composition": {
@@ -4651,6 +4759,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-051",
       "preparationState": "raw"
     },
     "composition": {
@@ -4730,6 +4840,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-052",
       "preparationState": "raw"
     },
     "composition": {
@@ -4809,6 +4921,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-053",
       "preparationState": "raw"
     },
     "composition": {
@@ -4888,6 +5002,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-054",
       "preparationState": "raw"
     },
     "composition": {
@@ -4967,6 +5083,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-055",
       "preparationState": "raw"
     },
     "composition": {
@@ -5061,6 +5179,8 @@
         "ready-to-eat"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-056",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5155,6 +5275,8 @@
         "dried"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-057",
       "preparationState": "dried"
     },
     "composition": {
@@ -5249,6 +5371,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-058",
       "preparationState": "raw"
     },
     "composition": {
@@ -5328,6 +5452,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-059",
       "preparationState": "raw"
     },
     "composition": {
@@ -5407,6 +5533,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-060",
       "preparationState": "raw"
     },
     "composition": {
@@ -5486,6 +5614,8 @@
         "ready-to-eat"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-061",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5565,6 +5695,8 @@
         "raw"
       ],
       "groupId": "fruits",
+      "primaryExchangeCategoryId": "fruit",
+      "internalCode": "RP-FR-062",
       "preparationState": "raw"
     },
     "composition": {
