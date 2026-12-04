@@ -931,8 +931,10 @@ function getSearchMatchTier(
   // Tier 7: Multi-word AND match. Every query token must occur in the same
   // searchable field, so "لحم مسلوق" finds "لحم ضاني مسلوق" without
   // returning foods that only happen to contain one of the words.
-  const queryTokensAr = normQueryAr.split(' ').filter(Boolean);
-  const queryTokensEn = normQueryEn.split(' ').filter(Boolean);
+  const ignoredArabicTokens = new Set(['عادي', 'ساده', 'بسيط']);
+  const ignoredEnglishTokens = new Set(['plain', 'regular', 'normal', 'simple']);
+  const queryTokensAr = normQueryAr.split(' ').filter((token) => token && !ignoredArabicTokens.has(token));
+  const queryTokensEn = normQueryEn.split(' ').filter((token) => token && !ignoredEnglishTokens.has(token));
   const searchableAr = [normAr, ...normTagsAr];
   const searchableEn = [normEn, ...normTagsEn];
   if (
