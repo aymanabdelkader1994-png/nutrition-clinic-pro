@@ -1,0 +1,2750 @@
+[
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_ful_medames_cooked_plain",
+      "canonicalName": {
+        "ar": "فول مدمس مصري سادة (مطبوخ دون زيت أو إضافات)",
+        "en": "Ful Medames (Egyptian Stewed Fava Beans, Cooked Plain)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "ful",
+        "fava beans",
+        "legumes",
+        "egyptian",
+        "fiber",
+        "iron",
+        "breakfast"
+      ],
+      "groupId": "legumes",
+      "scientificName": "Vicia faba",
+      "preparationState": "boiled"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 110,
+        "carbsG": 17.5,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 7.6,
+        "fatG": 0.7,
+        "fiberG": 5.4,
+        "saturatedFatG": 0.1,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.12,
+        "polyunsaturatedFatG": 0.32,
+        "cholesterolMg": 0,
+        "sodiumMg": 15,
+        "potassiumMg": 268,
+        "calciumMg": 35,
+        "ironMg": 1.8,
+        "waterG": 72.5,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_ful_tbsp_4",
+          "name": {
+            "ar": "4 ملاعق طعام فول مدمس (~100 جم، بديل بقوليات واحد)",
+            "en": "4 Tablespoons Stewed Ful (~100g, 1 Plant Protein Exchange)"
+          },
+          "measure": {
+            "ar": "4 ملاعق طعام (~100 جم، يعادل بديل نشويات + بديل لحوم)",
+            "en": "4 tbsp (~100g, 1 Starch + 1 Lean Meat)"
+          },
+          "gramWeight": 100,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
+        }
+      },
+      {
+        "household": {
+          "id": "portion_ful_plate_half",
+          "name": {
+            "ar": "طبق فول صغير (~180 جم)",
+            "en": "Small Plate (~180g)"
+          },
+          "measure": {
+            "ar": "طبق صغير (~180 جم)",
+            "en": "Small plate (~180g, ~1.8 exchanges)"
+          },
+          "gramWeight": 180,
+          "isDefault": false
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1.8,
+          "evidenceStatus": "clinical_linear_scaling",
+          "breakdown": {
+            "starch": 1.8,
+            "meat_lean": 1.8
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "فول مدمس مصري تقليدي ناضج مسلوق دون إضافة زيت أو ملح؛ مصدر ممتاز للألياف والبروتين النباتي، يحسب كبديل مركب (1 نشويات + 1 لحوم خفيفة).",
+      "en": "Egyptian stewed fava beans cooked in water; classic staple bean dish rich in resistant starch and prebiotic fiber."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_lentils_brown_cooked",
+      "canonicalName": {
+        "ar": "عدس بني / بجبة مسلوق بالماء",
+        "en": "Lentils, Brown / Green, Boiled / Cooked in Water"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "lentils",
+        "legumes",
+        "fiber",
+        "iron",
+        "folate",
+        "plant protein"
+      ],
+      "groupId": "legumes",
+      "scientificName": "Lens culinaris",
+      "preparationState": "boiled"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 116,
+        "carbsG": 20.13,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 9.02,
+        "fatG": 0.38,
+        "fiberG": 7.9,
+        "saturatedFatG": 0.05,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.07,
+        "polyunsaturatedFatG": 0.18,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 369,
+        "calciumMg": 19,
+        "ironMg": 3.33,
+        "waterG": 69.64,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16070",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_lentils_half_cup",
+          "name": {
+            "ar": "نصف كوب عدس مطبوخ (~100 جم، بديل بقوليات واحد)",
+            "en": "0.5 Cup Cooked Lentils (~100g, 1 Plant Protein Exchange)"
+          },
+          "measure": {
+            "ar": "نصف كوب مطبوخ (~100 جم)",
+            "en": "0.5 cup cooked (~100g)"
+          },
+          "gramWeight": 100,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1,
+          "evidenceStatus": "standard_published",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
+        }
+      }
+    ],
+    "notes": {
+      "ar": "عدس مسلوق؛ غني بالألياف الغذائية والحديد وحمض الفوليك. حصة 0.5 كوب مطبوخ (~100 جم) موثقة بجدول بدائل ADA/AND (2014 ص 0.006934125804853888 ص 16) كبديل نشويات + بديل لحوم خفيفة الدسم. السجل القياسي المرجعي لمرجع USDA 16070 — يرتبط بسجل RegimePlan (RP-LEG-002).",
+      "en": "Boiled brown/green lentils; high in soluble fiber, folate, and non-heme iron. 0.5 cup cooked portion (~100g) verified in ADA/AND Choose Your Foods (2014, p. 0.006934125804853888, p. 16) as 1 Starch + 1 Lean Meat exchange. Canonical reference for USDA NDB 16070; cross-referenced with RP-LEG-002."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_001",
+      "canonicalName": {
+        "ar": "فول جاف نيء",
+        "en": "Raw Dry Fava Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "raw"
+      ],
+      "groupId": "legumes",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_001_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~35 جم)",
+            "en": "1 Legume Exchange (~35g)"
+          },
+          "measure": {
+            "ar": "3 ملاعق كبيرة ونصف",
+            "en": "3.5 tbsp"
+          },
+          "gramWeight": 35,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 35 جم (3 ملاعق كبيرة ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 35g (3.5 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_002",
+      "canonicalName": {
+        "ar": "عدس بني مطبوخ",
+        "en": "Cooked Brown Lentils (RegimePlan)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 116,
+        "carbsG": 20.1,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 9.02,
+        "fatG": 0.38,
+        "fiberG": 7.9,
+        "saturatedFatG": 0.053,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.064,
+        "polyunsaturatedFatG": 0.175,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 369,
+        "calciumMg": 19,
+        "ironMg": 3.33,
+        "waterG": 69.6,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16070",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_002_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~99 جم)",
+            "en": "1 Legume Exchange (~99g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 99,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16070). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 99 جم (نصف كوب). سجل بديل RegimePlan (99 جم) المرتبط بمرجع USDA 16070؛ يطابق السجل المرجعي الأساسي متعدد الحصص food_lentils_brown_cooked (USDA-16070).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16070). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 99g (0.5 cup). RegimePlan exchange sibling (99g) for USDA NDB 16070; cross-referenced with canonical multi-portion record food_lentils_brown_cooked (USDA-16070)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_003",
+      "canonicalName": {
+        "ar": "حمص مطبوخ",
+        "en": "Cooked Chickpeas (Garbanzo)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 164,
+        "carbsG": 27.4,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 8.86,
+        "fatG": 2.59,
+        "fiberG": 7.6,
+        "saturatedFatG": 0.269,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.583,
+        "polyunsaturatedFatG": 1.16,
+        "cholesterolMg": 0,
+        "sodiumMg": 7,
+        "potassiumMg": 291,
+        "calciumMg": 49,
+        "ironMg": 2.89,
+        "waterG": 60.2,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16057",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_003_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~82 جم)",
+            "en": "1 Legume Exchange (~82g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 82,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16057). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 82 جم (نصف كوب). سجل البقوليات الأساسي (82 جم) المرتبط بمرجع USDA 16057؛ يرتبط بالسجل المماثل ضمن قائمة بدائل اللحوم النباتية RP-MT-003 (78 جم).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16057). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 82g (0.5 cup). Primary legumes entry (82g) for USDA NDB 16057; cross-referenced with meat-substitutes companion RP-MT-003 (78g, USDA NDB 16057)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_004",
+      "canonicalName": {
+        "ar": "فاصوليا سوداء مطبوخة",
+        "en": "Cooked Black Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 132,
+        "carbsG": 23.7,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 8.86,
+        "fatG": 0.54,
+        "fiberG": 8.7,
+        "saturatedFatG": 0.139,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.047,
+        "polyunsaturatedFatG": 0.231,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 355,
+        "calciumMg": 27,
+        "ironMg": 2.1,
+        "waterG": 65.7,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16015",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_004_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~86 جم)",
+            "en": "1 Legume Exchange (~86g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 86,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16015). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 86 جم (نصف كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16015). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 86g (0.5 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_005",
+      "canonicalName": {
+        "ar": "فاصوليا حمراء مطبوخة",
+        "en": "Cooked Red Kidney Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_005_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~89 جم)",
+            "en": "1 Legume Exchange (~89g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 89,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 89 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 89g (0.5 cup). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_006",
+      "canonicalName": {
+        "ar": "فول صويا مطبوخ",
+        "en": "Cooked Soybeans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 172,
+        "carbsG": 8.36,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 18.2,
+        "fatG": 8.97,
+        "fiberG": 6,
+        "saturatedFatG": 1.3,
+        "transFatG": 0,
+        "monounsaturatedFatG": 1.98,
+        "polyunsaturatedFatG": 5.06,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 515,
+        "calciumMg": 102,
+        "ironMg": 5.14,
+        "waterG": 62.6,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16109",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_006_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~99 جم)",
+            "en": "1 Legume Exchange (~99g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 99,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16109). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 99 جم (نصف كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16109). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 99g (0.5 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_007",
+      "canonicalName": {
+        "ar": "عدس بني نيء",
+        "en": "Raw Brown Lentils"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "raw"
+      ],
+      "groupId": "legumes",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_007_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~32 جم)",
+            "en": "1 Legume Exchange (~32g)"
+          },
+          "measure": {
+            "ar": "ملعقتان كبيرتان ونصف",
+            "en": "2.5 tbsp"
+          },
+          "gramWeight": 32,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 32 جم (ملعقتان كبيرتان ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (2.5 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_008",
+      "canonicalName": {
+        "ar": "حمص حب نيء",
+        "en": "Raw Chickpeas"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "raw"
+      ],
+      "groupId": "legumes",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_008_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~35 جم)",
+            "en": "1 Legume Exchange (~35g)"
+          },
+          "measure": {
+            "ar": "ملعقتان كبيرتان ونصف",
+            "en": "2.5 tbsp"
+          },
+          "gramWeight": 35,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 35 جم (ملعقتان كبيرتان ونصف). التركيبة التحليلية لكل 100 جم غير محللة. يرتبط بسجل الحمص النيء المماثل ضمن قائمة بدائل اللحوم النباتية RP-MT-002 (34 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 35g (2.5 tbsp). Analytical 100g composition is unassayed. Cross-referenced with meat-substitutes companion RP-MT-002 (Raw Dried Chickpeas, 34g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_009",
+      "canonicalName": {
+        "ar": "فاصوليا ليما مطبوخة",
+        "en": "Cooked Lima Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 115,
+        "carbsG": 20.9,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 7.8,
+        "fatG": 0.38,
+        "fiberG": 7,
+        "saturatedFatG": 0.089,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.034,
+        "polyunsaturatedFatG": 0.171,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 508,
+        "calciumMg": 17,
+        "ironMg": 2.39,
+        "waterG": 69.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16072",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_009_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~96 جم)",
+            "en": "1 Legume Exchange (~96g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 96,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16072). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 96 جم (نصف كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16072). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 96g (0.5 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_010",
+      "canonicalName": {
+        "ar": "فاصوليا بيضاء صغيرة مطبوخة",
+        "en": "Cooked Small Navy Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 140,
+        "carbsG": 26,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 8.23,
+        "fatG": 0.62,
+        "fiberG": 10.5,
+        "saturatedFatG": 0.098,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.142,
+        "polyunsaturatedFatG": 0.49,
+        "cholesterolMg": null,
+        "sodiumMg": 0,
+        "potassiumMg": 389,
+        "calciumMg": 69,
+        "ironMg": 2.36,
+        "waterG": 63.8,
+        "missingNutrientKeys": [
+          "cholesterolMg"
+        ]
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16038",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_010_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~84 جم)",
+            "en": "1 Legume Exchange (~84g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 84,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16038). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 84 جم (نصف كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16038). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 84g (0.5 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_011",
+      "canonicalName": {
+        "ar": "إدامامي مسلوق",
+        "en": "Boiled Edamame (Soybean Pods)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 121,
+        "carbsG": 8.91,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 11.9,
+        "fatG": 5.2,
+        "fiberG": 5.2,
+        "saturatedFatG": 0.62,
+        "transFatG": 0.009,
+        "monounsaturatedFatG": 1.28,
+        "polyunsaturatedFatG": 2.16,
+        "cholesterolMg": 0,
+        "sodiumMg": 6,
+        "potassiumMg": 436,
+        "calciumMg": 63,
+        "ironMg": 2.27,
+        "waterG": 72.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "11212",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_011_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~120 جم)",
+            "en": "1 Legume Exchange (~120g)"
+          },
+          "measure": {
+            "ar": "ثلاثة أرباع كوب",
+            "en": "0.75 cup"
+          },
+          "gramWeight": 120,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11212). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 120 جم (ثلاثة أرباع كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11212). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 120g (0.75 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_012",
+      "canonicalName": {
+        "ar": "ماش مطبوخ",
+        "en": "Cooked Mung Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 105,
+        "carbsG": 19.2,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 7.02,
+        "fatG": 0.38,
+        "fiberG": 7.6,
+        "saturatedFatG": 0.116,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.054,
+        "polyunsaturatedFatG": 0.128,
+        "cholesterolMg": 0,
+        "sodiumMg": 2,
+        "potassiumMg": 266,
+        "calciumMg": 27,
+        "ironMg": 1.4,
+        "waterG": 72.7,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16081",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_012_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~105 جم)",
+            "en": "1 Legume Exchange (~105g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 105,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16081). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 105 جم (نصف كوب). سجل البقوليات الأساسي للماش المطبوخ؛ يرتبط بالسجل المماثل ضمن قائمة بدائل اللحوم النباتية RP-MT-001 (105 جم).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16081). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 105g (0.5 cup). Primary legumes entry for Cooked Mung Beans; cross-referenced with meat-substitutes companion RP-MT-001 (105g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_013",
+      "canonicalName": {
+        "ar": "عدس أصفر مطبوخ",
+        "en": "Cooked Yellow Lentils"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_013_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~78 جم)",
+            "en": "1 Legume Exchange (~78g)"
+          },
+          "measure": {
+            "ar": "6 ملاعق كبيرة ونصف",
+            "en": "6.5 tbsp"
+          },
+          "gramWeight": 78,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 78 جم (6 ملاعق كبيرة ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 78g (6.5 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_014",
+      "canonicalName": {
+        "ar": "فاصوليا بينتو مطبوخة",
+        "en": "Cooked Pinto Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 143,
+        "carbsG": 26.2,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 9.01,
+        "fatG": 0.65,
+        "fiberG": 9,
+        "saturatedFatG": 0.136,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.133,
+        "polyunsaturatedFatG": 0.235,
+        "cholesterolMg": 0,
+        "sodiumMg": 1,
+        "potassiumMg": 436,
+        "calciumMg": 46,
+        "ironMg": 2.09,
+        "waterG": 63,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16043",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_014_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~80 جم)",
+            "en": "1 Legume Exchange (~80g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 80,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16043). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 80 جم (نصف كوب).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16043). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 80g (0.5 cup)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_015",
+      "canonicalName": {
+        "ar": "فاصوليا بيضاء كانيليني مطبوخة",
+        "en": "Cooked Cannellini White Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 139,
+        "carbsG": 25.1,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 9.73,
+        "fatG": 0.35,
+        "fiberG": 6.3,
+        "saturatedFatG": 0.091,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.031,
+        "polyunsaturatedFatG": 0.152,
+        "cholesterolMg": 0,
+        "sodiumMg": 6,
+        "potassiumMg": 561,
+        "calciumMg": 90,
+        "ironMg": 3.7,
+        "waterG": 63.1,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16050",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_015_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~78 جم)",
+            "en": "1 Legume Exchange (~78g)"
+          },
+          "measure": {
+            "ar": "7 ملاعق كبيرة",
+            "en": "7 tbsp"
+          },
+          "gramWeight": 78,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16050). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 78 جم (7 ملاعق كبيرة).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16050). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 78g (7 tbsp)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_016",
+      "canonicalName": {
+        "ar": "لوبيا مطبوخة",
+        "en": "Cooked Black-Eyed Peas (Cowpeas)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_016_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~97 جم)",
+            "en": "1 Legume Exchange (~97g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 97,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 97 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 97g (0.5 cup). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_017",
+      "canonicalName": {
+        "ar": "بسلة مجروشة مطبوخة",
+        "en": "Cooked Split Yellow/Green Peas"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_017_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~93 جم)",
+            "en": "1 Legume Exchange (~93g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 93,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 93 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي للبسلة المجروشة المطبوخة؛ يرتبط بالسجل المماثل RP-MT-023 (93 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 93g (0.5 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Split Peas; cross-referenced with meat-substitutes companion RP-MT-023 (93g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_018",
+      "canonicalName": {
+        "ar": "ترمس مطبوخ حلو",
+        "en": "Cooked Lupini / Termis Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_018_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~100 جم)",
+            "en": "1 Legume Exchange (~100g)"
+          },
+          "measure": {
+            "ar": "ثلثا كوب",
+            "en": "0.6666666666666666 cup"
+          },
+          "gramWeight": 100,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 100 جم (ثلثا كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي للترمس المطبوخ؛ يرتبط بالسجل المماثل RP-MT-022 (100 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 100g (0.6666666666666666 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Lupini Beans; cross-referenced with meat-substitutes companion RP-MT-022 (100g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_019",
+      "canonicalName": {
+        "ar": "حمص محمص (قضامة)",
+        "en": "Dry Roasted Chickpeas (Qedameh)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "ready-to-eat"
+      ],
+      "groupId": "legumes",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_019_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~32 جم)",
+            "en": "1 Legume Exchange (~32g)"
+          },
+          "measure": {
+            "ar": "ثلث كوب",
+            "en": "0.3333333333333333 cup"
+          },
+          "gramWeight": 32,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 32 جم (ثلث كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي للحمص المحمص؛ يرتبط بالسجل المماثل RP-MT-021 (32 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (0.3333333333333333 cup). Analytical 100g composition is unassayed. Primary legumes entry for Roasted Chickpeas; cross-referenced with meat-substitutes companion RP-MT-021 (32g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_020",
+      "canonicalName": {
+        "ar": "دال توور مطبوخ",
+        "en": "Cooked Toor Dal (Yellow Pigeon Peas)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_020_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~98 جم)",
+            "en": "1 Legume Exchange (~98g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 98,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 98 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي لدال توور المطبوخ؛ يرتبط بالسجل المماثل RP-MT-020 (98 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 98g (0.5 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Toor Dal; cross-referenced with meat-substitutes companion RP-MT-020 (98g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_021",
+      "canonicalName": {
+        "ar": "دال أوراد مطبوخ",
+        "en": "Cooked Urad Dal (Black Gram)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_021_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~105 جم)",
+            "en": "1 Legume Exchange (~105g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 105,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي لدال أوراد المطبوخ؛ يرتبط بالسجل المماثل RP-MT-019 (105 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 105g (0.5 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Urad Dal; cross-referenced with meat-substitutes companion RP-MT-019 (105g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_022",
+      "canonicalName": {
+        "ar": "دال حمص شانا مطبوخ",
+        "en": "Cooked Chana Dal"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "cooked"
+      ],
+      "groupId": "legumes",
+      "preparationState": "cooked"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_022_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~78 جم)",
+            "en": "1 Legume Exchange (~78g)"
+          },
+          "measure": {
+            "ar": "7 ملاعق كبيرة",
+            "en": "7 tbsp"
+          },
+          "gramWeight": 78,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 78 جم (7 ملاعق كبيرة). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي لدال حمص شانا المطبوخ؛ يرتبط بالسجل المماثل RP-MT-018 (78 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 78g (7 tbsp). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Chana Dal; cross-referenced with meat-substitutes companion RP-MT-018 (78g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_023",
+      "canonicalName": {
+        "ar": "فول مدمس معلب مصفى",
+        "en": "Canned Fava Beans (Drained)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "ready-to-eat"
+      ],
+      "groupId": "legumes",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_023_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~150 جم)",
+            "en": "1 Legume Exchange (~150g)"
+          },
+          "measure": {
+            "ar": "نصف كوب",
+            "en": "0.5 cup"
+          },
+          "gramWeight": 150,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 150 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 150g (0.5 cup). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_024",
+      "canonicalName": {
+        "ar": "فول أخضر حراتي طازج",
+        "en": "Fresh Green Fava Beans (Harati)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "raw"
+      ],
+      "groupId": "legumes",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_024_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~150 جم)",
+            "en": "1 Legume Exchange (~150g)"
+          },
+          "measure": {
+            "ar": "كوب ونصف",
+            "en": "1.5 cup"
+          },
+          "gramWeight": 150,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 150 جم (كوب ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 150g (1.5 cup). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_025",
+      "canonicalName": {
+        "ar": "عدس أصفر نيء",
+        "en": "Raw Yellow Lentils"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "raw"
+      ],
+      "groupId": "legumes",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_025_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~32 جم)",
+            "en": "1 Legume Exchange (~32g)"
+          },
+          "measure": {
+            "ar": "ملعقتان كبيرتان ونصف",
+            "en": "2.5 tbsp"
+          },
+          "gramWeight": 32,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 32 جم (ملعقتان كبيرتان ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (2.5 tbsp). Analytical 100g composition is unassayed."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_026",
+      "canonicalName": {
+        "ar": "حمص معلب مصفى",
+        "en": "Canned Chickpeas (Drained)"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "ready-to-eat"
+      ],
+      "groupId": "legumes",
+      "preparationState": "ready-to-eat"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_026_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~98 جم)",
+            "en": "1 Legume Exchange (~98g)"
+          },
+          "measure": {
+            "ar": "ثلثا كوب",
+            "en": "0.6666666666666666 cup"
+          },
+          "gramWeight": 98,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 98 جم (ثلثا كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي للحمص المعلب؛ يرتبط بالسجل المماثل RP-MT-017 (98 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 98g (0.6666666666666666 cup). Analytical 100g composition is unassayed. Primary legumes entry for Canned Chickpeas; cross-referenced with meat-substitutes companion RP-MT-017 (98g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_027",
+      "canonicalName": {
+        "ar": "دقيق حمص طبيعي",
+        "en": "Chickpea Besan Flour"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "raw"
+      ],
+      "groupId": "legumes",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": null,
+        "carbsG": null,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "unspecified",
+        "proteinG": null,
+        "fatG": null,
+        "fiberG": null,
+        "saturatedFatG": null,
+        "transFatG": null,
+        "monounsaturatedFatG": null,
+        "polyunsaturatedFatG": null,
+        "cholesterolMg": null,
+        "sodiumMg": null,
+        "potassiumMg": null,
+        "calciumMg": null,
+        "ironMg": null,
+        "waterG": null,
+        "missingNutrientKeys": [
+          "caloriesKcal",
+          "carbsG",
+          "proteinG",
+          "fatG",
+          "fiberG",
+          "saturatedFatG",
+          "transFatG",
+          "monounsaturatedFatG",
+          "polyunsaturatedFatG",
+          "cholesterolMg",
+          "sodiumMg",
+          "potassiumMg",
+          "calciumMg",
+          "ironMg",
+          "waterG"
+        ]
+      },
+      "evidenceKind": "exchange_only",
+      "verificationStatus": "clinic_reviewed",
+      "provenance": {
+        "datasetId": "regimeplan_2026",
+        "matchMethod": "exchange_reference",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_027_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~34 جم)",
+            "en": "1 Legume Exchange (~34g)"
+          },
+          "measure": {
+            "ar": "6 ملاعق كبيرة",
+            "en": "6 tbsp"
+          },
+          "gramWeight": 34,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 34 جم (6 ملاعق كبيرة). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي لدقيق الحمص؛ يرتبط بالسجل المماثل RP-MT-016 (34 جم).",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 34g (6 tbsp). Analytical 100g composition is unassayed. Primary legumes entry for Chickpea Flour (Besan); cross-referenced with meat-substitutes companion RP-MT-016 (34g)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_028",
+      "canonicalName": {
+        "ar": "فاصوليا سوداء نيئة",
+        "en": "Raw Dry Black Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "raw"
+      ],
+      "groupId": "legumes",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 341,
+        "carbsG": 62.4,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 21.6,
+        "fatG": 1.42,
+        "fiberG": 15.5,
+        "saturatedFatG": 0.366,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.123,
+        "polyunsaturatedFatG": 0.61,
+        "cholesterolMg": 0,
+        "sodiumMg": 5,
+        "potassiumMg": 1480,
+        "calciumMg": 123,
+        "ironMg": 5.02,
+        "waterG": 11,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16014",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_028_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~32 جم)",
+            "en": "1 Legume Exchange (~32g)"
+          },
+          "measure": {
+            "ar": "ملعقتان كبيرتان ونصف",
+            "en": "2.5 tbsp"
+          },
+          "gramWeight": 32,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16014). وزن بديل البقوليات من RegimePlan 2026 (ص 8): 32 جم (ملعقتان كبيرتان ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16014). RegimePlan Food Exchange Lists (2026, p. 8) legume exchange portion: 32g (2.5 tbsp)."
+    },
+    "isCustom": false
+  },
+  {
+    "schemaVersion": 2,
+    "identity": {
+      "id": "food_legume_rp_leg_029",
+      "canonicalName": {
+        "ar": "فاصوليا حمراء نيئة",
+        "en": "Raw Dry Red Kidney Beans"
+      },
+      "aliases": {
+        "ar": [],
+        "en": []
+      },
+      "searchTerms": [
+        "legumes",
+        "plant_protein_legumes",
+        "raw"
+      ],
+      "groupId": "legumes",
+      "preparationState": "raw"
+    },
+    "composition": {
+      "basis": "per_100g_edible_portion",
+      "nutrients": {
+        "basisWeightG": 100,
+        "caloriesKcal": 333,
+        "carbsG": 60,
+        "availableCarbsG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 23.6,
+        "fatG": 0.83,
+        "fiberG": 24.9,
+        "saturatedFatG": 0.12,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.064,
+        "polyunsaturatedFatG": 0.457,
+        "cholesterolMg": 0,
+        "sodiumMg": 24,
+        "potassiumMg": 1410,
+        "calciumMg": 143,
+        "ironMg": 8.2,
+        "waterG": 11.8,
+        "missingNutrientKeys": []
+      },
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
+      "provenance": {
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "16027",
+        "matchMethod": "legacy_unverified",
+        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+      }
+    },
+    "portions": [
+      {
+        "household": {
+          "id": "portion_food_legume_rp_leg_029_serving",
+          "name": {
+            "ar": "بديل بقوليات واحد (~33 جم)",
+            "en": "1 Legume Exchange (~33g)"
+          },
+          "measure": {
+            "ar": "ملعقتان كبيرتان ونصف",
+            "en": "2.5 tbsp"
+          },
+          "gramWeight": 33,
+          "isDefault": true
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 1
+        }
+      }
+    ],
+    "notes": {
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16027). وزن بديل البقوليات من RegimePlan 2026 (ص 8): 33 جم (ملعقتان كبيرتان ونصف).",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16027). RegimePlan Food Exchange Lists (2026, p. 8) legume exchange portion: 33g (2.5 tbsp)."
+    },
+    "isCustom": false
+  }
+]
