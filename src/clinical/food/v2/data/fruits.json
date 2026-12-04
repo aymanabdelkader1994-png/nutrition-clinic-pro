@@ -161,11 +161,11 @@
           "id": "portion_banana_half_medium",
           "name": {
             "ar": "نصف موزة متوسطة أو حبة صغيرة (~65 جم، بديل فاكهة واحد)",
-            "en": "0.5 Medium Banana or 1 Small (~65g, 1 Fruit Exchange)"
+            "en": "1/2 Medium Banana or 1 Small (~65g, 1 Fruit Exchange)"
           },
           "measure": {
             "ar": "نصف موزة متوسطة (~65 جم)",
-            "en": "0.5 medium (~65g)"
+            "en": "1/2 medium (~65g)"
           },
           "gramWeight": 65,
           "isDefault": true
@@ -2011,7 +2011,7 @@
           },
           "measure": {
             "ar": "نصف حبة متوسطة",
-            "en": "0.5 medium mango"
+            "en": "1/2 medium mango"
           },
           "gramWeight": 100,
           "isDefault": true
@@ -2024,7 +2024,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09176). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 100 جم (نصف حبة متوسطة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09176). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 100g (0.5 medium mango)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09176). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 100g (1/2 medium mango)."
     },
     "isCustom": false
   },
@@ -2090,7 +2090,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب مكعبات",
-            "en": "0.6666666666666666 cup chunks"
+            "en": "2/3 cup chunks"
           },
           "gramWeight": 115,
           "isDefault": true
@@ -2103,7 +2103,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09266). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 115 جم (ثلثا كوب مكعبات).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09266). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 115g (0.6666666666666666 cup chunks)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09266). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 115g (2/3 cup chunks)."
     },
     "isCustom": false
   },
@@ -2327,7 +2327,7 @@
           },
           "measure": {
             "ar": "نصف حبة متوسطة",
-            "en": "0.5 medium pear"
+            "en": "1/2 medium pear"
           },
           "gramWeight": 99,
           "isDefault": true
@@ -2340,7 +2340,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09252). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 99 جم (نصف حبة متوسطة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09252). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 99g (0.5 medium pear)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09252). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 99g (1/2 medium pear)."
     },
     "isCustom": false
   },
@@ -2643,7 +2643,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 105,
           "isDefault": true
@@ -2656,7 +2656,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09050). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 105 جم (ثلثا كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09050). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 105g (0.6666666666666666 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09050). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 105g (2/3 cup)."
     },
     "isCustom": false
   },
@@ -2801,7 +2801,7 @@
           },
           "measure": {
             "ar": "ربع حبة متوسطة (نصف كوب حب)",
-            "en": "0.5 cup arils"
+            "en": "1/2 cup arils"
           },
           "gramWeight": 80,
           "isDefault": true
@@ -2814,7 +2814,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09286). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 80 جم (ربع حبة متوسطة (نصف كوب حب)).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09286). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 80g (0.5 cup arils)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09286). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 80g (1/2 cup arils)."
     },
     "isCustom": false
   },
@@ -3211,7 +3211,7 @@
           },
           "measure": {
             "ar": "نصف حبة كبيرة",
-            "en": "0.5 large grapefruit"
+            "en": "1/2 large grapefruit"
           },
           "gramWeight": 140,
           "isDefault": true
@@ -3224,7 +3224,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09112). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 140 جم (نصف حبة كبيرة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09112). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 140g (0.5 large grapefruit)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09112). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 140g (1/2 large grapefruit)."
     },
     "isCustom": false
   },
@@ -3700,7 +3700,7 @@
           },
           "measure": {
             "ar": "نصف حبة متوسطة",
-            "en": "0.5 medium fruit"
+            "en": "1/2 medium fruit"
           },
           "gramWeight": 115,
           "isDefault": true
@@ -3713,7 +3713,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 4). وزن الحصة البديلة: 115 جم (نصف حبة متوسطة). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 115g (0.5 medium fruit). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 4). Standard fruit exchange portion: 115g (1/2 medium fruit). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -3858,7 +3858,7 @@
           },
           "measure": {
             "ar": "نصف حبة متوسطة",
-            "en": "0.5 medium fruit"
+            "en": "1/2 medium fruit"
           },
           "gramWeight": 81,
           "isDefault": true
@@ -3871,7 +3871,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09263). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 81 جم (نصف حبة متوسطة).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09263). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 81g (0.5 medium fruit)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09263). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 81g (1/2 medium fruit)."
     },
     "isCustom": false
   },
@@ -4774,7 +4774,7 @@
           },
           "measure": {
             "ar": "نصف كوب لب",
-            "en": "0.5 cup pulp"
+            "en": "1/2 cup pulp"
           },
           "gramWeight": 85,
           "isDefault": true
@@ -4787,7 +4787,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09062). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 85 جم (نصف كوب لب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09062). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 85g (0.5 cup pulp)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09062). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 85g (1/2 cup pulp)."
     },
     "isCustom": false
   },
@@ -5293,7 +5293,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 145,
           "isDefault": true
@@ -5306,7 +5306,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09206). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 145 جم (ثلثا كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09206). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 145g (0.6666666666666666 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09206). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 145g (2/3 cup)."
     },
     "isCustom": false
   },
@@ -5372,7 +5372,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 135,
           "isDefault": true
@@ -5385,7 +5385,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09400). وزن بديل الفاكهة من RegimePlan 2026 (ص 4): 135 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09400). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 135g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09400). RegimePlan Food Exchange Lists (2026, p. 4) fruit exchange portion: 135g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -5451,7 +5451,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 115,
           "isDefault": true
@@ -5464,7 +5464,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 09442). وزن بديل الفاكهة من RegimePlan 2026 (ص 5): 115 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09442). RegimePlan Food Exchange Lists (2026, p. 5) fruit exchange portion: 115g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 09442). RegimePlan Food Exchange Lists (2026, p. 5) fruit exchange portion: 115g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -5530,7 +5530,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 110,
           "isDefault": true
@@ -5543,7 +5543,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 14242). وزن بديل الفاكهة من RegimePlan 2026 (ص 5): 110 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 14242). RegimePlan Food Exchange Lists (2026, p. 5) fruit exchange portion: 110g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 14242). RegimePlan Food Exchange Lists (2026, p. 5) fruit exchange portion: 110g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -5624,7 +5624,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 115,
           "isDefault": true
@@ -5637,7 +5637,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 115 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard fruit exchange portion: 115g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard fruit exchange portion: 115g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   }
