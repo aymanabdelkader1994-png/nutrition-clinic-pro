@@ -8,8 +8,15 @@
         "en": "Egyptian Baladi Flatbread (82% Extraction Flour)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "عيش بلدي",
+          "رغيف عيش بلدي",
+          "خبز بلدي"
+        ],
+        "en": [
+          "baladi bread",
+          "egyptian flatbread"
+        ]
       },
       "searchTerms": [
         "bread",
@@ -136,8 +143,14 @@
         "en": "White Rice, Medium-Grain (Raw / Uncooked)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "رز نيء",
+          "أرز ناشف"
+        ],
+        "en": [
+          "raw white rice",
+          "uncooked rice"
+        ]
       },
       "searchTerms": [
         "rice",
@@ -239,8 +252,15 @@
         "en": "White Rice, Cooked / Steamed (Without added fat)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "رز أبيض مطبوخ",
+          "رز مسلوق",
+          "أرز مسلوق"
+        ],
+        "en": [
+          "cooked white rice",
+          "steamed rice"
+        ]
       },
       "searchTerms": [
         "rice",
