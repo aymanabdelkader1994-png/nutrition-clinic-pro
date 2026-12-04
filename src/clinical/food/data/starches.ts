@@ -3665,6 +3665,7 @@ export const STARCH_FOOD_ITEMS: FoodItemRecord[] = [
     "notesAr": "تقدير سريري وليس تحليلًا خاصًا بالأورزو: استُخدمت بيانات USDA FoodData Central SR Legacy للصنف الأقرب المتاح، مكرونة مطبوخة مدعمة بدون ملح مضاف (FDC 169737 / NDB 20121). الأورزو نوع من المكرونة، لكن لا تتوفر في المرجع قيمة تحليلية مستقلة لشكل الأورزو؛ قد تختلف القيم الفعلية حسب المنتج وامتصاص الماء وطريقة الطهي. الكربوهيدرات كلية وتشمل الألياف.",
     "notesEn": "Clinic-reviewed proxy, not an orzo-specific assay: values use the closest available USDA FoodData Central SR Legacy record, Pasta, cooked, enriched, without added salt (FDC 169737 / NDB 20121). Orzo is a pasta shape, but USDA does not provide a separate cooked-orzo assay in this reference. Actual values vary with product, water uptake, and cooking method. Total carbohydrate includes dietary fiber.",
     "sourceRecordId": "169737"
+  },
   {
     "id": "food_starch_rp_rp_st_054",
     "code": "RP-ST-054",
@@ -7375,6 +7376,7 @@ export const STARCH_FOOD_ITEMS: FoodItemRecord[] = [
     "notesAr": "التركيبة التحليلية لكل 100 جم من USDA FoodData Central SR Legacy (FDC 172790؛ Puff pastry, frozen, ready-to-bake). تم الإبقاء على حصة 35 جم من قائمة RegimePlan كحصة بديلة منفصلة؛ القيم تخص العجينة المجمدة النيئة قبل الخَبز ولا تخص حلوى الميل فاي المحشوة بالكريمة.",
     "notesEn": "Analytical composition per 100g from USDA FoodData Central SR Legacy (FDC 172790; Puff pastry, frozen, ready-to-bake). The 35g RegimePlan exchange portion is retained as a separate serving reference. Values describe frozen raw pastry before baking, not the finished cream-filled mille-feuille dessert.",
     "sourceRecordId": "172790"
+  },
   {
     "id": "food_starch_rp_rp_st_113",
     "code": "RP-ST-113",
