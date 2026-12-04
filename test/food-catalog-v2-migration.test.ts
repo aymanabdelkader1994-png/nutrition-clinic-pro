@@ -120,3 +120,23 @@ test('raw chickpea composition is an exact USDA SR Legacy record with traceable 
   assert.equal(cup.household.gramWeight, 200);
   assert.equal(cup.exchange?.evidenceStatus, 'clinical_linear_scaling');
 });
+
+
+test('raw brown lentils use a clearly labelled generic USDA proxy, never a false direct match', () => {
+  const lentils = FOOD_CATALOG_V2.find((food) => food.identity.id === 'food_legume_rp_leg_007');
+  assert.ok(lentils);
+  assert.equal(lentils.composition.evidenceKind, 'clinic_estimated');
+  assert.equal(lentils.composition.verificationStatus, 'clinic_reviewed');
+  assert.equal(lentils.composition.provenance.datasetId, 'usda_fdc');
+  assert.equal(lentils.composition.provenance.sourceRecordId, '172420');
+  assert.equal(lentils.composition.provenance.matchMethod, 'documented_proxy');
+  assert.match(lentils.composition.provenance.rationale ?? '', /does not identify the brown\/green variety/i);
+  assert.equal(lentils.composition.nutrients.caloriesKcal, 352);
+  assert.equal(lentils.composition.nutrients.proteinG, 24.63);
+  assert.equal(lentils.composition.nutrients.availableCarbsG, null);
+  assert.equal(lentils.composition.nutrients.carbCalculationBasis, 'total_by_difference');
+  const cup = lentils.portions.find((portion) => portion.household.id === 'portion_raw_brown_lentils_1_cup_usda');
+  assert.ok(cup);
+  assert.equal(cup.household.gramWeight, 192);
+  assert.equal(cup.exchange?.equivalentFactor, 6);
+});
