@@ -251,6 +251,9 @@ export interface FoodItemRecord {
   nutrients100g: FoodNutrientProfile100g;
   portions: FoodPortion[];
   tags?: string[];
+  /** False only for a retained legacy ID superseded by a canonical searchable record. */
+  isSearchable?: boolean;
+  canonicalFoodId?: string;
   notesAr?: string;
   notesEn?: string;
   createdAt?: string;
