@@ -3053,13 +3053,18 @@
         "en": "Dried Figs"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "تين مجفف"
+        ],
+        "en": [
+          "dried fig"
+        ]
       },
       "searchTerms": [
         "fruits",
         "fruit",
-        "dried"
+        "dried",
+        "figs dry"
       ],
       "groupId": "fruits",
       "primaryExchangeCategoryId": "fruit",
@@ -3070,47 +3075,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 293,
+        "carbsG": 66.6,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 4.1,
+        "fatG": 1.1,
+        "fiberG": 5.7,
+        "totalSugarsG": null,
+        "addedSugarsG": null,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 13,
+        "potassiumMg": 901,
+        "calciumMg": 130,
+        "ironMg": 3.53,
+        "waterG": 20,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
+          "cholesterolMg"
         ]
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Figs dry",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006",
+        "locator": "MOHP Applied Nutrition course PDF, printed p. 58, NNI 2006 food composition table",
+        "rationale": "Direct match to the NNI table row 'Figs dry'; values are transcribed per 100 g edible portion. Carbohydrate definition is not sufficiently explicit to derive available carbohydrate."
       }
     },
     "portions": [
