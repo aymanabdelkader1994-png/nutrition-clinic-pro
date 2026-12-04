@@ -512,8 +512,8 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     const analyticalOrReviewedItems = allItems.filter(
       (f) => f.sourceId === 'usda_fdc' || f.sourceId === 'egyptian_nni_2006' || f.sourceId === 'clinic_reviewed'
     );
-    assert.equal(exchangeOnlyItems.length, 295, `Expected strictly 295 exchange_only items after USDA puff-pastry verification, got ${exchangeOnlyItems.length}`);
-    assert.equal(analyticalOrReviewedItems.length, 381, `Expected 381 analytical/reviewed items after USDA puff-pastry verification, got ${analyticalOrReviewedItems.length}`);
+    assert.equal(exchangeOnlyItems.length, 294, `Expected strictly 294 exchange_only items after two sourced food-record upgrades, got ${exchangeOnlyItems.length}`);
+    assert.equal(analyticalOrReviewedItems.length, 382, `Expected 382 sourced analytical/reviewed items after two food-record upgrades, got ${analyticalOrReviewedItems.length}`);
 
     // Verify all 4 macros, availableCarbsG, and micronutrients are strictly null on exchange_only items
     for (const item of exchangeOnlyItems) {
@@ -551,6 +551,23 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     assert.equal(pastry.nutrients100g.transFatG, null);
     assert.deepEqual(pastry.nutrients100g.missingNutrientKeys, ['transFatG']);
     assert.ok(pastry.notesEn?.includes('not the finished cream-filled mille-feuille dessert'));
+  });
+
+  it('keeps cooked orzo usable while clearly marking the USDA cooked-pasta proxy as an estimate', () => {
+    const orzo = getFoodItemById('food_starch_rp_rp_st_053')!;
+    assert.ok(orzo);
+    assert.equal(orzo.sourceId, 'usda_fdc');
+    assert.equal(orzo.sourceRecordId, '169737');
+    assert.equal(orzo.compositionBasis, 'clinic_estimated');
+    assert.equal(orzo.verificationStatus, 'clinic_reviewed');
+    assert.equal(orzo.nutrients100g.caloriesKcal, 158);
+    assert.equal(orzo.nutrients100g.carbsG, 30.86);
+    assert.equal(orzo.nutrients100g.proteinG, 5.8);
+    assert.equal(orzo.nutrients100g.fatG, 0.93);
+    assert.equal(orzo.nutrients100g.fiberG, 1.8);
+    assert.equal(orzo.nutrients100g.transFatG, null);
+    assert.ok(orzo.notesEn?.includes('not an orzo-specific assay'));
+    assert.ok(orzo.notesAr?.includes('ليس تحليلًا خاصًا بالأورزو'));
   });
 
   it('verifies bilingual search across newly added foods in Arabic and English', () => {
