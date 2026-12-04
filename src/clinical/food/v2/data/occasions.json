@@ -18,6 +18,8 @@
         "vitamin c"
       ],
       "groupId": "free_foods",
+      "primaryExchangeCategoryId": "free_food",
+      "internalCode": "USDA-09152",
       "scientificName": "Citrus limon",
       "preparationState": "raw"
     },
@@ -101,6 +103,8 @@
         "egyptian"
       ],
       "groupId": "free_foods",
+      "primaryExchangeCategoryId": "free_food",
+      "internalCode": "USDA-171946",
       "scientificName": "Hibiscus sabdariffa",
       "preparationState": "boiled"
     },
@@ -186,6 +190,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-001",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -288,6 +294,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-002",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -390,6 +398,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-003",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -492,6 +502,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-004",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -594,6 +606,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-005",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -696,6 +710,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-006",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -798,6 +814,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-007",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -900,6 +918,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-008",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1002,6 +1022,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-009",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1104,6 +1126,8 @@
         "beverages"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-010",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1206,6 +1230,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-011",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1308,6 +1334,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-012",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1410,6 +1438,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-013",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1512,6 +1542,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-014",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1614,6 +1646,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-015",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1716,6 +1750,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-016",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1818,6 +1854,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-017",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1920,6 +1958,8 @@
         "baked"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-018",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2022,6 +2062,8 @@
         "baked"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-019",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2124,6 +2166,8 @@
         "savory"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-020",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2226,6 +2270,8 @@
         "savory"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-021",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2328,6 +2374,8 @@
         "savory"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-022",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2430,6 +2478,8 @@
         "savory"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-023",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2532,6 +2582,8 @@
         "savory"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-024",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2634,6 +2686,8 @@
         "savory"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-025",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2736,6 +2790,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-026",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2838,6 +2894,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-027",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2940,6 +2998,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-028",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3042,6 +3102,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-029",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3144,6 +3206,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-030",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3246,6 +3310,8 @@
         "sweets"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-031",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3348,6 +3414,8 @@
         "seeds"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-032",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3450,6 +3518,8 @@
         "seeds"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-033",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3552,6 +3622,8 @@
         "seeds"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-034",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3654,6 +3726,8 @@
         "seeds"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-035",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3756,6 +3830,8 @@
         "seeds"
       ],
       "groupId": "occasions",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-OCC-036",
       "preparationState": "ready-to-eat"
     },
     "composition": {
