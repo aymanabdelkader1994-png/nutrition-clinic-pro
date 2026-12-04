@@ -3,7 +3,7 @@
  * Phase 1 Implementation
  */
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import {
   Activity,
   AlertCircle,
@@ -34,27 +34,16 @@ import {
   CalendarDays,
 } from 'lucide-react';
 
-import {
-  BiologicalSex,
-  ActivityLevel,
-  ClinicalStressCondition,
-  EnergyEquationId,
-  DietaryApproachPresetId,
-  runCompleteAnthropometricAssessment,
-  runCompleteEnergyAssessment,
-  calculateMacronutrientTargets,
-  SCIENTIFIC_CITATIONS,
-  ACTIVITY_LEVELS,
-  STRESS_CONDITIONS,
-  DIETARY_APPROACH_PRESETS,
-  PatientAssessmentRecord,
-  saveAssessment,
-  getSavedAssessments,
-  formatLocalCalendarDate,
-} from './clinical/index';
-import { RecallWorkbench } from './components/recall/RecallWorkbench';
-import { MealPlannerWorkbench } from './components/planner/MealPlannerWorkbench';
-import { AssessmentHistoryView } from './components/history/AssessmentHistoryView';
+import type { BiologicalSex, ActivityLevel, ClinicalStressCondition, EnergyEquationId } from './clinical/types';
+import { runCompleteAnthropometricAssessment } from './clinical/anthropometrics';
+import { runCompleteEnergyAssessment, SCIENTIFIC_CITATIONS, ACTIVITY_LEVELS, STRESS_CONDITIONS } from './clinical/energy';
+import { calculateMacronutrientTargets, DIETARY_APPROACH_PRESETS, type DietaryApproachPresetId } from './clinical/macronutrients';
+import type { PatientAssessmentRecord } from './clinical/history/types';
+import { saveAssessment, getSavedAssessments, isAssessmentStoragePersistent } from './clinical/history/storage';
+import { formatLocalCalendarDate } from './clinical/calendar';
+const RecallWorkbench = lazy(() => import('./components/recall/RecallWorkbench').then((module) => ({ default: module.RecallWorkbench })));
+const MealPlannerWorkbench = lazy(() => import('./components/planner/MealPlannerWorkbench').then((module) => ({ default: module.MealPlannerWorkbench })));
+const AssessmentHistoryView = lazy(() => import('./components/history/AssessmentHistoryView').then((module) => ({ default: module.AssessmentHistoryView })));
 
 export default function App() {
   // Locale State: 'ar' (RTL) or 'en' (LTR)
@@ -76,30 +65,31 @@ export default function App() {
   const [saveModalOpen, setSaveModalOpen] = useState(false);
   const [patientNameInput, setPatientNameInput] = useState('');
   const [patientMrnInput, setPatientMrnInput] = useState('');
+  const [patientIdInput, setPatientIdInput] = useState('');
   const [visitDateInput, setVisitDateInput] = useState(() => formatLocalCalendarDate());
   const [visitNotesInput, setVisitNotesInput] = useState('');
   const [loadedNotification, setLoadedNotification] = useState<string | null>(null);
 
   // Patient Input State
-  const [sex, setSex] = useState<BiologicalSex>('male');
-  const [age, setAge] = useState<number | ''>(35);
-  const [heightCm, setHeightCm] = useState<number | ''>(175);
-  const [weightKg, setWeightKg] = useState<number | ''>(92);
-  const [waistCm, setWaistCm] = useState<number | ''>(96);
-  const [hipCm, setHipCm] = useState<number | ''>(102);
-  const [bodyFatPercent, setBodyFatPercent] = useState<number | ''>(24);
-  const [hasBodyFat, setHasBodyFat] = useState<boolean>(true);
+  const [sex, setSex] = useState<BiologicalSex | ''>('');
+  const [age, setAge] = useState<number | ''>('');
+  const [heightCm, setHeightCm] = useState<number | ''>('');
+  const [weightKg, setWeightKg] = useState<number | ''>('');
+  const [waistCm, setWaistCm] = useState<number | ''>('');
+  const [hipCm, setHipCm] = useState<number | ''>('');
+  const [bodyFatPercent, setBodyFatPercent] = useState<number | ''>('');
+  const [hasBodyFat, setHasBodyFat] = useState<boolean>(false);
 
   // Energy & Clinical Parameters
-  const [activityLevel, setActivityLevel] = useState<ActivityLevel>('lightly_active');
+  const [activityLevel, setActivityLevel] = useState<ActivityLevel>('sedentary');
   const [stressCondition, setStressCondition] = useState<ClinicalStressCondition>('normal');
-  const [adjustmentKcal, setAdjustmentKcal] = useState<number>(-500);
+  const [adjustmentKcal, setAdjustmentKcal] = useState<number>(0);
   const [selectedEquation, setSelectedEquation] = useState<EnergyEquationId>('mifflin_st_jeor');
 
   // Macronutrient State
-  const [selectedDietPreset, setSelectedDietPreset] = useState<DietaryApproachPresetId | 'custom'>('high_protein_weight_loss');
-  const [carbsPercent, setCarbsPercent] = useState<number>(35);
-  const [proteinPercent, setProteinPercent] = useState<number>(35);
+  const [selectedDietPreset, setSelectedDietPreset] = useState<DietaryApproachPresetId | 'custom'>('balanced_clinical');
+  const [carbsPercent, setCarbsPercent] = useState<number>(50);
+  const [proteinPercent, setProteinPercent] = useState<number>(20);
   const [fatPercent, setFatPercent] = useState<number>(30);
 
   // Accordion toggle for equation citations
@@ -141,7 +131,7 @@ export default function App() {
   const isBodyFatInvalid = hasBodyFat && bodyFatPercent !== '' && (rawBodyFat === null || rawBodyFat < 2 || rawBodyFat > 75);
   const validatedBodyFat = hasBodyFat && !isBodyFatInvalid && rawBodyFat !== null ? rawBodyFat : undefined;
 
-  const isMissingCoreData = parsedAge === null || parsedHeight === null || parsedWeight === null;
+  const isMissingCoreData = sex === '' || parsedAge === null || parsedHeight === null || parsedWeight === null;
 
   // 1. Run Deterministic Anthropometric Assessment
   const { anthropometrics, anthropometricError } = useMemo(() => {
@@ -173,9 +163,12 @@ export default function App() {
 
     // Clinical Safety Gate: Ensure pediatric patients (< 19y) NEVER receive adult obesity classification or ABW
     const isPediatric = anthropometrics.bmiResult.isPediatric;
-    const isObese = !isPediatric && anthropometrics.bmiResult.bmi >= 30;
+    if (isPediatric) {
+      return { energy: null, energyError: null };
+    }
+    const isObese = anthropometrics.bmiResult.bmi >= 30;
     const lbm = anthropometrics.bodyComposition.leanBodyMassKg;
-    const abw = !isPediatric ? anthropometrics.ibwResult.adjustedBodyWeightKg : undefined;
+    const abw = !isPediatric ? anthropometrics.ibwResult?.adjustedBodyWeightKg : undefined;
 
     try {
       const res = runCompleteEnergyAssessment({
@@ -236,8 +229,8 @@ export default function App() {
       return 'Ideal Body Weight and Adjusted Body Weight (ABW) formulas are calibrated for adults only and are suppressed for pediatric patients (< 19 years) to prevent diagnostic error.';
     }
     const bmiVal = anthropometrics.bmiResult.bmi;
-    const isNeeded = anthropometrics.ibwResult.isAdjustedWeightNeeded;
-    const abwVal = anthropometrics.ibwResult.adjustedBodyWeightKg;
+    const isNeeded = anthropometrics.ibwResult?.isAdjustedWeightNeeded ?? false;
+    const abwVal = anthropometrics.ibwResult?.adjustedBodyWeightKg;
     let text = isNeeded
       ? `Due to obesity (BMI ${bmiVal.toFixed(1)} kg/m² or actual weight > 120% of IBW), Adjusted Body Weight (${abwVal} kg) serves as an advisory reference value whose clinical use depends on discretionary protocol; the Academy of Nutrition and Dietetics (AND) guidelines recommend using the Mifflin-St Jeor equation with actual body weight for estimating energy requirements in overweight and obesity.`
       : 'Current body weight is within a range that does not clinically require Adjusted Body Weight.';
@@ -249,6 +242,9 @@ export default function App() {
 
   // Load a saved assessment directly into the calculator inputs
   const handleLoadAssessment = (record: PatientAssessmentRecord) => {
+    setPatientIdInput(record.patientId ?? '');
+    setPatientNameInput(record.patientName);
+    setPatientMrnInput(record.patientIdOrMrn ?? '');
     setSex(record.inputs.sex);
     setAge(record.inputs.ageYears);
     setHeightCm(record.inputs.heightCm);
@@ -278,11 +274,14 @@ export default function App() {
 
   // Save current assessment to LocalStorage
   const handleConfirmSaveAssessment = () => {
-    if (!anthropometrics || !energy || !macronutrients || isMissingCoreData) return;
+    if (!anthropometrics || isMissingCoreData) return;
+    const isPediatric = anthropometrics.bmiResult.isPediatric;
+    if (!isPediatric && (!energy || !macronutrients)) return;
 
     const patientName = patientNameInput.trim() || (isAr ? 'مريض العيادة' : 'Clinic Patient');
     const newRecord = saveAssessment({
       patientName,
+      patientId: patientIdInput || undefined,
       patientIdOrMrn: patientMrnInput.trim() || undefined,
       visitDate: visitDateInput || formatLocalCalendarDate(),
       notes: visitNotesInput.trim() || undefined,
@@ -316,42 +315,49 @@ export default function App() {
           ? 'Pediatric Patient (< 19y)'
           : anthropometrics.bmiResult.categoryLabelEn,
         isPediatric: anthropometrics.bmiResult.isPediatric,
-        ibwDevineKg: anthropometrics.ibwResult.devineKg,
-        ibwHamwiKg: anthropometrics.ibwResult.hamwiKg,
-        ibwRobinsonKg: anthropometrics.ibwResult.robinsonKg,
-        abwKg: anthropometrics.ibwResult.adjustedBodyWeightKg,
-        isAdjustedWeightNeeded: anthropometrics.ibwResult.isAdjustedWeightNeeded,
+        ibwDevineKg: anthropometrics.ibwResult?.devineKg,
+        ibwHamwiKg: anthropometrics.ibwResult?.hamwiKg,
+        ibwRobinsonKg: anthropometrics.ibwResult?.robinsonKg,
+        abwKg: anthropometrics.ibwResult?.adjustedBodyWeightKg,
+        isAdjustedWeightNeeded: anthropometrics.ibwResult?.isAdjustedWeightNeeded,
         waistToHipRatio: anthropometrics.cardioMetabolicRisk.whr,
         whrRiskAr: anthropometrics.cardioMetabolicRisk.whrRiskLabelAr,
         whrRiskEn: anthropometrics.cardioMetabolicRisk.whrRiskLevel,
         leanBodyMassKg: anthropometrics.bodyComposition.leanBodyMassKg,
         fatMassKg: anthropometrics.bodyComposition.fatMassKg,
       },
-      energy: {
-        equationUsed: energy.primaryRecommendedEquation,
-        bmrKcal: energy.recommendedBmrKcal,
-        tdeeKcal: energy.recommendedTdeeKcal,
-        targetKcal: energy.targetKcal,
-        adjustmentKcal,
-      },
-      macronutrients: {
-        carbsGrams: macronutrients.carbsGrams,
-        proteinGrams: macronutrients.proteinGrams,
-        fatGrams: macronutrients.fatGrams,
-        carbsKcal: macronutrients.carbsKcal,
-        proteinKcal: macronutrients.proteinKcal,
-        fatKcal: macronutrients.fatKcal,
-        proteinPerKgActual: macronutrients.proteinGramsPerKg,
-      },
+      ...(energy && macronutrients && !isPediatric ? {
+        energy: {
+          equationUsed: energy.primaryRecommendedEquation,
+          bmrKcal: energy.recommendedBmrKcal,
+          tdeeKcal: energy.recommendedTdeeKcal,
+          targetKcal: energy.targetKcal,
+          adjustmentKcal,
+        },
+        macronutrients: {
+          carbsGrams: macronutrients.carbsGrams,
+          proteinGrams: macronutrients.proteinGrams,
+          fatGrams: macronutrients.fatGrams,
+          carbsKcal: macronutrients.carbsKcal,
+          proteinKcal: macronutrients.proteinKcal,
+          fatKcal: macronutrients.fatKcal,
+          proteinPerKgActual: macronutrients.proteinGramsPerKg,
+        },
+      } : {}),
     });
 
     setSaveModalOpen(false);
     setHistoryRefreshTrigger((v) => v + 1);
     setSavedCount(getSavedAssessments().length);
+    const isPersisted = isAssessmentStoragePersistent();
     setLoadedNotification(
-      isAr
-        ? `تم حفظ فحص (${newRecord.patientName}) في سجل المتابعة بنجاح`
-        : `Assessment for ${newRecord.patientName} saved to history successfully`
+      isPersisted
+        ? (isAr
+            ? `تم حفظ فحص (${newRecord.patientName}) في سجل المتابعة بنجاح`
+            : `Assessment for ${newRecord.patientName} saved to history successfully`)
+        : (isAr
+            ? `تم حفظ الفحص مؤقتاً لهذه الجلسة فقط؛ التخزين الدائم غير متاح. صدّر نسخة JSON قبل إغلاق الصفحة.`
+            : `Assessment saved for this session only; persistent storage is unavailable. Export a JSON backup before closing the page.`)
     );
     setTimeout(() => setLoadedNotification(null), 4000);
   };
@@ -863,8 +869,8 @@ export default function App() {
                   </h3>
                   <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-slate-500">
                     {isAr
-                      ? 'يتطلب محرك الحسابات السريرية إدخال العمر والطول والوزن بشكل صحيح وموجب لبدء التحليل وحساب مؤشر كتلة الجسم وتوزيع الطاقة.'
-                      : 'The clinical calculation engine requires valid positive numbers for Age, Height, and Weight to generate anthropometric assessment and caloric targets.'}
+                      ? 'يتطلب محرك الحسابات السريرية تحديد الجنس وإدخال العمر والطول والوزن بشكل صحيح وموجب لبدء التحليل وحساب مؤشر كتلة الجسم وتوزيع الطاقة.'
+                      : 'The clinical calculation engine requires Biological Sex plus valid positive Age, Height, and Weight to generate anthropometric assessment and caloric targets.'}
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs">
                     {parsedAge === null && (
@@ -925,6 +931,11 @@ export default function App() {
                         {isAr
                           ? anthropometrics.bmiResult.pediatricGuidance?.warningAr
                           : anthropometrics.bmiResult.pediatricGuidance?.warningEn}
+                      </p>
+                      <p className="mt-2 text-xs leading-relaxed text-amber-900">
+                        {isAr
+                          ? 'تم إيقاف حساب BMR وTDEE والسعرات المستهدفة والماكروز تلقائياً؛ لأن معاملات ومعادلات البالغين لا تصلح لوصف احتياجات الأطفال والمراهقين. يلزم تقييم EER ومخططات النمو المناسبة للعمر والنوع.'
+                          : 'BMR, TDEE, calorie targets, and macronutrient prescriptions are suppressed. Adult equations and activity multipliers are not appropriate for pediatric prescriptions; use age- and sex-specific EER and growth assessment.'}
                       </p>
                       <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">
                         <Award className="h-3.5 w-3.5" />
@@ -1035,6 +1046,14 @@ export default function App() {
                     </div>
                   </div>
 
+                  {anthropometrics.bmiResult.isPediatric && (
+                    <div className="mb-4 flex justify-end">
+                      <button type="button" onClick={() => { setVisitDateInput(formatLocalCalendarDate()); setSaveModalOpen(true); }} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700">
+                        <BookmarkPlus className="h-4 w-4" />
+                        <span>{isAr ? 'حفظ القياسات في سجل المتابعة' : 'Save Assessment to History'}</span>
+                      </button>
+                    </div>
+                  )}
                   {/* Adult Classification Badge or Pediatric Note */}
                   {!anthropometrics.bmiResult.isPediatric ? (
                     <div
@@ -1070,15 +1089,31 @@ export default function App() {
                   <div className="rounded-xl bg-slate-50 p-3">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
-                        <span className="text-xs text-slate-500">
-                          {isAr ? 'الوزن المثالي الموصى به (صيغة ديفاين Devine):' : 'Ideal Body Weight (Devine):'}
-                        </span>
-                        <span className="block text-sm font-bold text-slate-800">
-                          {anthropometrics.ibwResult.devineKg} {isAr ? 'كجم' : 'kg'}
-                        </span>
-                        <span className="text-[11px] text-slate-400">
-                          {isAr ? `هاموي: ${anthropometrics.ibwResult.hamwiKg} كجم | روبنسون: ${anthropometrics.ibwResult.robinsonKg} كجم` : `Hamwi: ${anthropometrics.ibwResult.hamwiKg} kg | Robinson: ${anthropometrics.ibwResult.robinsonKg} kg`}
-                        </span>
+                        {anthropometrics.bmiResult.isPediatric ? (
+                          <>
+                            <span className="text-xs text-slate-500">
+                              {isAr ? 'الوزن المثالي للبالغين:' : 'Adult Ideal Body Weight:'}
+                            </span>
+                            <span className="mt-1 block text-xs font-semibold text-slate-600">
+                              {isAr ? 'غير منطبق على الأطفال والمراهقين' : 'Not applicable to children and adolescents'}
+                            </span>
+                            <span className="block text-[10px] text-slate-400">
+                              {isAr ? 'معادلات Devine وHamwi وRobinson مخصصة للبالغين' : 'Devine, Hamwi, and Robinson equations are intended for adults'}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <span className="text-xs text-slate-500">
+                              {isAr ? 'الوزن المثالي الموصى به (صيغة ديفاين Devine):' : 'Ideal Body Weight (Devine):'}
+                            </span>
+                            <span className="block text-sm font-bold text-slate-800">
+                              {anthropometrics.ibwResult?.devineKg} {isAr ? 'كجم' : 'kg'}
+                            </span>
+                            <span className="text-[11px] text-slate-400">
+                              {isAr ? `هاموي: ${anthropometrics.ibwResult?.hamwiKg} كجم | روبنسون: ${anthropometrics.ibwResult?.robinsonKg} كجم` : `Hamwi: ${anthropometrics.ibwResult?.hamwiKg} kg | Robinson: ${anthropometrics.ibwResult?.robinsonKg} kg`}
+                            </span>
+                          </>
+                        )}
                       </div>
 
                       <div>
@@ -1094,10 +1129,10 @@ export default function App() {
                               {isAr ? 'معادلات السمنة والوزن المعدل مخصصة للبالغين فقط' : 'ABW formulas are calibrated for adults only'}
                             </span>
                           </div>
-                        ) : anthropometrics.ibwResult.isAdjustedWeightNeeded ? (
+                        ) : anthropometrics.ibwResult?.isAdjustedWeightNeeded ? (
                           <div>
                             <span className="text-sm font-bold text-emerald-700">
-                              {anthropometrics.ibwResult.adjustedBodyWeightKg} {isAr ? 'كجم (مُطبّق)' : 'kg (Active)'}
+                              {anthropometrics.ibwResult?.adjustedBodyWeightKg} {isAr ? 'كجم (مُطبّق)' : 'kg (Active)'}
                             </span>
                             <span className="block text-[10px] text-emerald-600">
                               {isAr ? 'تم تفعيله تلقائياً لوجود سمنة' : 'Activated for obesity adjustments'}
@@ -1116,7 +1151,7 @@ export default function App() {
                       <span className="font-semibold text-slate-700">
                         {isAr ? 'السند والتوجيه السريري:' : 'Clinical Rationale & Guidance:'}
                       </span>{' '}
-                      {isAr ? anthropometrics.ibwResult.rationaleAr : ibwRationaleEn}
+                      {isAr ? anthropometrics.ibwResult?.rationaleAr : ibwRationaleEn}
                     </div>
                   </div>
 
@@ -1285,7 +1320,7 @@ export default function App() {
                                 </td>
 
                                 <td className="px-3 py-2.5 text-slate-600">
-                                  {eq.weightUsedType === 'actual'
+                                  {!eq.isAppropriate || eq.weightUsedKg === null ? '—' : eq.weightUsedType === 'actual'
                                     ? isAr
                                       ? `الفعلي (${eq.weightUsedKg} كجم)`
                                       : `Actual (${eq.weightUsedKg} kg)`
@@ -1522,6 +1557,7 @@ export default function App() {
 
         {/* Tab: 24-Hour Dietary Recall Workbench */}
         {activeTab === 'recall' && (
+          <Suspense fallback={<div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">{isAr ? 'جارٍ تحميل مساحة الاستدعاء الغذائي...' : 'Loading dietary recall workspace...'}</div>}>
           <RecallWorkbench
             isAr={isAr}
             phase1Targets={{
@@ -1531,10 +1567,12 @@ export default function App() {
               targetFatG: macronutrients?.fatGrams,
             }}
           />
+          </Suspense>
         )}
 
         {/* Tab: Phase 4 Unified Daily Meal Planner */}
         {activeTab === 'planner' && (
+          <Suspense fallback={<div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">{isAr ? 'جارٍ تحميل مخطط الوجبات...' : 'Loading meal planner...'}</div>}>
           <MealPlannerWorkbench
             isAr={isAr}
             patientName={patientNameInput.trim() || undefined}
@@ -1546,16 +1584,19 @@ export default function App() {
               targetFiberG: macronutrients?.fiberGramsTarget,
             }}
           />
+          </Suspense>
         )}
 
         {/* Tab: Patient Assessment History & Progress Trends */}
         {activeTab === 'history' && (
+          <Suspense fallback={<div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">{isAr ? 'جارٍ تحميل سجل المتابعة...' : 'Loading patient history...'}</div>}>
           <AssessmentHistoryView
             isAr={isAr}
             onLoadAssessment={handleLoadAssessment}
             onNavigateToCalculator={() => setActiveTab('calculator')}
             refreshTrigger={historyRefreshTrigger}
           />
+          </Suspense>
         )}
 
         {/* Tab 2: Scientific Benchmarks (Automated Suite Inspection) */}
@@ -1711,7 +1752,7 @@ export default function App() {
                   type="text"
                   placeholder={isAr ? 'مثال: سارة أحمد' : 'e.g., Sarah Jenkins'}
                   value={patientNameInput}
-                  onChange={(e) => setPatientNameInput(e.target.value)}
+                  onChange={(e) => { setPatientNameInput(e.target.value); setPatientIdInput(''); }}
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
               </div>
@@ -1725,7 +1766,7 @@ export default function App() {
                     type="text"
                     placeholder="MRN-2026-001"
                     value={patientMrnInput}
-                    onChange={(e) => setPatientMrnInput(e.target.value)}
+                    onChange={(e) => { setPatientMrnInput(e.target.value); setPatientIdInput(''); }}
                     className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   />
                 </div>

@@ -149,18 +149,18 @@ export interface AnthropometricAssessmentOutput {
   bmiResult: BMIClassificationResult;
   bsaMostellerM2: number;
   bsaDuboisM2: number;
-  ibwResult: IdealBodyWeightResults;
+  ibwResult: IdealBodyWeightResults | null;
   bodyComposition: BodyCompositionResult;
   cardioMetabolicRisk: CardioMetabolicRiskResult;
 }
 
 export interface EnergyCalculationSingleResult {
   equationId: EnergyEquationId;
-  bmrKcal: number;
-  tdeeKcal: number;
+  bmrKcal: number | null;
+  tdeeKcal: number | null;
   citation: ScientificCitation;
   weightUsedType: 'actual' | 'adjusted' | 'lean_mass';
-  weightUsedKg: number;
+  weightUsedKg: number | null;
   isAppropriate: boolean;
   suitabilityNoteAr: string;
   suitabilityNoteEn: string;

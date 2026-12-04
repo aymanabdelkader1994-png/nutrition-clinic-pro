@@ -116,6 +116,7 @@ interface NutrientDef {
   nameEn: string;
   nameAr: string;
   unit: string;
+  optional?: boolean;
 }
 
 const TRACKED_NUTRIENTS: NutrientDef[] = [
@@ -125,6 +126,8 @@ const TRACKED_NUTRIENTS: NutrientDef[] = [
   { key: 'availableCarbsG', nameEn: 'Available Carbohydrates', nameAr: 'الكربوهيدرات المتاحة', unit: 'g' },
   { key: 'fatG', nameEn: 'Total Fat', nameAr: 'الدهون الكلية', unit: 'g' },
   { key: 'fiberG', nameEn: 'Dietary Fiber', nameAr: 'الألياف الغذائية', unit: 'g' },
+  { key: 'totalSugarsG', nameEn: 'Total Sugars', nameAr: 'إجمالي السكريات', unit: 'g', optional: true },
+  { key: 'addedSugarsG', nameEn: 'Added Sugars', nameAr: 'السكريات المضافة', unit: 'g', optional: true },
   { key: 'saturatedFatG', nameEn: 'Saturated Fat', nameAr: 'الدهون المشبعة', unit: 'g' },
   { key: 'sodiumMg', nameEn: 'Sodium', nameAr: 'الصوديوم', unit: 'mg' },
   { key: 'potassiumMg', nameEn: 'Potassium', nameAr: 'البوتاسيوم', unit: 'mg' },
@@ -167,7 +170,7 @@ export function aggregateRecallEntries(entries: RecallEntry[]): RecallNutrientSu
     }
 
     const isComplete = knownEntriesCount > 0 && missingEntriesCount === 0;
-    if (missingEntriesCount > 0) {
+    if (missingEntriesCount > 0 && !def.optional) {
       hasIncompleteNutrients = true;
     }
 
@@ -191,6 +194,8 @@ export function aggregateRecallEntries(entries: RecallEntry[]): RecallNutrientSu
     availableCarbsG: summaryAccumulator['availableCarbsG'],
     fatG: summaryAccumulator['fatG'],
     fiberG: summaryAccumulator['fiberG'],
+    totalSugarsG: summaryAccumulator['totalSugarsG'],
+    addedSugarsG: summaryAccumulator['addedSugarsG'],
     saturatedFatG: summaryAccumulator['saturatedFatG'],
     sodiumMg: summaryAccumulator['sodiumMg'],
     potassiumMg: summaryAccumulator['potassiumMg'],
@@ -555,14 +560,31 @@ export function createNewRecallSession(params: {
   startDate?: string; // YYYY-MM-DD
   patientId?: string;
 }): RecallSession {
-  const targetDays = validateRecallPeriodDays(params.targetDays || 1);
-  const start = params.startDate ? new Date(params.startDate) : new Date();
+  const targetDays = validateRecallPeriodDays(params.targetDays ?? 1);
+  let startDateUtc: Date;
+  if (params.startDate !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(params.startDate)) {
+      throw new Error('Recall start date must use YYYY-MM-DD format.');
+    }
+    const [year, month, day] = params.startDate.split('-').map(Number);
+    if (year < 1900 || year > 2100) throw new Error('Recall start date is outside the supported calendar range.');
+    startDateUtc = new Date(Date.UTC(year, month - 1, day));
+    if (startDateUtc.getUTCFullYear() !== year || startDateUtc.getUTCMonth() !== month - 1 || startDateUtc.getUTCDate() !== day) {
+      throw new Error('Recall start date is not a valid calendar date.');
+    }
+  } else {
+    const now = new Date();
+    startDateUtc = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  }
 
   const days: RecallDay[] = [];
   for (let i = 1; i <= targetDays; i++) {
-    const dayDate = new Date(start);
-    dayDate.setDate(start.getDate() - (targetDays - i));
-    const dateStr = dayDate.toISOString().split('T')[0];
+    const dayDate = new Date(Date.UTC(
+      startDateUtc.getUTCFullYear(),
+      startDateUtc.getUTCMonth(),
+      startDateUtc.getUTCDate() - (targetDays - i)
+    ));
+    const dateStr = `${dayDate.getUTCFullYear()}-${String(dayDate.getUTCMonth() + 1).padStart(2, '0')}-${String(dayDate.getUTCDate()).padStart(2, '0')}`;
 
     const meals: RecallMeal[] = [
       {

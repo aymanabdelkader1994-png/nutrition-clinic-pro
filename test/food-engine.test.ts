@@ -291,6 +291,17 @@ describe('6. Deterministic Portion Scaling & Rounding', () => {
     assert.equal(scaled.fiberG, 1.68);
   });
 
+  it('throws instead of silently substituting a default when an explicit portion ID is unknown', () => {
+    const rice = getFoodItemById('food_rice_white_cooked')!;
+    assert.throws(
+      () => calculatePortionNutrients(rice, 'missing_portion_id'),
+      /Selected portion "missing_portion_id" is not available/
+    );
+    // Omitting the portion ID still intentionally selects the documented default.
+    const defaultScaled = calculatePortionNutrients(rice);
+    assert.ok(defaultScaled.netWeightG > 0);
+  });
+
   it('scales with quantity multipliers correctly', () => {
     const rice = getFoodItemById('food_rice_white_cooked')!;
     const scaled2x = calculatePortionNutrients(rice, 'portion_rice_cooked_third_cup', 2);
@@ -372,11 +383,50 @@ describe('7. Custom Food Isolation & Reference Protection', () => {
   });
 });
 
+describe('Exchange Allocation Runtime Validation', () => {
+  it('rejects unknown exchange systems instead of silently using ADA', () => {
+    assert.throws(() => getExchangeSystem('unknown_system' as any), /Unknown exchange system ID/);
+  });
+
+  it('rejects unknown categories and invalid allocation quantities', () => {
+    assert.throws(() => convertExchangesToEstimatedNutrients({ unknown_category: 1 } as any), /Unknown exchange category/);
+    const category = Object.keys(ADA_AND_EXCHANGE_SYSTEM.exchangeValues)[0];
+    assert.throws(() => convertExchangesToEstimatedNutrients({ [category]: -1 } as any), /finite non-negative number/);
+    assert.throws(() => convertExchangesToEstimatedNutrients({ [category]: Number.NaN } as any), /finite non-negative number/);
+  });
+});
+
 describe('8. Arabic Text Normalization & Bilingual Search', () => {
   it('normalizes diacritics, alef forms, and taa marbuta', () => {
     assert.equal(normalizeArabicText('خُبْزٌ بَلَدِيٌّ مُدَعَّمٌ'), 'خبز بلدي مدعم');
     assert.equal(normalizeArabicText('أرز أَبْيَض مَصْرِيّ'), 'ارز ابيض مصري');
     assert.equal(normalizeArabicText('جوافة طازجة'), 'جوافه طازجه');
+  });
+
+  it('normalizes punctuation and Persian Arabic letter variants consistently', () => {
+    assert.equal(normalizeArabicText('فُول، مدمس؟'), 'فول مدمس');
+    assert.equal(normalizeArabicText('كباب کباب ی'), 'كباب كباب ي');
+    assert.equal(normalizeEnglishText('low-fat / Greek yogurt!'), 'low fat greek yogurt');
+    const all = getAllFoodItems();
+    const punctuationQuery = searchFoodItems(all, 'فُول،');
+    assert.ok(punctuationQuery.some((food) => food.id === 'food_ful_medames_cooked_plain'));
+  });
+
+  it('preserves the analytical-vs-exchange-only nutrient boundary across the full food catalog', () => {
+    const coreKeys = ['caloriesKcal', 'carbsG', 'proteinG', 'fatG'] as const;
+    const all = getAllFoodItems();
+    assert.ok(all.length > 0);
+    for (const food of all) {
+      for (const key of coreKeys) {
+        const value = food.nutrients100g[key];
+        if (food.compositionBasis === 'exchange_only') {
+          assert.equal(value, null, `${food.id}: exchange-only ${key} must remain unknown, not zero`);
+          assert.ok(food.nutrients100g.missingNutrientKeys.includes(key), `${food.id}: missing ${key} must be declared`);
+        } else {
+          assert.equal(typeof value, 'number', `${food.id}: ${food.compositionBasis} must provide analytical ${key}`);
+        }
+      }
+    }
   });
 
   it('performs robust search matching normalized terms in English and Arabic', () => {
@@ -1720,6 +1770,42 @@ describe('17. REM-05 Priority A.1: Egyptian Bread Nutritional Data Validation', 
       assert.equal(results[0].id, expectedId, `Expected ${expectedId} top result for "${q}", got ${results[0].id}`);
     }
   });
+ 
+  it('scales total and added sugars only from explicit source values and preserves unknowns as null', () => {
+    const bread = getFoodItemById('food_bread_baladi_baked')!;
+    const sourcedFood = {
+      ...bread,
+      id: 'synthetic_sugar_assay',
+      nutrients100g: { ...bread.nutrients100g, totalSugarsG: 8, addedSugarsG: 3 },
+    };
+    const scaled = scaleNutrientProfile(sourcedFood.nutrients100g, 50);
+    assert.equal(scaled.totalSugarsG, 4);
+    assert.equal(scaled.addedSugarsG, 1.5);
+
+    const unsourced = scaleNutrientProfile(bread.nutrients100g, 50);
+    assert.equal(unsourced.totalSugarsG, null);
+    assert.equal(unsourced.addedSugarsG, null);
+
+    const recallEntry = resolveRecallEntry({ food: sourcedFood, quantity: 50, selectedPortionId: 'grams' });
+    const summary = aggregateRecallEntries([recallEntry]);
+    assert.equal(summary.totalSugarsG.completeTotal, 4);
+    assert.equal(summary.addedSugarsG.completeTotal, 1.5);
+    assert.equal(summary.addedSugarsG.isComplete, true);
+  });
+
+  it('does not infer added sugars from total sugars or treat missing sugar assays as zero', () => {
+    const bread = getFoodItemById('food_bread_baladi_baked')!;
+    const totalOnlyFood = {
+      ...bread,
+      id: 'synthetic_total_sugar_only',
+      nutrients100g: { ...bread.nutrients100g, totalSugarsG: 6, addedSugarsG: null },
+    };
+    const entry = resolveRecallEntry({ food: totalOnlyFood, quantity: 100, selectedPortionId: 'grams' });
+    const summary = aggregateRecallEntries([entry]);
+    assert.equal(summary.totalSugarsG.completeTotal, 6);
+    assert.equal(summary.addedSugarsG.observedTotal, null);
+    assert.equal(summary.addedSugarsG.completeTotal, null);
+    assert.equal(summary.addedSugarsG.isComplete, false);
+  });
+
 });
-
-

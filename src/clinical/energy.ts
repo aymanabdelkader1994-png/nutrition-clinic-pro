@@ -408,6 +408,34 @@ export function runCompleteEnergyAssessment(params: {
     preferredEquation,
   } = params;
 
+  // Pediatric patients require age- and sex-specific EER assessment.
+  // Never apply adult PAL/stress multipliers or adult calorie floors/deficits.
+  if (!Number.isFinite(ageYears) || ageYears < 19) {
+    throw new Error('Adult energy assessment is not applicable below 19 years. Use a validated pediatric EER and growth assessment pathway.');
+  }
+
+  if (!Number.isFinite(actualWeightKg) || actualWeightKg < 1 || actualWeightKg > 500) {
+    throw new Error('Actual weight must be within the supported clinical range (1–500 kg).');
+  }
+  if (!Number.isFinite(heightCm) || heightCm < 50 || heightCm > 250) {
+    throw new Error('Height must be within the supported adult clinical range (50–250 cm).');
+  }
+  if (!Number.isFinite(ageYears) || ageYears > 120) {
+    throw new Error('Age must be within the supported adult clinical range (19–120 years).');
+  }
+  if (sex !== 'male' && sex !== 'female') throw new Error('Biological sex must be male or female.');
+  if (!ACTIVITY_LEVELS[activityLevel]) throw new Error(`Unknown activity level: ${String(activityLevel)}`);
+  if (!STRESS_CONDITIONS[stressCondition]) throw new Error(`Unknown stress condition: ${String(stressCondition)}`);
+  if (!Number.isFinite(adjustmentKcal) || adjustmentKcal < -10000 || adjustmentKcal > 10000) {
+    throw new Error('Calorie adjustment must be a finite value between -10000 and 10000 kcal.');
+  }
+  if (leanBodyMassKg !== undefined && (!Number.isFinite(leanBodyMassKg) || leanBodyMassKg <= 0 || leanBodyMassKg > actualWeightKg)) {
+    throw new Error('Lean body mass must be positive and cannot exceed actual body weight.');
+  }
+  if (adjustedWeightKg !== undefined && (!Number.isFinite(adjustedWeightKg) || adjustedWeightKg <= 0 || adjustedWeightKg > actualWeightKg)) {
+    throw new Error('Adjusted body weight must be positive and cannot exceed actual body weight.');
+  }
+
   const actConfig = ACTIVITY_LEVELS[activityLevel];
   const stressConfig = STRESS_CONDITIONS[stressCondition];
   const multiplier = actConfig.palFactor * stressConfig.factor;
@@ -473,11 +501,11 @@ export function runCompleteEnergyAssessment(params: {
   } else {
     results.katch_mcardle = {
       equationId: 'katch_mcardle',
-      bmrKcal: 0,
-      tdeeKcal: 0,
+      bmrKcal: null,
+      tdeeKcal: null,
       citation: SCIENTIFIC_CITATIONS.katch_mcardle,
       weightUsedType: 'lean_mass',
-      weightUsedKg: 0,
+      weightUsedKg: null,
       isAppropriate: false,
       suitabilityNoteAr: 'غير متاحة لعدم توفر قياس الكتلة اللادهنية (LBM).',
       suitabilityNoteEn: 'Unavailable: requires verified Lean Body Mass (LBM).',
@@ -501,11 +529,11 @@ export function runCompleteEnergyAssessment(params: {
   } else {
     results.cunningham = {
       equationId: 'cunningham',
-      bmrKcal: 0,
-      tdeeKcal: 0,
+      bmrKcal: null,
+      tdeeKcal: null,
       citation: SCIENTIFIC_CITATIONS.cunningham,
       weightUsedType: 'lean_mass',
-      weightUsedKg: 0,
+      weightUsedKg: null,
       isAppropriate: false,
       suitabilityNoteAr: 'غير متاحة لعدم توفر قياس الكتلة اللادهنية (FFM).',
       suitabilityNoteEn: 'Unavailable: requires verified Fat-Free Mass (FFM).',
@@ -540,17 +568,24 @@ export function runCompleteEnergyAssessment(params: {
     suitabilityNoteEn: 'WHO international baseline standard.',
   };
 
-  // Select primary recommended equation:
-  // If muscular with LBM -> Cunningham or Katch-McArdle
-  // Default general & obesity -> Mifflin-St Jeor
-  let primaryRecommended: EnergyEquationId = 'mifflin_st_jeor';
-  if (preferredEquation && results[preferredEquation]?.isAppropriate) {
-    primaryRecommended = preferredEquation;
-  } else if (leanBodyMassKg && leanBodyMassKg > 0 && results.cunningham?.isAppropriate) {
-    primaryRecommended = 'mifflin_st_jeor'; // Still keep Mifflin as primary clinical default unless preferred
+  // Select the requested equation explicitly. Never silently substitute Mifflin
+  // when a user-selected equation is unavailable or clinically inappropriate.
+  if (preferredEquation !== undefined) {
+    const preferredResult = results[preferredEquation];
+    if (!preferredResult) {
+      throw new Error(`Selected energy equation "${String(preferredEquation)}" cannot be calculated with the available patient data. Katch-McArdle and Cunningham require lean body mass.`);
+    }
+    if (!preferredResult.isAppropriate) {
+      throw new Error(`Selected energy equation "${preferredEquation}" is not available: ${preferredResult.suitabilityNoteEn}`);
+    }
   }
 
+  const primaryRecommended: EnergyEquationId = preferredEquation ?? 'mifflin_st_jeor';
+
   const primaryObj = results[primaryRecommended]!;
+  if (primaryObj.bmrKcal === null || primaryObj.tdeeKcal === null) {
+    throw new Error(`Selected energy equation "${primaryRecommended}" did not return valid energy values.`);
+  }
   const recommendedBmr = primaryObj.bmrKcal;
   const recommendedTdee = primaryObj.tdeeKcal;
   const targetKcal = recommendedTdee + adjustmentKcal;

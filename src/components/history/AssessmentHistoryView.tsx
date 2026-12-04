@@ -35,13 +35,14 @@ import {
 import {
   PatientAssessmentRecord,
   getSavedAssessments,
+  isAssessmentStoragePersistent,
   deleteAssessment,
   clearAllAssessments,
   exportAssessmentsJson,
   importAssessmentsJson,
   seedDemoProgressData,
   calculateProgressTrends,
-  getDistinctPatients,
+  getDistinctPatientOptions,
 } from '../../clinical/history/index';
 
 interface AssessmentHistoryViewProps {
@@ -65,7 +66,8 @@ export function AssessmentHistoryView({
 
   // Selected Patient filter ('all' or specific patient name)
   const [selectedPatient, setSelectedPatient] = useState<string>('all');
-  const patientsList = useMemo(() => getDistinctPatients(records), [records]);
+  const patientsList = useMemo(() => getDistinctPatientOptions(records), [records]);
+  const storagePersistent = isAssessmentStoragePersistent();
 
   // Selected metric tab for the trend chart
   const [activeMetric, setActiveMetric] = useState<'weight' | 'bmi' | 'calories'>('weight');
@@ -138,11 +140,13 @@ export function AssessmentHistoryView({
       const res = importAssessmentsJson(content);
       if (res.importedCount > 0) {
         setInternalVersion((v) => v + 1);
+        const successText = isAr
+          ? `تم استيراد ${res.importedCount} سجل`
+          : `Imported ${res.importedCount} records`;
+        const warningText = res.errors.length > 0 ? res.errors.join(' | ') : '';
         setStatusMessage({
-          text: isAr
-            ? `تم استيراد ${res.importedCount} سجل بنجاح`
-            : `Successfully imported ${res.importedCount} records`,
-          type: 'success',
+          text: warningText ? `${successText}. ${warningText}` : (isAr ? `${successText} بنجاح` : `${successText} successfully`),
+          type: warningText ? 'error' : 'success',
         });
       } else {
         setStatusMessage({
@@ -158,7 +162,8 @@ export function AssessmentHistoryView({
 
   // SVG Chart Geometry calculations
   const chartData = useMemo(() => {
-    if (points.length < 2) return null;
+    const chartPoints = activeMetric === 'calories' ? points.filter((point) => point.targetKcal !== null) : points;
+    if (chartPoints.length < 2) return null;
 
     const width = 800;
     const height = 280;
@@ -169,11 +174,11 @@ export function AssessmentHistoryView({
 
     let values: number[] = [];
     if (activeMetric === 'weight') {
-      values = points.map((p) => p.weightKg);
+      values = chartPoints.map((p) => p.weightKg);
     } else if (activeMetric === 'bmi') {
-      values = points.map((p) => p.bmi);
+      values = chartPoints.map((p) => p.bmi);
     } else {
-      values = points.map((p) => p.targetKcal);
+      values = chartPoints.map((p) => p.targetKcal as number);
     }
 
     const minVal = Math.min(...values);
@@ -184,9 +189,9 @@ export function AssessmentHistoryView({
     const yMax = Math.ceil(maxVal + valRange * 0.15);
     const ySpan = yMax - yMin || 1;
 
-    const coords = points.map((pt, i) => {
-      const x = padding.left + (i / (points.length - 1)) * innerW;
-      const val = activeMetric === 'weight' ? pt.weightKg : activeMetric === 'bmi' ? pt.bmi : pt.targetKcal;
+    const coords = chartPoints.map((pt, i) => {
+      const x = padding.left + (i / (chartPoints.length - 1)) * innerW;
+      const val = activeMetric === 'weight' ? pt.weightKg : activeMetric === 'bmi' ? pt.bmi : pt.targetKcal as number;
       const y = padding.top + innerH - ((val - yMin) / ySpan) * innerH;
       return { x, y, val, point: pt };
     });
@@ -249,9 +254,16 @@ export function AssessmentHistoryView({
             </div>
             <p className="text-xs text-slate-500">
               {isAr
-                ? 'تتبع التغير الزمني في الوزن، مؤشر كتلة الجسم (BMI)، والاحتياجات اليومية (يُحفظ محلياً في هذا المتصفح فقط — يُنصح بتصدير نسخة احتياطية JSON دورياً)'
-                : 'Track trajectories in weight, BMI, and caloric requirements over time (stored locally in this browser only — export JSON backups regularly)'}
+                ? 'تتبع التغير الزمني في الوزن، مؤشر كتلة الجسم (BMI)، والاحتياجات اليومية. البيانات محفوظة في هذا المتصفح فقط وغير مشفرة على مستوى التطبيق؛ صدّر نسخة JSON دورياً وتجنب إدخال بيانات تعريفية على جهاز مشترك.'
+                : 'Track weight, BMI, and calorie trends. Data is stored only in this browser and is not application-encrypted; export JSON backups regularly and avoid identifiable records on shared devices.'}
             </p>
+            {!storagePersistent && (
+              <p role="alert" className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-800">
+                {isAr
+                  ? 'تحذير: التخزين الدائم غير متاح حالياً. التغييرات موجودة في ذاكرة الجلسة فقط وقد تضيع عند إعادة تحميل الصفحة أو إغلاقها. صدّر نسخة JSON الآن.'
+                  : 'Warning: Persistent storage is unavailable. Changes are held in session memory and may be lost on reload or close. Export a JSON backup now.'}
+              </p>
+            )}
           </div>
         </div>
 
@@ -267,9 +279,9 @@ export function AssessmentHistoryView({
                 className="bg-transparent font-medium outline-none"
               >
                 <option value="all">{isAr ? 'جميع المرضى' : 'All Patients'}</option>
-                {patientsList.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
+                {patientsList.map((patient) => (
+                  <option key={patient.value} value={patient.value}>
+                    {patient.label}
                   </option>
                 ))}
               </select>
@@ -477,6 +489,7 @@ export function AssessmentHistoryView({
               </div>
 
               {/* 3. Caloric Requirements Card */}
+              {stats.latestTargetKcal !== null && (
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-500">
@@ -488,10 +501,10 @@ export function AssessmentHistoryView({
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
                   <span className="text-2xl font-extrabold text-slate-900">
-                    {stats.latestTargetKcal}
+                    {stats.latestTargetKcal ?? '—'}
                   </span>
                   <span className="text-xs font-semibold text-slate-500">{isAr ? 'سعرة' : 'kcal'}</span>
-                  {stats.caloricDeltaKcal !== 0 && (
+                  {stats.caloricDeltaKcal !== null && stats.caloricDeltaKcal !== 0 && (
                     <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
                       {stats.caloricDeltaKcal > 0 ? `+${stats.caloricDeltaKcal}` : stats.caloricDeltaKcal} {isAr ? 'سعرة' : 'kcal'}
                     </span>
@@ -499,13 +512,14 @@ export function AssessmentHistoryView({
                 </div>
                 <div className="mt-2.5 flex items-center justify-between border-t border-slate-100 pt-2 text-xs text-slate-500">
                   <span>
-                    {isAr ? 'البداية:' : 'Initial:'} {stats.initialTargetKcal} {isAr ? 'سعرة' : 'kcal'}
+                    {isAr ? 'البداية:' : 'Initial:'} {stats.initialTargetKcal ?? '—'} {isAr ? 'سعرة' : 'kcal'}
                   </span>
                   <span className="text-slate-600">
-                    {isAr ? 'TDEE الحالي:' : 'Current TDEE:'} {points[points.length - 1].tdeeKcal}
+                    {isAr ? 'TDEE الحالي:' : 'Current TDEE:'} {points[points.length - 1].tdeeKcal ?? '—'}
                   </span>
                 </div>
               </div>
+              )}
 
               {/* 4. Follow-up Timeline Summary */}
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -836,17 +850,14 @@ export function AssessmentHistoryView({
 
                         {/* Target Calories */}
                         <td className="py-3.5 px-4 whitespace-nowrap">
-                          <span className="font-bold text-emerald-700">{pt.targetKcal}</span>{' '}
-                          <span className="text-[11px] text-slate-500">{isAr ? 'سعرة' : 'kcal'}</span>
-                          <div className="text-[10px] text-slate-400">
-                            {isAr ? 'TDEE:' : 'TDEE:'} {pt.tdeeKcal}
-                          </div>
+                          <span className="font-bold text-emerald-700">{pt.targetKcal ?? (isAr ? 'غير محسوب' : 'Not calculated')}</span>
+                          {pt.targetKcal !== null && <><span className="text-[11px] text-slate-500">{isAr ? 'سعرة' : 'kcal'}</span><div className="text-[10px] text-slate-400">TDEE: {pt.tdeeKcal ?? '—'}</div></>}
                         </td>
 
                         {/* Equation & Macro Split */}
                         <td className="py-3.5 px-4 text-xs whitespace-nowrap">
                           <div className="font-medium text-slate-700 capitalize">
-                            {fullRecord.energy.equationUsed.replace(/_/g, ' ')}
+                            {fullRecord.energy?.equationUsed.replace(/_/g, ' ') ?? (isAr ? 'لا توجد معادلة طاقة' : 'No energy equation')}
                           </div>
                           <div className="text-[11px] text-slate-500">
                             C:{fullRecord.inputs.carbsPercent}% P:{fullRecord.inputs.proteinPercent}% F:{fullRecord.inputs.fatPercent}%
@@ -979,36 +990,46 @@ export function AssessmentHistoryView({
                 <h4 className="font-bold text-slate-900 mb-2 border-b border-slate-100 pb-1">
                   {isAr ? 'الاحتياجات الطاقية وتوزيع المغذيات' : 'Energy & Macronutrient Distribution'}
                 </h4>
+                {inspectRecord.energy && inspectRecord.macronutrients ? (
+                <>
                 <div className="grid grid-cols-3 gap-3 mb-3">
                   <div>
                     <span className="text-slate-400 block">{isAr ? 'معدل الأيض الأساسي (BMR):' : 'BMR / REE:'}</span>
-                    <span className="font-bold text-slate-900">{inspectRecord.energy.bmrKcal} kcal</span>
+                    <span className="font-bold text-slate-900">{(inspectRecord.energy?.bmrKcal ?? '—')} kcal</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block">{isAr ? 'إجمالي الحرق اليومي (TDEE):' : 'TDEE:'}</span>
-                    <span className="font-bold text-slate-900">{inspectRecord.energy.tdeeKcal} kcal</span>
+                    <span className="font-bold text-slate-900">{(inspectRecord.energy?.tdeeKcal ?? '—')} kcal</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block">{isAr ? 'السعرات المستهدفة:' : 'Prescribed Target:'}</span>
-                    <span className="font-bold text-emerald-700 text-sm">{inspectRecord.energy.targetKcal} kcal</span>
+                    <span className="font-bold text-emerald-700 text-sm">{(inspectRecord.energy?.targetKcal ?? '—')} kcal</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-lg text-center font-medium">
                   <div>
                     <span className="text-slate-500 block text-[11px]">{isAr ? 'كربوهيدرات' : 'Carbs'}</span>
-                    <span className="font-bold text-slate-800">{inspectRecord.macronutrients.carbsGrams}g ({inspectRecord.inputs.carbsPercent}%)</span>
+                    <span className="font-bold text-slate-800">{(inspectRecord.macronutrients?.carbsGrams ?? '—')}g ({inspectRecord.inputs.carbsPercent}%)</span>
                   </div>
                   <div>
                     <span className="text-slate-500 block text-[11px]">{isAr ? 'بروتين' : 'Protein'}</span>
-                    <span className="font-bold text-slate-800">{inspectRecord.macronutrients.proteinGrams}g ({inspectRecord.inputs.proteinPercent}%)</span>
-                    <span className="text-[10px] text-slate-400 block">{inspectRecord.macronutrients.proteinPerKgActual} g/kg</span>
+                    <span className="font-bold text-slate-800">{(inspectRecord.macronutrients?.proteinGrams ?? '—')}g ({inspectRecord.inputs.proteinPercent}%)</span>
+                    <span className="text-[10px] text-slate-400 block">{(inspectRecord.macronutrients?.proteinPerKgActual ?? '—')} g/kg</span>
                   </div>
                   <div>
                     <span className="text-slate-500 block text-[11px]">{isAr ? 'دهون' : 'Fat'}</span>
-                    <span className="font-bold text-slate-800">{inspectRecord.macronutrients.fatGrams}g ({inspectRecord.inputs.fatPercent}%)</span>
+                    <span className="font-bold text-slate-800">{(inspectRecord.macronutrients?.fatGrams ?? '—')}g ({inspectRecord.inputs.fatPercent}%)</span>
                   </div>
                 </div>
+                </>
+                ) : (
+                  <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-800">
+                    {isAr
+                      ? 'لم تُحسب احتياجات الطاقة والماكروز لهذا التقييم؛ لم تُستخدم معادلات البالغين مع الأطفال والمراهقين.'
+                      : 'Energy and macronutrient targets were not calculated; adult equations were not applied to this pediatric assessment.'}
+                  </p>
+                )}
               </div>
 
               {/* Notes */}

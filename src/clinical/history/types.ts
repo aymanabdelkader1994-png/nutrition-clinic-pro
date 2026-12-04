@@ -8,6 +8,8 @@ import { BiologicalSex, ActivityLevel, ClinicalStressCondition, EnergyEquationId
 export interface PatientAssessmentRecord {
   id: string;
   patientName: string;
+  /** Stable internal identity; MRN remains optional. */
+  patientId?: string;
   patientIdOrMrn?: string;
   timestamp: string; // ISO 8601 string, e.g. "2026-11-09T13:48:00.000Z"
   visitDate: string; // Formatted YYYY-MM-DD
@@ -53,7 +55,7 @@ export interface PatientAssessmentRecord {
   };
 
   // 3. Computed Energy Requirements
-  energy: {
+  energy?: {
     equationUsed: EnergyEquationId;
     bmrKcal: number;
     tdeeKcal: number;
@@ -62,7 +64,7 @@ export interface PatientAssessmentRecord {
   };
 
   // 4. Computed Macronutrient Targets
-  macronutrients: {
+  macronutrients?: {
     carbsGrams: number;
     proteinGrams: number;
     fatGrams: number;
@@ -80,8 +82,8 @@ export interface ProgressTrendPoint {
   dateLabel: string;
   weightKg: number;
   bmi: number;
-  targetKcal: number;
-  tdeeKcal: number;
+  targetKcal: number | null;
+  tdeeKcal: number | null;
   bodyFatPercent?: number;
   waistCm?: number;
   patientName: string;
@@ -99,8 +101,8 @@ export interface TrendStatistics {
   initialBmi: number;
   latestBmi: number;
   bmiDelta: number;
-  initialTargetKcal: number;
-  latestTargetKcal: number;
-  caloricDeltaKcal: number;
+  initialTargetKcal: number | null;
+  latestTargetKcal: number | null;
+  caloricDeltaKcal: number | null;
   averageWeeklyWeightDeltaKg?: number;
 }

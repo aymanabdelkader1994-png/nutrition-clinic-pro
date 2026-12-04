@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { RecallWorkbench } from '../src/components/recall/RecallWorkbench';
+import { addCalendarDays } from '../src/clinical/calendar';
 
 import {
   getAllFoodItems,
@@ -52,6 +53,45 @@ describe('Phase 3: 24-Hour Dietary Recall Engine Tests', () => {
       assert.throws(() => validateRecallPeriodDays(4), /Recall period must be 1, 2, or 3 days/);
       assert.throws(() => validateRecallPeriodDays(-1), /Recall period must be 1, 2, or 3 days/);
       assert.throws(() => validateRecallPeriodDays(NaN), /Recall period must be 1, 2, or 3 days/);
+      assert.throws(() => createNewRecallSession({ targetDays: 0 as any }), /Recall period must be 1, 2, or 3 days/);
+    });
+
+    it('adds calendar days without DST or timezone drift', () => {
+      const originalTimezone = process.env.TZ;
+      try {
+        for (const timezone of ['UTC', 'America/Los_Angeles', 'Asia/Kolkata', 'Africa/Cairo']) {
+          process.env.TZ = timezone;
+          assert.equal(addCalendarDays('2026-03-08', 1), '2026-03-09');
+          assert.equal(addCalendarDays('2026-11-01', 1), '2026-11-02');
+          assert.equal(addCalendarDays('2026-03-09', -2), '2026-03-07');
+        }
+      } finally {
+        if (originalTimezone === undefined) delete process.env.TZ;
+        else process.env.TZ = originalTimezone;
+      }
+      assert.throws(() => addCalendarDays('2026-02-30', 1), /not valid/);
+    });
+
+    it('creates recall calendar dates consistently across timezones and rejects invalid dates', () => {
+      const originalTimezone = process.env.TZ;
+      try {
+        for (const timezone of ['UTC', 'America/Los_Angeles', 'Asia/Kolkata', 'Africa/Cairo']) {
+          process.env.TZ = timezone;
+          const session = createNewRecallSession({ targetDays: 3, startDate: '2026-03-09' });
+          assert.deepEqual(session.days.map((day) => day.date), ['2026-03-07', '2026-03-08', '2026-03-09']);
+        }
+      } finally {
+        if (originalTimezone === undefined) delete process.env.TZ;
+        else process.env.TZ = originalTimezone;
+      }
+      assert.throws(() => createNewRecallSession({ targetDays: 1, startDate: '2026-02-30' }), /valid calendar date/);
+      assert.throws(() => createNewRecallSession({ targetDays: 1, startDate: '03/09/2026' }), /YYYY-MM-DD/);
+    });
+
+    it('rejects an explicitly selected portion ID that does not belong to the food', () => {
+      const food = getFoodItemById('food_bread_baladi_baked');
+      assert.ok(food);
+      assert.throws(() => resolveRecallEntry({ food, selectedPortionId: 'missing_portion_id', quantity: 1 }), /Portion with ID .* not found/);
     });
 
     it('validates strictly positive, finite numbers for intake quantities', () => {
@@ -1286,6 +1326,27 @@ describe('Phase 3: 24-Hour Dietary Recall Engine Tests', () => {
       assert.equal(mixedSummary.caloriesKcal.observedTotal, 326.8);
     });
   });
+ 
+  it('tracks added and total sugars as optional independent nutrients without degrading core completeness', () => {
+    const bread = getFoodItemById('food_bread_baladi_baked')!;
+    const sourcedFood = {
+      ...bread,
+      id: 'synthetic_recall_sugars',
+      nutrients100g: { ...bread.nutrients100g, totalSugarsG: 10, addedSugarsG: 4 },
+    };
+    const entry = resolveRecallEntry({ food: sourcedFood, quantity: 50, selectedPortionId: 'grams' });
+    const summary = aggregateRecallEntries([entry]);
+    assert.equal(summary.totalSugarsG.completeTotal, 5);
+    assert.equal(summary.addedSugarsG.completeTotal, 2);
+    assert.equal(summary.hasIncompleteNutrients, false);
+
+    const unknownEntry = resolveRecallEntry({ food: bread, quantity: 50, selectedPortionId: 'grams' });
+    const unknownSummary = aggregateRecallEntries([unknownEntry]);
+    assert.equal(unknownSummary.totalSugarsG.observedTotal, null);
+    assert.equal(unknownSummary.addedSugarsG.observedTotal, null);
+    assert.equal(unknownSummary.hasIncompleteNutrients, false);
+  });
+
 });
 
 

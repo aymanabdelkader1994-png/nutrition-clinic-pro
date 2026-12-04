@@ -6,15 +6,46 @@
 import { PatientAssessmentRecord, ProgressTrendPoint, TrendStatistics } from './types';
 
 /**
+ * Parses a YYYY-MM-DD calendar date as a local midday Date for display.
+ * Date-only ISO strings are parsed as UTC by JavaScript and can display as
+ * the previous day in western timezones; constructing local components avoids that.
+ */
+function parseLocalCalendarDate(value: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(year, month - 1, day, 12, 0, 0, 0);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+  return date;
+}
+
+function calendarDayOrdinal(value: string, timestamp: string): number {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (match) {
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day) {
+      return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+    }
+  }
+  const fallback = Date.parse(timestamp);
+  return Number.isFinite(fallback) ? Math.floor(fallback / 86400000) : 0;
+}
+
+/**
  * Sorts assessment records chronologically (oldest to newest).
  */
 export function sortAssessmentsChronologically(
   records: PatientAssessmentRecord[]
 ): PatientAssessmentRecord[] {
   return [...records].sort((a, b) => {
-    const timeA = new Date(a.visitDate || a.timestamp).getTime();
-    const timeB = new Date(b.visitDate || b.timestamp).getTime();
-    return timeA - timeB;
+    const dayA = calendarDayOrdinal(a.visitDate, a.timestamp);
+    const dayB = calendarDayOrdinal(b.visitDate, b.timestamp);
+    return dayA - dayB;
   });
 }
 
@@ -31,6 +62,29 @@ export function getDistinctPatients(records: PatientAssessmentRecord[]): string[
   return Array.from(names);
 }
 
+export interface DistinctPatientOption {
+  value: string;
+  label: string;
+}
+
+/**
+ * Builds stable filter values using MRN when available, with normalized name
+ * as a legacy fallback for records that do not contain an MRN.
+ */
+export function getDistinctPatientOptions(records: PatientAssessmentRecord[]): DistinctPatientOption[] {
+  const options = new Map<string, DistinctPatientOption>();
+  for (const record of records) {
+    const name = record.patientName?.trim();
+    if (!name) continue;
+    const mrn = record.patientIdOrMrn?.trim();
+    const value = record.patientId ? `patient:${record.patientId}` : mrn ? `mrn:${mrn.toLocaleLowerCase()}` : `legacy:${record.id}`;
+    if (!options.has(value)) {
+      options.set(value, { value, label: mrn ? `${name} — ${mrn}` : name });
+    }
+  }
+  return Array.from(options.values());
+}
+
 /**
  * Computes chronological progress points and aggregate delta statistics.
  */
@@ -43,10 +97,24 @@ export function calculateProgressTrends(
 } {
   let filtered = records;
   if (selectedPatient && selectedPatient.trim() && selectedPatient !== 'all') {
-    const target = selectedPatient.trim().toLowerCase();
-    filtered = records.filter(
-      (r) => r.patientName.trim().toLowerCase() === target
-    );
+    const selection = selectedPatient.trim();
+    if (selection.startsWith('patient:')) {
+      const targetId = selection.slice(8);
+      filtered = records.filter((record) => record.patientId === targetId);
+    } else if (selection.startsWith('legacy:')) {
+      const targetRecordId = selection.slice(7);
+      filtered = records.filter((record) => record.id === targetRecordId);
+    } else if (selection.startsWith('mrn:')) {
+      const targetMrn = selection.slice(4).toLocaleLowerCase();
+      filtered = records.filter((r) => (r.patientIdOrMrn ?? '').trim().toLocaleLowerCase() === targetMrn);
+    } else if (selection.startsWith('name:')) {
+      const targetName = selection.slice(5).replace(/\s+/g, ' ').toLocaleLowerCase();
+      filtered = records.filter((r) => r.patientName.trim().replace(/\s+/g, ' ').toLocaleLowerCase() === targetName);
+    } else {
+      // Backward compatibility for callers still passing a plain patient name.
+      const targetName = selection.toLocaleLowerCase();
+      filtered = records.filter((r) => r.patientName.trim().toLocaleLowerCase() === targetName);
+    }
   }
 
   if (filtered.length === 0) {
@@ -56,7 +124,7 @@ export function calculateProgressTrends(
   const sorted = sortAssessmentsChronologically(filtered);
 
   const points: ProgressTrendPoint[] = sorted.map((r) => {
-    const d = new Date(r.visitDate || r.timestamp);
+    const d = parseLocalCalendarDate(r.visitDate) ?? new Date(r.timestamp);
     const dateLabel = !isNaN(d.getTime())
       ? d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
       : r.visitDate;
@@ -68,8 +136,8 @@ export function calculateProgressTrends(
       dateLabel,
       weightKg: r.inputs.weightKg,
       bmi: r.anthropometrics.bmi,
-      targetKcal: r.energy.targetKcal,
-      tdeeKcal: r.energy.tdeeKcal,
+      targetKcal: r.energy?.targetKcal ?? null,
+      tdeeKcal: r.energy?.tdeeKcal ?? null,
       bodyFatPercent: r.inputs.bodyFatPercent,
       waistCm: r.inputs.waistCm,
       patientName: r.patientName,
@@ -79,10 +147,9 @@ export function calculateProgressTrends(
   const first = points[0];
   const latest = points[points.length - 1];
 
-  const firstDate = new Date(first.visitDate || first.timestamp);
-  const latestDate = new Date(latest.visitDate || latest.timestamp);
-  const diffMs = Math.max(0, latestDate.getTime() - firstDate.getTime());
-  const totalDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+  const firstDay = calendarDayOrdinal(first.visitDate, first.timestamp);
+  const latestDay = calendarDayOrdinal(latest.visitDate, latest.timestamp);
+  const totalDays = Math.max(0, latestDay - firstDay);
 
   const weightDeltaKg = Math.round((latest.weightKg - first.weightKg) * 10) / 10;
   const weightChangePercent =
@@ -91,7 +158,10 @@ export function calculateProgressTrends(
       : 0;
 
   const bmiDelta = Math.round((latest.bmi - first.bmi) * 10) / 10;
-  const caloricDeltaKcal = latest.targetKcal - first.targetKcal;
+  const caloriePoints = points.filter((point) => point.targetKcal !== null);
+  const initialTargetKcal = caloriePoints[0]?.targetKcal ?? null;
+  const latestTargetKcal = caloriePoints[caloriePoints.length - 1]?.targetKcal ?? null;
+  const caloricDeltaKcal = initialTargetKcal !== null && latestTargetKcal !== null ? latestTargetKcal - initialTargetKcal : null;
 
   let averageWeeklyWeightDeltaKg: number | undefined;
   if (totalDays >= 7) {
@@ -111,8 +181,8 @@ export function calculateProgressTrends(
     initialBmi: first.bmi,
     latestBmi: latest.bmi,
     bmiDelta,
-    initialTargetKcal: first.targetKcal,
-    latestTargetKcal: latest.targetKcal,
+    initialTargetKcal,
+    latestTargetKcal,
     caloricDeltaKcal,
     averageWeeklyWeightDeltaKg,
   };

@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 
 import {
   calculateBMI,
+  runCompleteAnthropometricAssessment,
   calculateBSA,
   calculateIdealBodyWeight,
   calculateBodyComposition,
@@ -26,6 +27,28 @@ import {
 } from '../src/clinical/index';
 
 describe('1. Anthropometrics & Adult BMI Classification', () => {
+  it('rejects implausible anthropometric inputs before returning any dependent calculations', () => {
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 700, heightCm: 175, ageYears: 35, sex: 'male' }), /Weight must be within the supported clinical range/);
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 70, heightCm: 275, ageYears: 35, sex: 'male' }), /Height must be within the supported clinical range/);
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 70, heightCm: 175, ageYears: 121, sex: 'male' }), /Age must be within the supported clinical range/);
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 70, heightCm: 175, ageYears: 35, sex: 'male', waistCm: 400 }), /Waist circumference/);
+    assert.throws(() => runCompleteAnthropometricAssessment({ weightKg: 70, heightCm: 175, ageYears: 35, sex: 'male', bodyFatPercentage: 90 }), /Body-fat percentage/);
+  });
+
+  it('does not apply adult waist-to-height or waist-to-hip risk cutoffs to pediatric patients', () => {
+    const result = runCompleteAnthropometricAssessment({
+      weightKg: 55,
+      heightCm: 160,
+      ageYears: 14,
+      sex: 'male',
+      waistCm: 90,
+      hipCm: 100,
+    });
+    assert.equal(result.bmiResult.isPediatric, true);
+    assert.equal(result.ibwResult, null, 'Adult IBW/ABW formulas must not run for pediatric patients');
+    assert.deepEqual(result.cardioMetabolicRisk, {});
+  });
+
   it('correctly calculates and classifies normal adult BMI', () => {
     // 70 kg, 175 cm (1.75 m) -> 70 / (1.75^2) = 22.857... -> 22.86
     const res = calculateBMI(70, 175, 30, 'male');
@@ -209,6 +232,27 @@ describe('5. Deterministic Energy Equations (Literature Benchmarks)', () => {
     assert.equal(bmrMidFemale, 1333);
   });
 
+  it('Schofield assigns age 60 and above to the older-adult bracket', () => {
+    assert.equal(calculateSchofield(70, 59.99, 'male'), Math.round(11.472 * 70 + 873.1));
+    assert.equal(calculateSchofield(70, 60, 'male'), Math.round(11.711 * 70 + 587.7));
+    assert.equal(calculateSchofield(60, 59.99, 'female'), Math.round(8.126 * 60 + 845.6));
+    assert.equal(calculateSchofield(60, 60, 'female'), Math.round(9.082 * 60 + 658.5));
+  });
+
+  it('refuses adult energy assessment for patients younger than 19', () => {
+    assert.throws(
+      () => runCompleteEnergyAssessment({
+        actualWeightKg: 55,
+        heightCm: 160,
+        ageYears: 18.99,
+        sex: 'female',
+        activityLevel: 'moderately_active',
+        adjustmentKcal: -500,
+      }),
+      /Adult energy assessment is not applicable below 19 years/
+    );
+  });
+
   it('WHO/FAO/UNU (2004) computes age-tiered energy requirements', () => {
     // Male 25 y (18-30 y), 70 kg: 15.3 * 70 + 679 = 1071 + 679 = 1750 kcal
     const bmrMale = calculateWhoFaoUnu(70, 25, 'male');
@@ -221,6 +265,29 @@ describe('5. Deterministic Energy Equations (Literature Benchmarks)', () => {
 });
 
 describe('6. Total Energy Assessment, Clinical Multipliers & Safety Alerts', () => {
+  it('represents unavailable LBM-dependent equations as null rather than zero', () => {
+    const assessment = runCompleteEnergyAssessment({
+      actualWeightKg: 80,
+      heightCm: 180,
+      ageYears: 30,
+      sex: 'male',
+      activityLevel: 'sedentary',
+    });
+    for (const equationId of ['katch_mcardle', 'cunningham'] as const) {
+      const equation = assessment.calculatedEquations[equationId];
+      assert.equal(equation.isAppropriate, false);
+      assert.equal(equation.bmrKcal, null);
+      assert.equal(equation.tdeeKcal, null);
+      assert.equal(equation.weightUsedKg, null);
+    }
+  });
+
+  it('does not silently substitute Mifflin when the selected energy equation is unavailable', () => {
+    const base = { actualWeightKg: 80, heightCm: 180, ageYears: 30, sex: 'male' as const, activityLevel: 'sedentary' as const };
+    assert.throws(() => runCompleteEnergyAssessment({ ...base, preferredEquation: 'katch_mcardle' }), /requires verified Lean Body Mass/);
+    assert.throws(() => runCompleteEnergyAssessment({ ...base, preferredEquation: 'not_an_equation' as any }), /cannot be calculated/);
+  });
+
   it('applies PAL and Clinical Stress Factor deterministically', () => {
     // Male 80kg, 180cm, 30y -> Mifflin BMR = 1780 kcal
     // Activity: Lightly active (PAL = 1.375)
@@ -325,6 +392,20 @@ describe('7. Deterministic Macronutrient Distribution & Balancing', () => {
 });
 
 describe('8. Input Robustness & NaN/Infinity Guards (Second-Pass Fixes)', () => {
+  it('rejects physiologically implausible core anthropometric ranges', () => {
+    assert.throws(() => calculateBMI(0.5, 175, 30, 'male'), /supported clinical input range/);
+    assert.throws(() => calculateBMI(600, 175, 30, 'male'), /supported clinical input range/);
+    assert.throws(() => calculateBMI(70, 20, 30, 'male'), /supported clinical input range/);
+    assert.throws(() => calculateBMI(70, 260, 30, 'male'), /supported clinical input range/);
+    assert.throws(() => calculateBMI(70, 175, 121, 'male'), /supported clinical input range/);
+  });
+
+  it('rejects implausible waist and hip circumferences instead of reporting false low risk', () => {
+    assert.throws(() => calculateCardioMetabolicRisk('male', 175, 10), /Waist circumference/);
+    assert.throws(() => calculateCardioMetabolicRisk('male', 175, 95, 10), /Hip circumference/);
+    assert.throws(() => calculateCardioMetabolicRisk('male', 175, 301), /Waist circumference/);
+  });
+
   it('rejects NaN, Infinity, negative, and zero values in calculateBMI', () => {
     assert.throws(() => calculateBMI(NaN, 175, 30, 'male'), /valid strictly positive number/);
     assert.throws(() => calculateBMI(70, NaN, 30, 'male'), /valid strictly positive number/);

@@ -90,6 +90,8 @@ export function scaleNutrientProfile(
     proteinG: scaleOptionalNutrient(nutrients100g.proteinG, netWeightG, 2),
     fatG: scaleOptionalNutrient(nutrients100g.fatG, netWeightG, 2),
     fiberG: scaleOptionalNutrient(nutrients100g.fiberG, netWeightG, 2),
+    totalSugarsG: scaleOptionalNutrient(nutrients100g.totalSugarsG, netWeightG, 2),
+    addedSugarsG: scaleOptionalNutrient(nutrients100g.addedSugarsG, netWeightG, 2),
     saturatedFatG: scaleOptionalNutrient(nutrients100g.saturatedFatG, netWeightG, 2),
     transFatG: scaleOptionalNutrient(nutrients100g.transFatG, netWeightG, 2),
     monounsaturatedFatG: scaleOptionalNutrient(nutrients100g.monounsaturatedFatG, netWeightG, 2),
@@ -148,12 +150,15 @@ export function calculatePortionNutrients(
     throw new RangeError(`Portion quantity multiplier must be greater than zero, received: ${quantityMultiplier}`);
   }
 
-  // Find target portion or fallback to default serving or first available portion
+  // An explicitly selected portion ID must resolve exactly. Falling back silently
+  // can scale the wrong serving and produce clinically misleading nutrient totals.
   let portion: FoodPortion | undefined;
-  if (portionId) {
+  if (portionId !== undefined) {
     portion = food.portions.find((p) => p.id === portionId);
-  }
-  if (!portion) {
+    if (!portion) {
+      throw new Error(`Selected portion "${portionId}" is not available for food "${food.nameEn}" (${food.id}).`);
+    }
+  } else {
     portion = food.portions.find((p) => p.isDefaultServing) || food.portions[0];
   }
 
@@ -552,11 +557,16 @@ export function convertExchangesToEstimatedNutrients(
 
   for (const [key, rawCount] of Object.entries(allocations)) {
     const categoryId = key as ExchangeCategoryId;
-    const count = rawCount ?? 0;
-    if (count <= 0) continue;
-
     const ref = system.exchangeValues[categoryId];
-    if (!ref) continue;
+    if (!ref) {
+      throw new RangeError(`Unknown exchange category "${key}" in system "${system.systemId}".`);
+    }
+    if (rawCount === undefined) continue;
+    if (typeof rawCount !== 'number' || !Number.isFinite(rawCount) || rawCount < 0) {
+      throw new RangeError(`Exchange allocation for "${key}" must be a finite non-negative number, received: ${rawCount}`);
+    }
+    const count = rawCount;
+    if (count === 0) continue;
 
     const catKcal = ref.caloriesKcal * count;
     const catCarbs = ref.carbsG * count;
@@ -678,12 +688,14 @@ export function normalizeArabicText(text: string): string {
       .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
       // Normalize Alef variations
       .replace(/[أإآٱ]/g, 'ا')
-      // Normalize Taa Marbuta
+      // Normalize Taa Marbuta and Alef Maksura
       .replace(/ة/g, 'ه')
-      // Normalize Alef Maksura to Yaa
       .replace(/ى/g, 'ي')
-      // Normalize Persian/Urdu kaf/gaf/yeh if any
-      .replace(/ك/g, 'ك')
+      // Normalize Persian Kaf/Yeh variants commonly mixed into Arabic input
+      .replace(/ک/g, 'ك')
+      .replace(/ی/g, 'ي')
+      // Treat punctuation and symbols as word separators
+      .replace(/[\p{P}\p{S}]+/gu, ' ')
       // Normalize extra whitespace
       .replace(/\s+/g, ' ')
       .trim()
@@ -704,6 +716,7 @@ export function normalizeEnglishText(text: string): string {
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
+    .replace(/[\p{P}\p{S}]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
