@@ -512,8 +512,8 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     const analyticalOrReviewedItems = allItems.filter(
       (f) => f.sourceId === 'usda_fdc' || f.sourceId === 'egyptian_nni_2006' || f.sourceId === 'clinic_reviewed'
     );
-    assert.equal(exchangeOnlyItems.length, 291, `Expected 291 exchange_only items after five sourced food-record upgrades, got ${exchangeOnlyItems.length}`);
-    assert.equal(analyticalOrReviewedItems.length, 386, `Expected 386 sourced analytical/reviewed items after six food-record upgrades, got ${analyticalOrReviewedItems.length}`);
+    assert.equal(exchangeOnlyItems.length, 290, `Expected 290 exchange_only items after four source-backed upgrades, got ${exchangeOnlyItems.length}`);
+    assert.equal(analyticalOrReviewedItems.length, 387, `Expected 387 source-backed analytical/reviewed items after four source-backed upgrades, got ${analyticalOrReviewedItems.length}`);
 
     // Verify all 4 macros, availableCarbsG, and micronutrients are strictly null on exchange_only items
     for (const item of exchangeOnlyItems) {
@@ -1460,13 +1460,13 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     assert.equal(mixedComposite.observedTotals.proteinG, scaledChicken.proteinG);
   });
 
-  it('REM-05: sets carbCalculationBasis=unspecified on all 291 exchange_only records while preserving analytical bases and null nutrients', () => {
+  it('REM-05: sets carbCalculationBasis=unspecified on all 290 exchange_only records while preserving analytical bases and null nutrients', () => {
     const all = getAllFoodItems();
     const exchangeOnlyItems = all.filter((f) => f.compositionBasis === 'exchange_only');
     const nonExchangeItems = all.filter((f) => f.compositionBasis !== 'exchange_only');
 
-    assert.equal(exchangeOnlyItems.length, 291, 'Expected exactly 291 exchange_only catalog records');
-    assert.equal(nonExchangeItems.length, 386, 'Expected exactly 386 non-exchange_only catalog records');
+    assert.equal(exchangeOnlyItems.length, 290, 'Expected exactly 290 exchange_only catalog records');
+    assert.equal(nonExchangeItems.length, 387, 'Expected exactly 387 non-exchange_only catalog records');
 
     const coreTrackedKeys: Array<keyof FoodNutrientProfile100g> = [
       'caloriesKcal',
