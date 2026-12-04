@@ -4851,8 +4851,12 @@
         "en": "Raw Chicken Liver"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "تين مجفف"
+        ],
+        "en": [
+          "raw chicken liver"
+        ]
       },
       "searchTerms": [
         "meats",
@@ -4870,47 +4874,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 122,
+        "carbsG": 2.5,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 17.6,
+        "fatG": 4.6,
+        "fiberG": 0,
+        "totalSugarsG": null,
+        "addedSugarsG": null,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 45,
+        "potassiumMg": 166,
+        "calciumMg": 20,
+        "ironMg": 10.5,
+        "waterG": 73,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
+          "cholesterolMg"
         ]
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Chicken liver",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006",
+        "locator": "MOHP Applied Nutrition course PDF, printed p. 59, NNI 2006 food composition table",
+        "rationale": "Direct match to the NNI table row 'Chicken liver'; source table notes foods are raw unless explicitly cooked before analysis, matching this raw food record. Carbohydrate definition is not sufficiently explicit to derive available carbohydrate."
       }
     },
     "portions": [
