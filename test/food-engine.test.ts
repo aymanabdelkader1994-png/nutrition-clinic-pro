@@ -1536,8 +1536,18 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     const usdaLentils = getFoodItemById('food_lentils_brown_cooked')!;
     assert.equal(usdaLentils.nutrients100g.carbCalculationBasis, 'total_by_difference');
     const nniItems = all.filter((f) => f.sourceId === 'egyptian_nni_2006');
-    assert.equal(nniItems.length, 8);
-    assert.ok(nniItems.every((f) => f.nutrients100g.carbCalculationBasis === 'total_by_difference'));
+    assert.equal(nniItems.length, 10);
+    const nniUnspecifiedCarbohydrateItems = nniItems.filter(
+      (food) => food.nutrients100g.carbCalculationBasis === 'unspecified'
+    );
+    assert.deepEqual(
+      nniUnspecifiedCarbohydrateItems.map((food) => food.id).sort(),
+      ['food_fruit_rp_rp_fr_031', 'food_meat_rp_mt_047'].sort()
+    );
+    assert.ok(
+      nniItems.filter((food) => !nniUnspecifiedCarbohydrateItems.includes(food))
+        .every((food) => food.nutrients100g.carbCalculationBasis === 'total_by_difference')
+    );
     const powderedSugar = getFoodItemById('food_starch_rp_rp_st_128')!;
     assert.equal(powderedSugar.compositionBasis, 'clinic_estimated');
     assert.equal(powderedSugar.nutrients100g.carbCalculationBasis, 'total_by_difference');
