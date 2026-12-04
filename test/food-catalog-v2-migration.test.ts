@@ -101,3 +101,22 @@ test('curated Egyptian aliases are passed into the existing bilingual search eng
   const molokhiaResults = searchFoodItems(ALL_EXPANDED_FOOD_ITEMS, 'ملوخية');
   assert.ok(molokhiaResults.some((food) => food.id === 'food_veg_rp_rp_vg_001'));
 });
+
+
+test('raw chickpea composition is an exact USDA SR Legacy record with traceable household weight', () => {
+  const chickpeas = FOOD_CATALOG_V2.find((food) => food.identity.id === 'food_legume_rp_leg_008');
+  assert.ok(chickpeas);
+  assert.equal(chickpeas.composition.evidenceKind, 'analytical_table');
+  assert.equal(chickpeas.composition.provenance.datasetId, 'usda_fdc');
+  assert.equal(chickpeas.composition.provenance.sourceRecordId, '173756');
+  assert.equal(chickpeas.composition.nutrients.caloriesKcal, 378);
+  assert.equal(chickpeas.composition.nutrients.proteinG, 20.47);
+  assert.equal(chickpeas.composition.nutrients.carbsG, 62.95);
+  assert.equal(chickpeas.composition.nutrients.fiberG, 12.2);
+  assert.equal(chickpeas.composition.nutrients.availableCarbsG, null);
+  assert.equal(chickpeas.composition.nutrients.carbCalculationBasis, 'total_by_difference');
+  const cup = chickpeas.portions.find((portion) => portion.household.id === 'portion_raw_chickpeas_1_cup_usda');
+  assert.ok(cup);
+  assert.equal(cup.household.gramWeight, 200);
+  assert.equal(cup.exchange?.evidenceStatus, 'clinical_linear_scaling');
+});
