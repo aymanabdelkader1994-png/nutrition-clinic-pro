@@ -397,13 +397,20 @@
         "en": "Cooked Chickpeas (Garbanzo)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "حمص"
+        ],
+        "en": [
+          "cooked chickpeas"
+        ]
       },
       "searchTerms": [
         "legumes",
         "plant_protein_legumes",
-        "cooked"
+        "cooked",
+        "chickpeas",
+        "حمص",
+        "حمص مطبوخ"
       ],
       "groupId": "legumes",
       "primaryExchangeCategoryId": "plant_protein_legumes",
