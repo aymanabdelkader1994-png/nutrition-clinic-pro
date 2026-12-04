@@ -869,8 +869,8 @@ export default function App() {
                   </h3>
                   <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-slate-500">
                     {isAr
-                      ? 'يتطلب محرك الحسابات السريرية إدخال العمر والطول والوزن بشكل صحيح وموجب لبدء التحليل وحساب مؤشر كتلة الجسم وتوزيع الطاقة.'
-                      : 'The clinical calculation engine requires valid positive numbers for Age, Height, and Weight to generate anthropometric assessment and caloric targets.'}
+                      ? 'يتطلب محرك الحسابات السريرية تحديد الجنس وإدخال العمر والطول والوزن بشكل صحيح وموجب لبدء التحليل وحساب مؤشر كتلة الجسم وتوزيع الطاقة.'
+                      : 'The clinical calculation engine requires Biological Sex plus valid positive Age, Height, and Weight to generate anthropometric assessment and caloric targets.'}
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs">
                     {parsedAge === null && (
