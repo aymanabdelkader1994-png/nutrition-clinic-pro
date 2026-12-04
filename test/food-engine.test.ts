@@ -1466,7 +1466,7 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     const nonExchangeItems = all.filter((f) => f.compositionBasis !== 'exchange_only');
 
     assert.equal(exchangeOnlyItems.length, 294, 'Expected exactly 294 exchange_only catalog records');
-    assert.equal(nonExchangeItems.length, 382, 'Expected exactly 382 non-exchange_only catalog records');
+    assert.equal(nonExchangeItems.length, 383, 'Expected exactly 383 non-exchange_only catalog records');
 
     const coreTrackedKeys: Array<keyof FoodNutrientProfile100g> = [
       'caloriesKcal',
