@@ -71,23 +71,23 @@ export default function App() {
   const [loadedNotification, setLoadedNotification] = useState<string | null>(null);
 
   // Patient Input State
-  const [sex, setSex] = useState<BiologicalSex>('male');
-  const [age, setAge] = useState<number | ''>(35);
-  const [heightCm, setHeightCm] = useState<number | ''>(175);
-  const [weightKg, setWeightKg] = useState<number | ''>(92);
-  const [waistCm, setWaistCm] = useState<number | ''>(96);
-  const [hipCm, setHipCm] = useState<number | ''>(102);
-  const [bodyFatPercent, setBodyFatPercent] = useState<number | ''>(24);
-  const [hasBodyFat, setHasBodyFat] = useState<boolean>(true);
+  const [sex, setSex] = useState<BiologicalSex | ''>('');
+  const [age, setAge] = useState<number | ''>('');
+  const [heightCm, setHeightCm] = useState<number | ''>('');
+  const [weightKg, setWeightKg] = useState<number | ''>('');
+  const [waistCm, setWaistCm] = useState<number | ''>('');
+  const [hipCm, setHipCm] = useState<number | ''>('');
+  const [bodyFatPercent, setBodyFatPercent] = useState<number | ''>('');
+  const [hasBodyFat, setHasBodyFat] = useState<boolean>(false);
 
   // Energy & Clinical Parameters
-  const [activityLevel, setActivityLevel] = useState<ActivityLevel>('lightly_active');
+  const [activityLevel, setActivityLevel] = useState<ActivityLevel>('sedentary');
   const [stressCondition, setStressCondition] = useState<ClinicalStressCondition>('normal');
-  const [adjustmentKcal, setAdjustmentKcal] = useState<number>(-500);
+  const [adjustmentKcal, setAdjustmentKcal] = useState<number>(0);
   const [selectedEquation, setSelectedEquation] = useState<EnergyEquationId>('mifflin_st_jeor');
 
   // Macronutrient State
-  const [selectedDietPreset, setSelectedDietPreset] = useState<DietaryApproachPresetId | 'custom'>('high_protein_weight_loss');
+  const [selectedDietPreset, setSelectedDietPreset] = useState<DietaryApproachPresetId | 'custom'>('balanced_clinical');
   const [carbsPercent, setCarbsPercent] = useState<number>(35);
   const [proteinPercent, setProteinPercent] = useState<number>(35);
   const [fatPercent, setFatPercent] = useState<number>(30);
@@ -131,11 +131,11 @@ export default function App() {
   const isBodyFatInvalid = hasBodyFat && bodyFatPercent !== '' && (rawBodyFat === null || rawBodyFat < 2 || rawBodyFat > 75);
   const validatedBodyFat = hasBodyFat && !isBodyFatInvalid && rawBodyFat !== null ? rawBodyFat : undefined;
 
-  const isMissingCoreData = parsedAge === null || parsedHeight === null || parsedWeight === null;
+  const isMissingCoreData = sex === '' || parsedAge === null || parsedHeight === null || parsedWeight === null;
 
   // 1. Run Deterministic Anthropometric Assessment
   const { anthropometrics, anthropometricError } = useMemo(() => {
-    if (isMissingCoreData) {
+    if (isMissingCoreData || sex === '') {
       return { anthropometrics: null, anthropometricError: null };
     }
     try {
@@ -159,7 +159,7 @@ export default function App() {
 
   // 2. Run Deterministic Energy Assessment
   const { energy, energyError } = useMemo(() => {
-    if (!anthropometrics || isMissingCoreData) return { energy: null, energyError: null };
+    if (!anthropometrics || isMissingCoreData || sex === '') return { energy: null, energyError: null };
 
     // Clinical Safety Gate: Ensure pediatric patients (< 19y) NEVER receive adult obesity classification or ABW
     const isPediatric = anthropometrics.bmiResult.isPediatric;
@@ -195,7 +195,7 @@ export default function App() {
 
   // 3. Run Deterministic Macronutrient Target Calculation
   const { macronutrients, macronutrientError } = useMemo(() => {
-    if (!energy || isMissingCoreData) return { macronutrients: null, macronutrientError: null };
+    if (!energy || isMissingCoreData || sex === '') return { macronutrients: null, macronutrientError: null };
     try {
       const res = calculateMacronutrientTargets({
         targetCalories: energy.targetKcal,
@@ -274,7 +274,7 @@ export default function App() {
 
   // Save current assessment to LocalStorage
   const handleConfirmSaveAssessment = () => {
-    if (!anthropometrics || isMissingCoreData) return;
+    if (!anthropometrics || isMissingCoreData || sex === '') return;
     const isPediatric = anthropometrics.bmiResult.isPediatric;
     if (!isPediatric && (!energy || !macronutrients)) return;
 
