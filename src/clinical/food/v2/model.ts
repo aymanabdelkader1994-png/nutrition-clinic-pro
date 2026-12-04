@@ -56,6 +56,8 @@ export interface FoodIdentityV2 {
   aliases: { ar: string[]; en: string[] };
   searchTerms: string[];
   groupId: string;
+  primaryExchangeCategoryId: ExchangeCategoryId;
+  internalCode?: string;
   scientificName?: string;
   preparationState: PreparationState;
   ediblePart?: string;
@@ -196,5 +198,62 @@ export function adaptLegacyFoodRecord(record: FoodItemRecord): FoodCatalogRecord
       ? { notes: { ar: record.notesAr, en: record.notesEn } }
       : {}),
     isCustom: record.isCustom,
+  };
+}
+
+
+/**
+ * Compatibility adapter for legacy clinical calculators and workspaces.
+ * This adapter is intentionally loss-preserving for all fields represented in
+ * V2. Missing exchange mappings are represented as zero-count mappings only
+ * at this legacy boundary; they never affect analytical nutrient values.
+ */
+export function adaptV2FoodRecordToLegacy(record: FoodCatalogRecordV2): FoodItemRecord {
+  const compositionBasis: CompositionBasis | undefined =
+    record.composition.evidenceKind === 'user_custom'
+      || record.composition.evidenceKind === 'legacy_unclassified'
+      ? undefined
+      : record.composition.evidenceKind;
+
+  return {
+    id: record.identity.id,
+    ...(record.identity.internalCode ? { code: record.identity.internalCode } : {}),
+    sourceId: record.composition.provenance.datasetId,
+    sourceRecordId: record.composition.provenance.sourceRecordId,
+    dataSourceId: record.composition.provenance.datasetId,
+    nameEn: record.identity.canonicalName.en,
+    nameAr: record.identity.canonicalName.ar,
+    ...(record.identity.scientificName ? { scientificName: record.identity.scientificName } : {}),
+    foodGroupId: record.identity.groupId,
+    primaryExchangeCategoryId: record.identity.primaryExchangeCategoryId,
+    preparationState: record.identity.preparationState,
+    verificationStatus: record.composition.verificationStatus,
+    ...(compositionBasis ? { compositionBasis } : {}),
+    isCustom: record.isCustom,
+    nutrients100g: {
+      ...record.composition.nutrients,
+      missingNutrientKeys: [...record.composition.nutrients.missingNutrientKeys],
+    },
+    portions: record.portions.map(({ household, exchange }) => ({
+      id: household.id,
+      portionNameEn: household.name.en,
+      portionNameAr: household.name.ar,
+      householdMeasureEn: household.measure.en,
+      householdMeasureAr: household.measure.ar,
+      gramWeight: household.gramWeight,
+      exchangeCategory: exchange?.categoryId ?? record.identity.primaryExchangeCategoryId,
+      exchangeEquivalentFactor: exchange?.equivalentFactor ?? 0,
+      ...(exchange?.breakdown ? { exchangeBreakdown: { ...exchange.breakdown } } : {}),
+      ...(exchange?.evidenceStatus ? { exchangeEvidenceStatus: exchange.evidenceStatus } : {}),
+      ...(exchange?.isUnclassified !== undefined ? { isUnclassifiedExchange: exchange.isUnclassified } : {}),
+      ...(exchange?.notice?.ar ? { unclassifiedExchangeNoticeAr: exchange.notice.ar } : {}),
+      ...(exchange?.notice?.en ? { unclassifiedExchangeNoticeEn: exchange.notice.en } : {}),
+      ...(household.notes?.ar ? { notesAr: household.notes.ar } : {}),
+      ...(household.notes?.en ? { notesEn: household.notes.en } : {}),
+      isDefaultServing: household.isDefault,
+    })),
+    tags: [...record.identity.searchTerms],
+    ...(record.notes?.ar ? { notesAr: record.notes.ar } : {}),
+    ...(record.notes?.en ? { notesEn: record.notes.en } : {}),
   };
 }
