@@ -655,7 +655,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 78,
           "isDefault": true
@@ -668,7 +668,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11091). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 78 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11091). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 78g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11091). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 78g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -749,7 +749,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 78,
           "isDefault": true
@@ -762,7 +762,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 78 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 78g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 78g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -907,7 +907,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 90,
           "isDefault": true
@@ -920,7 +920,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11458). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 90 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11458). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 90g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11458). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 90g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -986,7 +986,7 @@
           },
           "measure": {
             "ar": "نصف كوب شرائح",
-            "en": "0.5 cup sliced"
+            "en": "1/2 cup sliced"
           },
           "gramWeight": 52,
           "isDefault": true
@@ -999,7 +999,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11124). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 52 جم (نصف كوب شرائح).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11124). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 52g (0.5 cup sliced)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11124). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 52g (1/2 cup sliced)."
     },
     "isCustom": false
   },
@@ -1065,7 +1065,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 78,
           "isDefault": true
@@ -1078,7 +1078,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11125). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 78 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11125). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 78g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11125). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 78g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -1238,7 +1238,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 77,
           "isDefault": true
@@ -1251,7 +1251,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 77 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 77g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 77g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -1411,7 +1411,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 105,
           "isDefault": true
@@ -1424,7 +1424,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 105g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 105g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -1490,7 +1490,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 90,
           "isDefault": true
@@ -1503,7 +1503,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11478). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 90 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11478). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 90g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11478). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 90g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -1648,7 +1648,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 62,
           "isDefault": true
@@ -1661,7 +1661,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11136). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 62 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11136). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 62g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11136). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 62g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -1742,7 +1742,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 78,
           "isDefault": true
@@ -1755,7 +1755,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 78 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 78g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 78g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -1915,7 +1915,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 61,
           "isDefault": true
@@ -1928,7 +1928,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 61 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 61g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 61g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2073,7 +2073,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 63,
           "isDefault": true
@@ -2086,7 +2086,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11053). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 63 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11053). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 63g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11053). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 63g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -2231,7 +2231,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 75,
           "isDefault": true
@@ -2244,7 +2244,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11110). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 75 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11110). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 75g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11110). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 75g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -2419,7 +2419,7 @@
           },
           "measure": {
             "ar": "نصف كوب لب",
-            "en": "0.5 cup pulp"
+            "en": "1/2 cup pulp"
           },
           "gramWeight": 88,
           "isDefault": true
@@ -2432,7 +2432,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 88 جم (نصف كوب لب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 88g (0.5 cup pulp). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 88g (1/2 cup pulp). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2513,7 +2513,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 93,
           "isDefault": true
@@ -2526,7 +2526,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 93 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 93g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 93g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2607,7 +2607,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 105,
           "isDefault": true
@@ -2620,7 +2620,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 105g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 105g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2938,7 +2938,7 @@
           },
           "measure": {
             "ar": "نصف كوب شرائح",
-            "en": "0.5 cup sliced"
+            "en": "1/2 cup sliced"
           },
           "gramWeight": 85,
           "isDefault": true
@@ -2951,7 +2951,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11081). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 85 جم (نصف كوب شرائح).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11081). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 85g (0.5 cup sliced)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11081). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 85g (1/2 cup sliced)."
     },
     "isCustom": false
   },
@@ -3175,7 +3175,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 59,
           "isDefault": true
@@ -3188,7 +3188,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11234). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 59 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11234). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 59g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11234). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 59g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -3412,7 +3412,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 80,
           "isDefault": true
@@ -3425,7 +3425,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11279). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 80 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11279). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 80g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11279). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 80g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -3664,7 +3664,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 41,
           "isDefault": true
@@ -3677,7 +3677,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 41 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 41g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 41g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -3837,7 +3837,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 85,
           "isDefault": true
@@ -3850,7 +3850,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 85 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 85g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 85g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -3995,7 +3995,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 52,
           "isDefault": true
@@ -4008,7 +4008,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11247). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 52 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11247). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 52g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11247). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 52g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -4168,7 +4168,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 96,
           "isDefault": true
@@ -4181,7 +4181,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 96 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 96g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 96g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -4326,7 +4326,7 @@
           },
           "measure": {
             "ar": "نصف كوب قلوب",
-            "en": "0.5 cup hearts"
+            "en": "1/2 cup hearts"
           },
           "gramWeight": 84,
           "isDefault": true
@@ -4339,7 +4339,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11008). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 84 جم (نصف كوب قلوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11008). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 84g (0.5 cup hearts)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11008). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 84g (1/2 cup hearts)."
     },
     "isCustom": false
   },
@@ -4563,7 +4563,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 78,
           "isDefault": true
@@ -4576,7 +4576,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11099). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 78 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11099). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 78g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11099). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 78g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -4894,7 +4894,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 66,
           "isDefault": true
@@ -4907,7 +4907,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11028). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 66 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11028). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 66g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11028). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 66g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -4973,7 +4973,7 @@
           },
           "measure": {
             "ar": "نصف كوب شرائح",
-            "en": "0.5 cup sliced"
+            "en": "1/2 cup sliced"
           },
           "gramWeight": 70,
           "isDefault": true
@@ -4986,7 +4986,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11590). وزن بديل الخضروات من RegimePlan 2026 (ص 5): 70 جم (نصف كوب شرائح).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11590). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 70g (0.5 cup sliced)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11590). RegimePlan Food Exchange Lists (2026, p. 5) vegetable exchange portion: 70g (1/2 cup sliced)."
     },
     "isCustom": false
   },
@@ -5556,7 +5556,7 @@
           },
           "measure": {
             "ar": "نصف كوب مفروم",
-            "en": "0.5 cup chopped"
+            "en": "1/2 cup chopped"
           },
           "gramWeight": 68,
           "isDefault": true
@@ -5569,7 +5569,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11291). وزن بديل الخضروات من RegimePlan 2026 (ص 6): 68 جم (نصف كوب مفروم).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11291). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 68g (0.5 cup chopped)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11291). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 68g (1/2 cup chopped)."
     },
     "isCustom": false
   },
@@ -5887,7 +5887,7 @@
           },
           "measure": {
             "ar": "نصف كوب شرائح",
-            "en": "0.5 cup sliced"
+            "en": "1/2 cup sliced"
           },
           "gramWeight": 75,
           "isDefault": true
@@ -5900,7 +5900,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11977). وزن بديل الخضروات من RegimePlan 2026 (ص 6): 75 جم (نصف كوب شرائح).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11977). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 75g (0.5 cup sliced)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11977). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 75g (1/2 cup sliced)."
     },
     "isCustom": false
   },
@@ -5981,7 +5981,7 @@
           },
           "measure": {
             "ar": "نصف كوب مفروم",
-            "en": "0.5 cup chopped"
+            "en": "1/2 cup chopped"
           },
           "gramWeight": 57,
           "isDefault": true
@@ -5994,7 +5994,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 57 جم (نصف كوب مفروم). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 57g (0.5 cup chopped). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 57g (1/2 cup chopped). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -6169,7 +6169,7 @@
           },
           "measure": {
             "ar": "نصف كوب مفروم",
-            "en": "0.5 cup minced"
+            "en": "1/2 cup minced"
           },
           "gramWeight": 57,
           "isDefault": true
@@ -6182,7 +6182,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 57 جم (نصف كوب مفروم). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 57g (0.5 cup minced). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 57g (1/2 cup minced). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -6263,7 +6263,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 105,
           "isDefault": true
@@ -6276,7 +6276,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 105g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 105g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -6624,7 +6624,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 120,
           "isDefault": true
@@ -6637,7 +6637,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11531). وزن بديل الخضروات من RegimePlan 2026 (ص 6): 120 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11531). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 120g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11531). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 120g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -6703,7 +6703,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 120,
           "isDefault": true
@@ -6716,7 +6716,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11547). وزن بديل الخضروات من RegimePlan 2026 (ص 6): 120 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11547). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 120g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11547). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 120g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -6797,7 +6797,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 120,
           "isDefault": true
@@ -6810,7 +6810,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 120 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 120g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 120g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -7489,7 +7489,7 @@
           },
           "measure": {
             "ar": "نصف كوب شرائح",
-            "en": "0.5 cup slices"
+            "en": "1/2 cup slices"
           },
           "gramWeight": 125,
           "isDefault": true
@@ -7502,7 +7502,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 125 جم (نصف كوب شرائح). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 125g (0.5 cup slices). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard vegetable exchange portion: 125g (1/2 cup slices). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -7662,7 +7662,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 125,
           "isDefault": true
@@ -7675,7 +7675,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11549). وزن بديل الخضروات من RegimePlan 2026 (ص 6): 125 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11549). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 125g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11549). RegimePlan Food Exchange Lists (2026, p. 6) vegetable exchange portion: 125g (1/2 cup)."
     },
     "isCustom": false
   }
