@@ -581,6 +581,12 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     const oatSearch = searchFoodItems(allItems, 'شوفان');
     assert.ok(oatSearch.length >= 1, 'Should find oat items in Arabic');
 
+    const boiledMeatWithDescriptorSearch = searchFoodItems(allItems, 'لحم مسلوق عادي');
+    assert.ok(
+      boiledMeatWithDescriptorSearch.some((food) => food.id === 'food_meat_rp_mt_145'),
+      'Common plain-food descriptors should not prevent a valid multi-word Arabic match'
+    );
+
     const boiledMeatSearch = searchFoodItems(allItems, 'لحم مسلوق');
     assert.ok(
       boiledMeatSearch.some((food) => food.id === 'food_meat_rp_mt_145'),
