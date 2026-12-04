@@ -4,7 +4,7 @@
  * Covers:
  * - Task A: Staged isolation, validation failures, and transactional rollback (9 failure modes)
  * - Task B: Deterministic semantic Arabic-to-English meat/seafood translation + negative guards + 200-item catalog check
- * - Task C: Provenance attribution, exchange-vs-analytical separation, and sentinel accuracy across all 676 records
+ * - Task C: Provenance attribution, exchange-vs-analytical separation, and sentinel accuracy across all 677 records
  * - Task D: Dual-run isolated reproducibility SHA-256 verification (0 byte differences)
  */
 
@@ -552,9 +552,9 @@ describe('Task B: Deterministic Semantic Meat/Seafood Translation Engine', () =>
     }
   });
 
-  it('verifies all 200 generated meat records in meats.ts have clean non-placeholder semantic names', () => {
+  it('verifies all 201 generated meat records in meats.ts have clean non-placeholder semantic names', () => {
     const meats = getAllFoodItems().filter((f) => f.foodGroupId === 'meats');
-    assert.equal(meats.length, 200, 'Expected 200 meat/seafood/cheese substitute records');
+    assert.equal(meats.length, 201, 'Expected 201 meat/seafood/cheese substitute records');
 
     const byCode = new Map(meats.map((m) => [m.code, m]));
     assert.equal(byCode.get('RP-MT-029')?.nameEn, 'Baked Lean Beef');
@@ -579,9 +579,9 @@ describe('Task B: Deterministic Semantic Meat/Seafood Translation Engine', () =>
 });
 
 describe('Task C & D: Catalog Provenance Counts & Isolated Dual-Run Reproducibility', () => {
-  it('confirms exact 676-record provenance breakdown and analytical/exchange invariants', () => {
+  it('confirms exact 677-record provenance breakdown and analytical/exchange invariants', () => {
     const all = getAllFoodItems();
-    assert.equal(all.length, 676);
+    assert.equal(all.length, 677);
 
     const bySource: Record<string, number> = {};
     const byVerification: Record<string, number> = {};
@@ -600,21 +600,21 @@ describe('Task C & D: Catalog Provenance Counts & Isolated Dual-Run Reproducibil
     }
 
     assert.deepEqual(bySource, {
-      usda_fdc: 357,
+      usda_fdc: 360,
       egyptian_nni_2006: 8,
       clinic_reviewed: 15,
-      regimeplan_2026: 260,
+      regimeplan_2026: 258,
       egyptian_exchange_guide_2026: 36,
     });
     assert.deepEqual(byVerification, {
-      verified_standard: 365,
-      clinic_reviewed: 308,
+      verified_standard: 367,
+      clinic_reviewed: 307,
       recipe_based: 3,
     });
     assert.deepEqual(byBasis, {
-      analytical_table: 365,
-      exchange_only: 296,
-      clinic_estimated: 12,
+      analytical_table: 367,
+      exchange_only: 294,
+      clinic_estimated: 13,
       recipe_based: 3,
     });
 

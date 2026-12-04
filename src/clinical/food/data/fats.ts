@@ -5233,6 +5233,17 @@ export const FAT_FOOD_ITEMS: FoodItemRecord[] = [
         "exchangeCategory": "fat",
         "exchangeEquivalentFactor": 1,
         "isDefaultServing": true
+      },
+      {
+        "id": "portion_peanut_single_kernel",
+        "portionNameEn": "1 Peanut Kernel (~1g)",
+        "portionNameAr": "حبة فول سوداني واحدة (~1 جم)",
+        "householdMeasureEn": "1 kernel",
+        "householdMeasureAr": "حبة واحدة",
+        "gramWeight": 1,
+        "exchangeCategory": "fat",
+        "exchangeEquivalentFactor": 0.1,
+        "isDefaultServing": false
       }
     ],
     "tags": [
