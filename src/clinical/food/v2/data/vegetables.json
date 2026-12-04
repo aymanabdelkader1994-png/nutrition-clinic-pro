@@ -277,8 +277,15 @@
         "en": "Fresh Molokhia Greens (Jute Mallow)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "ملوخية",
+          "ملوخية خضراء",
+          "ورق ملوخية"
+        ],
+        "en": [
+          "fresh molokhia",
+          "jute mallow leaves"
+        ]
       },
       "searchTerms": [
         "vegetables",
