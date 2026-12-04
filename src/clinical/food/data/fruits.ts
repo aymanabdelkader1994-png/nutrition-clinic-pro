@@ -28,6 +28,8 @@ export const FRUIT_FOOD_ITEMS: FoodItemRecord[] = [
       "proteinG": 0.26,
       "fatG": 0.17,
       "fiberG": 2.4,
+      // USDA SR Legacy NDB 09003, Sugars, total (per 100 g edible portion).
+      "totalSugarsG": 10.39,
       "saturatedFatG": 0.03,
       "transFatG": 0,
       "monounsaturatedFatG": 0.01,
@@ -98,6 +100,8 @@ export const FRUIT_FOOD_ITEMS: FoodItemRecord[] = [
       "proteinG": 1.09,
       "fatG": 0.33,
       "fiberG": 2.6,
+      // USDA SR Legacy NDB 09040, Sugars, total (per 100 g edible portion).
+      "totalSugarsG": 12.23,
       "saturatedFatG": 0.11,
       "transFatG": 0,
       "monounsaturatedFatG": 0.03,
