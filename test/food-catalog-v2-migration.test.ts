@@ -88,3 +88,16 @@ test('NNI 2006 direct-match imports retain source locators and unknown carbohydr
   assert.equal(rawChickenLiver.composition.provenance.sourceFoodDescription, 'Chicken liver');
   assert.match(rawChickenLiver.composition.provenance.locator ?? '', /p\. 59/);
 });
+
+
+test('curated Egyptian aliases are passed into the existing bilingual search engine', async () => {
+  const { searchFoodItems } = await import('../src/clinical/food/scaling-engine');
+  const baladiResults = searchFoodItems(ALL_EXPANDED_FOOD_ITEMS, 'عيش بلدي');
+  assert.ok(baladiResults.some((food) => food.id === 'food_bread_baladi_baked'));
+
+  const fulResults = searchFoodItems(ALL_EXPANDED_FOOD_ITEMS, 'فول مدمس');
+  assert.ok(fulResults.some((food) => food.id === 'food_ful_medames_cooked_plain'));
+
+  const molokhiaResults = searchFoodItems(ALL_EXPANDED_FOOD_ITEMS, 'ملوخية');
+  assert.ok(molokhiaResults.some((food) => food.id === 'food_veg_rp_rp_vg_001'));
+});
