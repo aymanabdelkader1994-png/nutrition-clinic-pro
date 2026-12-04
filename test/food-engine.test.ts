@@ -545,6 +545,25 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
 
     const oatSearch = searchFoodItems(allItems, 'شوفان');
     assert.ok(oatSearch.length >= 1, 'Should find oat items in Arabic');
+
+    const boiledMeatSearch = searchFoodItems(allItems, 'لحم مسلوق');
+    assert.ok(
+      boiledMeatSearch.some((food) => food.id === 'food_meat_rp_mt_145'),
+      'Multi-word Arabic search should find boiled lamb even when extra descriptor words occur in the food name'
+    );
+
+    const orzoSearch = searchFoodItems(allItems, 'لسان عصفور');
+    assert.ok(
+      orzoSearch.some((food) => food.id === 'food_starch_rp_rp_st_053'),
+      'Multi-word Arabic search should find orzo by its familiar Egyptian name'
+    );
+
+    const peanuts = getFoodItemById('food_fat_rp_ft_081')!;
+    const singleKernel = peanuts.portions.find((portion) => portion.id === 'portion_peanut_single_kernel');
+    assert.ok(singleKernel, 'Roasted peanuts should offer a single-kernel household portion');
+    assert.equal(singleKernel?.gramWeight, 1);
+    assert.equal(singleKernel?.householdMeasureAr, 'حبة واحدة');
+    assert.equal(singleKernel?.exchangeEquivalentFactor, 0.1);
   });
 });
 
