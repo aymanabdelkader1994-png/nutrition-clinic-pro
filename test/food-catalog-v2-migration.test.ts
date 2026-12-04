@@ -29,6 +29,9 @@ test('V2 catalog validation reports no unknown source, duplicate identity, or in
     'INVALID_PORTION_WEIGHT',
     'INVALID_COMPOSITION_BASIS',
     'EXCHANGE_ONLY_HAS_ANALYTICAL_VALUE',
+    'HIDDEN_RECORD_REQUIRES_CANONICAL',
+    'INVALID_CANONICAL_REFERENCE',
+    'SELF_CANONICAL_REFERENCE',
   ]);
   const blockingIssues = FOOD_CATALOG_V2_VALIDATION_ISSUES.filter((issue) => blockingCodes.has(issue.code));
   assert.deepEqual(blockingIssues, []);
@@ -139,4 +142,26 @@ test('raw brown lentils use a clearly labelled generic USDA proxy, never a false
   assert.ok(cup);
   assert.equal(cup.household.gramWeight, 192);
   assert.equal(cup.exchange?.equivalentFactor, 6);
+});
+
+
+test('duplicate legacy food IDs stay resolvable but do not appear as duplicate search results', async () => {
+  const { searchFoodItems } = await import('../src/clinical/food/scaling-engine');
+  const pairs = [
+    ['food_meat_rp_mt_003', 'food_legume_rp_leg_003', 'حمص مطبوخ'],
+    ['food_meat_rp_mt_013', 'food_chicken_breast_raw_skinless', 'صدر فراخ نيء'],
+    ['food_meat_rp_mt_012', 'food_chicken_breast_grilled_skinless', 'صدر فراخ مشوي'],
+    ['food_meat_rp_mt_191', 'food_egg_whole_boiled', 'بيض مسلوق'],
+  ] as const;
+
+  for (const [duplicateId, canonicalId, query] of pairs) {
+    const duplicate = ALL_EXPANDED_FOOD_ITEMS.find((food) => food.id === duplicateId);
+    assert.ok(duplicate, `Legacy ID ${duplicateId} must remain available`);
+    assert.equal(duplicate.isSearchable, false);
+    assert.equal(duplicate.canonicalFoodId, canonicalId);
+
+    const results = searchFoodItems(ALL_EXPANDED_FOOD_ITEMS, query);
+    assert.ok(results.some((food) => food.id === canonicalId), `Expected canonical result for ${query}`);
+    assert.ok(!results.some((food) => food.id === duplicateId), `Duplicate ${duplicateId} should be hidden from search`);
+  }
 });
