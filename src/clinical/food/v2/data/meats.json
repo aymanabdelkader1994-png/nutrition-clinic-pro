@@ -19,6 +19,8 @@
         "high protein"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "USDA-05062",
       "scientificName": "Gallus gallus domesticus",
       "preparationState": "raw"
     },
@@ -101,6 +103,8 @@
         "poultry"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "USDA-05064",
       "scientificName": "Gallus gallus domesticus",
       "preparationState": "grilled"
     },
@@ -221,6 +225,8 @@
         "breaded"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RECIPE-PANE-001",
       "scientificName": "Gallus gallus domesticus",
       "preparationState": "fried"
     },
@@ -309,6 +315,8 @@
         "medium fat"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "USDA-23654",
       "scientificName": "Bos taurus",
       "preparationState": "grilled"
     },
@@ -410,6 +418,8 @@
         "breakfast"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "USDA-01129",
       "scientificName": "Gallus gallus domesticus",
       "preparationState": "boiled"
     },
@@ -493,6 +503,8 @@
         "canned"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "USDA-15121",
       "scientificName": "Thunnus alalunga",
       "preparationState": "canned"
     },
@@ -595,6 +607,8 @@
         "cottage"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "NNI-02-014",
       "scientificName": "Bubalus / Bos curds",
       "preparationState": "raw"
     },
@@ -742,6 +756,8 @@
         "mung beans"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-001",
       "preparationState": "cooked"
     },
     "composition": {
@@ -845,6 +861,8 @@
         "chickpeas"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-002",
       "preparationState": "raw"
     },
     "composition": {
@@ -948,6 +966,8 @@
         "chickpeas"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-003",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1032,6 +1052,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-004",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1111,6 +1133,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-005",
       "preparationState": "raw"
     },
     "composition": {
@@ -1190,6 +1214,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-006",
       "preparationState": "grilled"
     },
     "composition": {
@@ -1284,6 +1310,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-007",
       "preparationState": "raw"
     },
     "composition": {
@@ -1378,6 +1406,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-008",
       "preparationState": "baked"
     },
     "composition": {
@@ -1457,6 +1487,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-009",
       "preparationState": "grilled"
     },
     "composition": {
@@ -1536,6 +1568,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-010",
       "preparationState": "raw"
     },
     "composition": {
@@ -1615,6 +1649,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-011",
       "preparationState": "baked"
     },
     "composition": {
@@ -1696,6 +1732,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-012",
       "preparationState": "grilled"
     },
     "composition": {
@@ -1777,6 +1815,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-013",
       "preparationState": "raw"
     },
     "composition": {
@@ -1859,6 +1899,8 @@
         "hummus"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-MT-014",
       "preparationState": "cooked"
     },
     "composition": {
@@ -1963,6 +2005,8 @@
         "taameya"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "combination_food",
+      "internalCode": "RP-MT-015",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2067,6 +2111,8 @@
         "chickpea flour"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-016",
       "preparationState": "raw"
     },
     "composition": {
@@ -2170,6 +2216,8 @@
         "chickpeas"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-017",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2273,6 +2321,8 @@
         "chana dal"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-018",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2375,6 +2425,8 @@
         "urad dal"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-019",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2477,6 +2529,8 @@
         "toor dal"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-020",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2580,6 +2634,8 @@
         "roasted chickpeas"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-021",
       "preparationState": "roasted"
     },
     "composition": {
@@ -2682,6 +2738,8 @@
         "lupini beans"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-022",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2784,6 +2842,8 @@
         "split peas"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "plant_protein_legumes",
+      "internalCode": "RP-MT-023",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2885,6 +2945,8 @@
         "beef liver"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-025",
       "preparationState": "raw"
     },
     "composition": {
@@ -2979,6 +3041,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-026",
       "preparationState": "baked"
     },
     "composition": {
@@ -3060,6 +3124,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-027",
       "preparationState": "grilled"
     },
     "composition": {
@@ -3141,6 +3207,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-028",
       "preparationState": "raw"
     },
     "composition": {
@@ -3222,6 +3290,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-029",
       "preparationState": "baked"
     },
     "composition": {
@@ -3316,6 +3386,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-030",
       "preparationState": "cooked"
     },
     "composition": {
@@ -3410,6 +3482,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-031",
       "preparationState": "raw"
     },
     "composition": {
@@ -3504,6 +3578,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-032",
       "preparationState": "baked"
     },
     "composition": {
@@ -3585,6 +3661,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-033",
       "preparationState": "raw"
     },
     "composition": {
@@ -3668,6 +3746,8 @@
         "quail"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-034",
       "preparationState": "grilled"
     },
     "composition": {
@@ -3764,6 +3844,8 @@
         "quail"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-035",
       "preparationState": "raw"
     },
     "composition": {
@@ -3847,6 +3929,8 @@
         "pigeon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-036",
       "preparationState": "baked"
     },
     "composition": {
@@ -3943,6 +4027,8 @@
         "pigeon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-037",
       "preparationState": "raw"
     },
     "composition": {
@@ -4024,6 +4110,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-038",
       "preparationState": "cooked"
     },
     "composition": {
@@ -4103,6 +4191,8 @@
         "ready-to-eat"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-039",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4197,6 +4287,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-040",
       "preparationState": "baked"
     },
     "composition": {
@@ -4278,6 +4370,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-041",
       "preparationState": "cooked"
     },
     "composition": {
@@ -4357,6 +4451,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-042",
       "preparationState": "raw"
     },
     "composition": {
@@ -4436,6 +4532,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-043",
       "preparationState": "cooked"
     },
     "composition": {
@@ -4515,6 +4613,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-044",
       "preparationState": "baked"
     },
     "composition": {
@@ -4594,6 +4694,8 @@
         "boiled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-045",
       "preparationState": "boiled"
     },
     "composition": {
@@ -4675,6 +4777,8 @@
         "boiled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-046",
       "preparationState": "boiled"
     },
     "composition": {
@@ -4758,6 +4862,8 @@
         "chicken liver"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-047",
       "preparationState": "raw"
     },
     "composition": {
@@ -4852,6 +4958,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-048",
       "preparationState": "raw"
     },
     "composition": {
@@ -4931,6 +5039,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-049",
       "preparationState": "raw"
     },
     "composition": {
@@ -5012,6 +5122,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-050",
       "preparationState": "baked"
     },
     "composition": {
@@ -5093,6 +5205,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-051",
       "preparationState": "raw"
     },
     "composition": {
@@ -5176,6 +5290,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-052",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5257,6 +5373,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-053",
       "preparationState": "grilled"
     },
     "composition": {
@@ -5338,6 +5456,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-054",
       "preparationState": "raw"
     },
     "composition": {
@@ -5419,6 +5539,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-055",
       "preparationState": "grilled"
     },
     "composition": {
@@ -5500,6 +5622,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-056",
       "preparationState": "raw"
     },
     "composition": {
@@ -5581,6 +5705,8 @@
         "ready-to-eat"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-057",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5662,6 +5788,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-058",
       "preparationState": "grilled"
     },
     "composition": {
@@ -5741,6 +5869,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-059",
       "preparationState": "raw"
     },
     "composition": {
@@ -5823,6 +5953,8 @@
         "salmon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-060",
       "preparationState": "baked"
     },
     "composition": {
@@ -5907,6 +6039,8 @@
         "salmon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-061",
       "preparationState": "grilled"
     },
     "composition": {
@@ -5991,6 +6125,8 @@
         "salmon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-062",
       "preparationState": "raw"
     },
     "composition": {
@@ -6072,6 +6208,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-063",
       "preparationState": "cooked"
     },
     "composition": {
@@ -6166,6 +6304,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-064",
       "preparationState": "baked"
     },
     "composition": {
@@ -6247,6 +6387,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-065",
       "preparationState": "cooked"
     },
     "composition": {
@@ -6328,6 +6470,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-066",
       "preparationState": "raw"
     },
     "composition": {
@@ -6411,6 +6555,8 @@
         "camel"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-067",
       "preparationState": "cooked"
     },
     "composition": {
@@ -6507,6 +6653,8 @@
         "camel"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-068",
       "preparationState": "raw"
     },
     "composition": {
@@ -6601,6 +6749,8 @@
         "boiled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-069",
       "preparationState": "boiled"
     },
     "composition": {
@@ -6680,6 +6830,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-070",
       "preparationState": "cooked"
     },
     "composition": {
@@ -6759,6 +6911,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-071",
       "preparationState": "cooked"
     },
     "composition": {
@@ -6853,6 +7007,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-072",
       "preparationState": "cooked"
     },
     "composition": {
@@ -6934,6 +7090,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-073",
       "preparationState": "baked"
     },
     "composition": {
@@ -7015,6 +7173,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-074",
       "preparationState": "raw"
     },
     "composition": {
@@ -7098,6 +7258,8 @@
         "beef liver"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-075",
       "preparationState": "grilled"
     },
     "composition": {
@@ -7179,6 +7341,8 @@
         "surimi"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-077",
       "preparationState": "cooked"
     },
     "composition": {
@@ -7276,6 +7440,8 @@
         "salmon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-078",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -7358,6 +7524,8 @@
         "salmon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-079",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -7439,6 +7607,8 @@
         "ready-to-eat"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-080",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -7536,6 +7706,8 @@
         "shrimp"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-081",
       "preparationState": "cooked"
     },
     "composition": {
@@ -7630,6 +7802,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-082",
       "preparationState": "cooked"
     },
     "composition": {
@@ -7711,6 +7885,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-083",
       "preparationState": "raw"
     },
     "composition": {
@@ -7795,6 +7971,8 @@
         "oysters"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-084",
       "preparationState": "raw"
     },
     "composition": {
@@ -7889,6 +8067,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-085",
       "preparationState": "raw"
     },
     "composition": {
@@ -7985,6 +8165,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-086",
       "preparationState": "raw"
     },
     "composition": {
@@ -8066,6 +8248,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-087",
       "preparationState": "raw"
     },
     "composition": {
@@ -8147,6 +8331,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-088",
       "preparationState": "raw"
     },
     "composition": {
@@ -8228,6 +8414,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-089",
       "preparationState": "raw"
     },
     "composition": {
@@ -8309,6 +8497,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-090",
       "preparationState": "cooked"
     },
     "composition": {
@@ -8388,6 +8578,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-091",
       "preparationState": "cooked"
     },
     "composition": {
@@ -8467,6 +8659,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-092",
       "preparationState": "grilled"
     },
     "composition": {
@@ -8548,6 +8742,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-093",
       "preparationState": "raw"
     },
     "composition": {
@@ -8629,6 +8825,8 @@
         "ready-to-eat"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-094",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -8710,6 +8908,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-095",
       "preparationState": "grilled"
     },
     "composition": {
@@ -8791,6 +8991,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-096",
       "preparationState": "raw"
     },
     "composition": {
@@ -8872,6 +9074,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-097",
       "preparationState": "cooked"
     },
     "composition": {
@@ -8955,6 +9159,8 @@
         "clams"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-098",
       "preparationState": "cooked"
     },
     "composition": {
@@ -9051,6 +9257,8 @@
         "mussels"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-099",
       "preparationState": "cooked"
     },
     "composition": {
@@ -9145,6 +9353,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-100",
       "preparationState": "cooked"
     },
     "composition": {
@@ -9227,6 +9437,8 @@
         "calamari"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-101",
       "preparationState": "grilled"
     },
     "composition": {
@@ -9324,6 +9536,8 @@
         "calamari"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-102",
       "preparationState": "raw"
     },
     "composition": {
@@ -9408,6 +9622,8 @@
         "shrimp"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-103",
       "preparationState": "boiled"
     },
     "composition": {
@@ -9492,6 +9708,8 @@
         "shrimp"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-104",
       "preparationState": "grilled"
     },
     "composition": {
@@ -9576,6 +9794,8 @@
         "shrimp"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-105",
       "preparationState": "raw"
     },
     "composition": {
@@ -9657,6 +9877,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-106",
       "preparationState": "grilled"
     },
     "composition": {
@@ -9738,6 +9960,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-107",
       "preparationState": "raw"
     },
     "composition": {
@@ -9821,6 +10045,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-108",
       "preparationState": "baked"
     },
     "composition": {
@@ -9902,6 +10128,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-109",
       "preparationState": "cooked"
     },
     "composition": {
@@ -9996,6 +10224,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-110",
       "preparationState": "baked"
     },
     "composition": {
@@ -10077,6 +10307,8 @@
         "fried"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-111",
       "preparationState": "fried"
     },
     "composition": {
@@ -10171,6 +10403,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-112",
       "preparationState": "grilled"
     },
     "composition": {
@@ -10250,6 +10484,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-113",
       "preparationState": "raw"
     },
     "composition": {
@@ -10329,6 +10565,8 @@
         "fried"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-114",
       "preparationState": "fried"
     },
     "composition": {
@@ -10410,6 +10648,8 @@
         "fried"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-115",
       "preparationState": "fried"
     },
     "composition": {
@@ -10504,6 +10744,8 @@
         "fried"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-116",
       "preparationState": "fried"
     },
     "composition": {
@@ -10600,6 +10842,8 @@
         "veggie burger"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-117",
       "preparationState": "cooked"
     },
     "composition": {
@@ -10698,6 +10942,8 @@
         "tvp"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-118",
       "preparationState": "dried"
     },
     "composition": {
@@ -10794,6 +11040,8 @@
         "seitan"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-119",
       "preparationState": "cooked"
     },
     "composition": {
@@ -10891,6 +11139,8 @@
         "cheese"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-120",
       "preparationState": "cooked"
     },
     "composition": {
@@ -10988,6 +11238,8 @@
         "quraish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-121",
       "preparationState": "cooked"
     },
     "composition": {
@@ -11084,6 +11336,8 @@
         "egg white"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-122",
       "preparationState": "raw"
     },
     "composition": {
@@ -11165,6 +11419,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-123",
       "preparationState": "cooked"
     },
     "composition": {
@@ -11259,6 +11515,8 @@
         "ready-to-eat"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-124",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -11340,6 +11598,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-125",
       "preparationState": "raw"
     },
     "composition": {
@@ -11436,6 +11696,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-126",
       "preparationState": "raw"
     },
     "composition": {
@@ -11515,6 +11777,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-127",
       "preparationState": "grilled"
     },
     "composition": {
@@ -11609,6 +11873,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-128",
       "preparationState": "raw"
     },
     "composition": {
@@ -11703,6 +11969,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-129",
       "preparationState": "grilled"
     },
     "composition": {
@@ -11784,6 +12052,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-130",
       "preparationState": "raw"
     },
     "composition": {
@@ -11865,6 +12135,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-131",
       "preparationState": "grilled"
     },
     "composition": {
@@ -11959,6 +12231,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-132",
       "preparationState": "raw"
     },
     "composition": {
@@ -12053,6 +12327,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-133",
       "preparationState": "grilled"
     },
     "composition": {
@@ -12147,6 +12423,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "RP-MT-134",
       "preparationState": "raw"
     },
     "composition": {
@@ -12245,6 +12523,8 @@
         "حبار"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-136",
       "preparationState": "fried"
     },
     "composition": {
@@ -12344,6 +12624,8 @@
         "shrimp"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-137",
       "preparationState": "fried"
     },
     "composition": {
@@ -12442,6 +12724,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-138",
       "preparationState": "fried"
     },
     "composition": {
@@ -12536,6 +12820,8 @@
         "fried"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-139",
       "preparationState": "fried"
     },
     "composition": {
@@ -12633,6 +12919,8 @@
         "salmon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-140",
       "preparationState": "fried"
     },
     "composition": {
@@ -12727,6 +13015,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-141",
       "preparationState": "grilled"
     },
     "composition": {
@@ -12824,6 +13114,8 @@
         "luncheon meat"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-142",
       "preparationState": "cooked"
     },
     "composition": {
@@ -12918,6 +13210,8 @@
         "boiled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-143",
       "preparationState": "boiled"
     },
     "composition": {
@@ -13000,6 +13294,8 @@
         "beef escalope"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-144",
       "preparationState": "cooked"
     },
     "composition": {
@@ -13094,6 +13390,8 @@
         "boiled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-145",
       "preparationState": "boiled"
     },
     "composition": {
@@ -13188,6 +13486,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-146",
       "preparationState": "cooked"
     },
     "composition": {
@@ -13282,6 +13582,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-147",
       "preparationState": "cooked"
     },
     "composition": {
@@ -13366,6 +13668,8 @@
         "salami"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-148",
       "preparationState": "cooked"
     },
     "composition": {
@@ -13460,6 +13764,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-149",
       "preparationState": "raw"
     },
     "composition": {
@@ -13554,6 +13860,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-150",
       "preparationState": "grilled"
     },
     "composition": {
@@ -13648,6 +13956,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-151",
       "preparationState": "raw"
     },
     "composition": {
@@ -13744,6 +14054,8 @@
         "beef liver"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-152",
       "preparationState": "fried"
     },
     "composition": {
@@ -13838,6 +14150,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-153",
       "preparationState": "baked"
     },
     "composition": {
@@ -13932,6 +14246,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-154",
       "preparationState": "grilled"
     },
     "composition": {
@@ -14026,6 +14342,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-155",
       "preparationState": "raw"
     },
     "composition": {
@@ -14120,6 +14438,8 @@
         "baked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-156",
       "preparationState": "baked"
     },
     "composition": {
@@ -14214,6 +14534,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-157",
       "preparationState": "grilled"
     },
     "composition": {
@@ -14308,6 +14630,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-158",
       "preparationState": "raw"
     },
     "composition": {
@@ -14405,6 +14729,8 @@
         "chicken luncheon"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-159",
       "preparationState": "cooked"
     },
     "composition": {
@@ -14502,6 +14828,8 @@
         "chicken nuggets"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-160",
       "preparationState": "cooked"
     },
     "composition": {
@@ -14598,6 +14926,8 @@
         "chicken liver"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-161",
       "preparationState": "fried"
     },
     "composition": {
@@ -14692,6 +15022,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-162",
       "preparationState": "grilled"
     },
     "composition": {
@@ -14786,6 +15118,8 @@
         "boiled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-163",
       "preparationState": "boiled"
     },
     "composition": {
@@ -14867,6 +15201,8 @@
         "raw"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-164",
       "preparationState": "raw"
     },
     "composition": {
@@ -14949,6 +15285,8 @@
         "breaded chicken"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-165",
       "preparationState": "cooked"
     },
     "composition": {
@@ -15045,6 +15383,8 @@
         "egg yolk"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_high_fat",
+      "internalCode": "RP-MT-166",
       "preparationState": "raw"
     },
     "composition": {
@@ -15129,6 +15469,8 @@
         "hot dog"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_high_fat",
+      "internalCode": "RP-MT-167",
       "preparationState": "cooked"
     },
     "composition": {
@@ -15223,6 +15565,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_high_fat",
+      "internalCode": "RP-MT-168",
       "preparationState": "grilled"
     },
     "composition": {
@@ -15319,6 +15663,8 @@
         "pepperoni"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_high_fat",
+      "internalCode": "RP-MT-169",
       "preparationState": "cooked"
     },
     "composition": {
@@ -15413,6 +15759,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_high_fat",
+      "internalCode": "RP-MT-170",
       "preparationState": "grilled"
     },
     "composition": {
@@ -15510,6 +15858,8 @@
         "shawarma"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-171",
       "preparationState": "cooked"
     },
     "composition": {
@@ -15604,6 +15954,8 @@
         "cooked"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-172",
       "preparationState": "cooked"
     },
     "composition": {
@@ -15698,6 +16050,8 @@
         "grilled"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-173",
       "preparationState": "grilled"
     },
     "composition": {
@@ -15794,6 +16148,8 @@
         "plant protein"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-174",
       "preparationState": "cooked"
     },
     "composition": {
@@ -15890,6 +16246,8 @@
         "plant sausage"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-175",
       "preparationState": "cooked"
     },
     "composition": {
@@ -15987,6 +16345,8 @@
         "soft tofu"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-176",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16084,6 +16444,8 @@
         "silken tofu"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-177",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16180,6 +16542,8 @@
         "tempeh"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-178",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16277,6 +16641,8 @@
         "firm tofu"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-179",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16359,6 +16725,8 @@
         "akkawi cheese"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-180",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16456,6 +16824,8 @@
         "processed cheese"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-181",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16553,6 +16923,8 @@
         "paneer"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-182",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16650,6 +17022,8 @@
         "ricotta cheese"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-183",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16732,6 +17106,8 @@
         "feta cheese"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-184",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16816,6 +17192,8 @@
         "mozzarella"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-185",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16900,6 +17278,8 @@
         "domiati cheese"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-186",
       "preparationState": "cooked"
     },
     "composition": {
@@ -16997,6 +17377,8 @@
         "omelet"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-187",
       "preparationState": "cooked"
     },
     "composition": {
@@ -17094,6 +17476,8 @@
         "scrambled egg"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-188",
       "preparationState": "cooked"
     },
     "composition": {
@@ -17191,6 +17575,8 @@
         "poached egg"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-189",
       "preparationState": "cooked"
     },
     "composition": {
@@ -17288,6 +17674,8 @@
         "fried egg"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-190",
       "preparationState": "fried"
     },
     "composition": {
@@ -17385,6 +17773,8 @@
         "boiled egg"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-191",
       "preparationState": "boiled"
     },
     "composition": {
@@ -17469,6 +17859,8 @@
         "raw egg"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-192",
       "preparationState": "raw"
     },
     "composition": {
@@ -17568,6 +17960,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-193",
       "preparationState": "cooked"
     },
     "composition": {
@@ -17662,6 +18056,8 @@
         "fried"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-194",
       "preparationState": "fried"
     },
     "composition": {
@@ -17756,6 +18152,8 @@
         "fried"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-195",
       "preparationState": "fried"
     },
     "composition": {
@@ -17852,6 +18250,8 @@
         "fish"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_medium_fat",
+      "internalCode": "RP-MT-196",
       "preparationState": "fried"
     },
     "composition": {
@@ -17954,6 +18354,8 @@
         "لحم"
       ],
       "groupId": "meats",
+      "primaryExchangeCategoryId": "meat_lean",
+      "internalCode": "USDA-174730",
       "preparationState": "boiled"
     },
     "composition": {
