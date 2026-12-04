@@ -43,6 +43,12 @@ export function validateFoodCatalogV2(
     if (!record.identity.canonicalName.ar.trim() || !record.identity.canonicalName.en.trim()) {
       issues.push({ code: 'CANONICAL_NAME_REQUIRED', foodId: id, message: 'Arabic and English canonical names are required.' });
     }
+    if (record.identity.isSearchable === false && !record.identity.canonicalRecordId) {
+      issues.push({ code: 'HIDDEN_RECORD_REQUIRES_CANONICAL', foodId: id, message: 'A hidden legacy duplicate must point to its canonical food record.' });
+    }
+    if (record.identity.canonicalRecordId === id) {
+      issues.push({ code: 'SELF_CANONICAL_REFERENCE', foodId: id, message: 'A food record cannot point to itself as its canonical record.' });
+    }
     if (!record.identity.groupId.trim()) {
       issues.push({ code: 'FOOD_GROUP_REQUIRED', foodId: id, message: 'Food group is required.' });
     }
@@ -109,6 +115,20 @@ export function validateFoodCatalogV2(
     }
     if (defaultCount > 1) {
       issues.push({ code: 'MULTIPLE_DEFAULT_PORTIONS', foodId: id, message: 'A food may have at most one default household portion.' });
+    }
+  }
+
+  for (const record of records) {
+    const canonicalId = record.identity.canonicalRecordId;
+    if (canonicalId) {
+      const canonical = records.find((candidate) => candidate.identity.id === canonicalId);
+      if (!canonical || canonical.identity.isSearchable === false) {
+        issues.push({
+          code: 'INVALID_CANONICAL_REFERENCE',
+          foodId: record.identity.id,
+          message: `Canonical record ${canonicalId} must exist and remain searchable.`,
+        });
+      }
     }
   }
 
