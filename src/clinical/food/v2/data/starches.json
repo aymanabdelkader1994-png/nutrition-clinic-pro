@@ -26,6 +26,8 @@
         "بلدي"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "NNI-01-002",
       "scientificName": "Triticum aestivum",
       "preparationState": "baked"
     },
@@ -145,6 +147,8 @@
         "cereal"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "USDA-20044",
       "scientificName": "Oryza sativa",
       "preparationState": "raw"
     },
@@ -246,6 +250,8 @@
         "boiled"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "USDA-20045",
       "scientificName": "Oryza sativa",
       "preparationState": "boiled"
     },
@@ -367,6 +373,8 @@
         "breakfast"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "USDA-08121",
       "scientificName": "Avena sativa",
       "preparationState": "boiled"
     },
@@ -468,6 +476,8 @@
         "vitamin a"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "USDA-11508",
       "scientificName": "Ipomoea batatas",
       "preparationState": "baked"
     },
@@ -549,6 +559,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-001",
       "preparationState": "baked"
     },
     "composition": {
@@ -631,6 +643,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-002",
       "preparationState": "baked"
     },
     "composition": {
@@ -726,6 +740,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-003",
       "preparationState": "baked"
     },
     "composition": {
@@ -808,6 +824,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-004",
       "preparationState": "baked"
     },
     "composition": {
@@ -903,6 +921,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-005",
       "preparationState": "baked"
     },
     "composition": {
@@ -983,6 +1003,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-006",
       "preparationState": "baked"
     },
     "composition": {
@@ -1065,6 +1087,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-007",
       "preparationState": "baked"
     },
     "composition": {
@@ -1155,6 +1179,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-008",
       "preparationState": "baked"
     },
     "composition": {
@@ -1250,6 +1276,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-009",
       "preparationState": "baked"
     },
     "composition": {
@@ -1332,6 +1360,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-010",
       "preparationState": "baked"
     },
     "composition": {
@@ -1412,6 +1442,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-011",
       "preparationState": "baked"
     },
     "composition": {
@@ -1492,6 +1524,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-012",
       "preparationState": "baked"
     },
     "composition": {
@@ -1587,6 +1621,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-013",
       "preparationState": "baked"
     },
     "composition": {
@@ -1682,6 +1718,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-014",
       "preparationState": "raw"
     },
     "composition": {
@@ -1777,6 +1815,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-015",
       "preparationState": "raw"
     },
     "composition": {
@@ -1857,6 +1897,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-016",
       "preparationState": "baked"
     },
     "composition": {
@@ -1939,6 +1981,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-017",
       "preparationState": "baked"
     },
     "composition": {
@@ -2034,6 +2078,8 @@
         "fried"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-018",
       "preparationState": "fried"
     },
     "composition": {
@@ -2129,6 +2175,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-019",
       "preparationState": "raw"
     },
     "composition": {
@@ -2224,6 +2272,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-020",
       "preparationState": "baked"
     },
     "composition": {
@@ -2319,6 +2369,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-021",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2401,6 +2453,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-022",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2496,6 +2550,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-023",
       "preparationState": "raw"
     },
     "composition": {
@@ -2591,6 +2647,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-024",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2671,6 +2729,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-025",
       "preparationState": "raw"
     },
     "composition": {
@@ -2751,6 +2811,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-026",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2831,6 +2893,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-027",
       "preparationState": "raw"
     },
     "composition": {
@@ -2911,6 +2975,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-028",
       "preparationState": "cooked"
     },
     "composition": {
@@ -2991,6 +3057,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-029",
       "preparationState": "raw"
     },
     "composition": {
@@ -3071,6 +3139,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-030",
       "preparationState": "raw"
     },
     "composition": {
@@ -3153,6 +3223,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-031",
       "preparationState": "cooked"
     },
     "composition": {
@@ -3235,6 +3307,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-032",
       "preparationState": "raw"
     },
     "composition": {
@@ -3317,6 +3391,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-033",
       "preparationState": "cooked"
     },
     "composition": {
@@ -3399,6 +3475,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-034",
       "preparationState": "raw"
     },
     "composition": {
@@ -3481,6 +3559,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-035",
       "preparationState": "cooked"
     },
     "composition": {
@@ -3563,6 +3643,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-036",
       "preparationState": "raw"
     },
     "composition": {
@@ -3645,6 +3727,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-037",
       "preparationState": "cooked"
     },
     "composition": {
@@ -3740,6 +3824,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-038",
       "preparationState": "cooked"
     },
     "composition": {
@@ -3835,6 +3921,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-039",
       "preparationState": "raw"
     },
     "composition": {
@@ -3917,6 +4005,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-040",
       "preparationState": "cooked"
     },
     "composition": {
@@ -3999,6 +4089,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-041",
       "preparationState": "raw"
     },
     "composition": {
@@ -4081,6 +4173,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-042",
       "preparationState": "cooked"
     },
     "composition": {
@@ -4167,6 +4261,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-043",
       "preparationState": "raw"
     },
     "composition": {
@@ -4249,6 +4345,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-044",
       "preparationState": "cooked"
     },
     "composition": {
@@ -4331,6 +4429,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-045",
       "preparationState": "raw"
     },
     "composition": {
@@ -4414,6 +4514,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-046",
       "preparationState": "raw"
     },
     "composition": {
@@ -4496,6 +4598,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-047",
       "preparationState": "raw"
     },
     "composition": {
@@ -4576,6 +4680,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-048",
       "preparationState": "cooked"
     },
     "composition": {
@@ -4658,6 +4764,8 @@
         "ready-to-eat"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-049",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4753,6 +4861,8 @@
         "ready-to-eat"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-050",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4848,6 +4958,8 @@
         "ready-to-eat"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-051",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4943,6 +5055,8 @@
         "ready-to-eat"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-052",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5033,6 +5147,8 @@
         "مكرونة لسان عصفور"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "USDA-169737-PROXY",
       "preparationState": "cooked"
     },
     "composition": {
@@ -5116,6 +5232,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-054",
       "preparationState": "raw"
     },
     "composition": {
@@ -5211,6 +5329,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-055",
       "preparationState": "cooked"
     },
     "composition": {
@@ -5291,6 +5411,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-056",
       "preparationState": "cooked"
     },
     "composition": {
@@ -5386,6 +5508,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-057",
       "preparationState": "cooked"
     },
     "composition": {
@@ -5469,6 +5593,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-058",
       "preparationState": "cooked"
     },
     "composition": {
@@ -5564,6 +5690,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-059",
       "preparationState": "cooked"
     },
     "composition": {
@@ -5659,6 +5787,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-060",
       "preparationState": "raw"
     },
     "composition": {
@@ -5754,6 +5884,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-061",
       "preparationState": "cooked"
     },
     "composition": {
@@ -5849,6 +5981,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-062",
       "preparationState": "raw"
     },
     "composition": {
@@ -5944,6 +6078,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-063",
       "preparationState": "raw"
     },
     "composition": {
@@ -6026,6 +6162,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-064",
       "preparationState": "raw"
     },
     "composition": {
@@ -6121,6 +6259,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-065",
       "preparationState": "raw"
     },
     "composition": {
@@ -6203,6 +6343,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-066",
       "preparationState": "raw"
     },
     "composition": {
@@ -6285,6 +6427,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-067",
       "preparationState": "cooked"
     },
     "composition": {
@@ -6380,6 +6524,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-068",
       "preparationState": "raw"
     },
     "composition": {
@@ -6462,6 +6608,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-069",
       "preparationState": "raw"
     },
     "composition": {
@@ -6544,6 +6692,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-070",
       "preparationState": "raw"
     },
     "composition": {
@@ -6626,6 +6776,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-071",
       "preparationState": "raw"
     },
     "composition": {
@@ -6721,6 +6873,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-072",
       "preparationState": "raw"
     },
     "composition": {
@@ -6803,6 +6957,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-073",
       "preparationState": "raw"
     },
     "composition": {
@@ -6885,6 +7041,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-074",
       "preparationState": "raw"
     },
     "composition": {
@@ -6967,6 +7125,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-075",
       "preparationState": "raw"
     },
     "composition": {
@@ -7049,6 +7209,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-076",
       "preparationState": "raw"
     },
     "composition": {
@@ -7131,6 +7293,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-077",
       "preparationState": "raw"
     },
     "composition": {
@@ -7213,6 +7377,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-078",
       "preparationState": "raw"
     },
     "composition": {
@@ -7308,6 +7474,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-079",
       "preparationState": "raw"
     },
     "composition": {
@@ -7390,6 +7558,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-080",
       "preparationState": "raw"
     },
     "composition": {
@@ -7485,6 +7655,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-081",
       "preparationState": "raw"
     },
     "composition": {
@@ -7580,6 +7752,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-082",
       "preparationState": "raw"
     },
     "composition": {
@@ -7675,6 +7849,8 @@
         "boiled"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-083",
       "preparationState": "boiled"
     },
     "composition": {
@@ -7755,6 +7931,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-084",
       "preparationState": "raw"
     },
     "composition": {
@@ -7835,6 +8013,8 @@
         "boiled"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-085",
       "preparationState": "boiled"
     },
     "composition": {
@@ -7915,6 +8095,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-086",
       "preparationState": "raw"
     },
     "composition": {
@@ -7995,6 +8177,8 @@
         "boiled"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-087",
       "preparationState": "boiled"
     },
     "composition": {
@@ -8075,6 +8259,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-088",
       "preparationState": "baked"
     },
     "composition": {
@@ -8155,6 +8341,8 @@
         "boiled"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-089",
       "preparationState": "boiled"
     },
     "composition": {
@@ -8235,6 +8423,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-090",
       "preparationState": "raw"
     },
     "composition": {
@@ -8330,6 +8520,8 @@
         "boiled"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-091",
       "preparationState": "boiled"
     },
     "composition": {
@@ -8425,6 +8617,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-092",
       "preparationState": "raw"
     },
     "composition": {
@@ -8505,6 +8699,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-093",
       "preparationState": "baked"
     },
     "composition": {
@@ -8585,6 +8781,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-094",
       "preparationState": "raw"
     },
     "composition": {
@@ -8665,6 +8863,8 @@
         "boiled"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-095",
       "preparationState": "boiled"
     },
     "composition": {
@@ -8745,6 +8945,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-096",
       "preparationState": "cooked"
     },
     "composition": {
@@ -8840,6 +9042,8 @@
         "grilled"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-097",
       "preparationState": "grilled"
     },
     "composition": {
@@ -8935,6 +9139,8 @@
         "canned"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-098",
       "preparationState": "canned"
     },
     "composition": {
@@ -9015,6 +9221,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-099",
       "preparationState": "raw"
     },
     "composition": {
@@ -9095,6 +9303,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-100",
       "preparationState": "cooked"
     },
     "composition": {
@@ -9175,6 +9385,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-101",
       "preparationState": "cooked"
     },
     "composition": {
@@ -9255,6 +9467,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-102",
       "preparationState": "raw"
     },
     "composition": {
@@ -9335,6 +9549,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-103",
       "preparationState": "cooked"
     },
     "composition": {
@@ -9415,6 +9631,8 @@
         "ready-to-eat"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-104",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -9510,6 +9728,8 @@
         "ready-to-eat"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-105",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -9592,6 +9812,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-106",
       "preparationState": "baked"
     },
     "composition": {
@@ -9672,6 +9894,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-107",
       "preparationState": "baked"
     },
     "composition": {
@@ -9767,6 +9991,8 @@
         "fried"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-108",
       "preparationState": "fried"
     },
     "composition": {
@@ -9862,6 +10088,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-109",
       "preparationState": "baked"
     },
     "composition": {
@@ -9957,6 +10185,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-110",
       "preparationState": "baked"
     },
     "composition": {
@@ -10052,6 +10282,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-111",
       "preparationState": "raw"
     },
     "composition": {
@@ -10152,6 +10384,8 @@
         "بف باستري"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "USDA-172790",
       "preparationState": "raw"
     },
     "composition": {
@@ -10253,6 +10487,8 @@
         "baked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-113",
       "preparationState": "baked"
     },
     "composition": {
@@ -10348,6 +10584,8 @@
         "fried"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-114",
       "preparationState": "fried"
     },
     "composition": {
@@ -10443,6 +10681,8 @@
         "dried"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-115",
       "preparationState": "dried"
     },
     "composition": {
@@ -10538,6 +10778,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-116",
       "preparationState": "cooked"
     },
     "composition": {
@@ -10620,6 +10862,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-117",
       "preparationState": "cooked"
     },
     "composition": {
@@ -10715,6 +10959,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-118",
       "preparationState": "cooked"
     },
     "composition": {
@@ -10795,6 +11041,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-119",
       "preparationState": "cooked"
     },
     "composition": {
@@ -10875,6 +11123,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-120",
       "preparationState": "cooked"
     },
     "composition": {
@@ -10970,6 +11220,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-121",
       "preparationState": "raw"
     },
     "composition": {
@@ -11061,6 +11313,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-122",
       "preparationState": "raw"
     },
     "composition": {
@@ -11156,6 +11410,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-123",
       "preparationState": "raw"
     },
     "composition": {
@@ -11251,6 +11507,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-124",
       "preparationState": "raw"
     },
     "composition": {
@@ -11346,6 +11604,8 @@
         "cooked"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-125",
       "preparationState": "cooked"
     },
     "composition": {
@@ -11441,6 +11701,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-126",
       "preparationState": "raw"
     },
     "composition": {
@@ -11536,6 +11798,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-127",
       "preparationState": "raw"
     },
     "composition": {
@@ -11627,6 +11891,8 @@
         "raw"
       ],
       "groupId": "starches",
+      "primaryExchangeCategoryId": "starch",
+      "internalCode": "RP-ST-128",
       "preparationState": "raw"
     },
     "composition": {
