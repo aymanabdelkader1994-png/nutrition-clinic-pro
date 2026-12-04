@@ -11,7 +11,8 @@
         "ar": [
           "صدور فراخ نيئة",
           "صدر فراخ نيء",
-          "فراخ نيئة بدون جلد"
+          "فراخ نيئة بدون جلد",
+          "صدر دجاج نيء"
         ],
         "en": [
           "raw chicken breast",
@@ -23,7 +24,8 @@
         "poultry",
         "raw",
         "lean meat",
-        "high protein"
+        "high protein",
+        "meat_lean"
       ],
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_lean",
@@ -102,7 +104,8 @@
         "ar": [
           "صدور فراخ مشوية",
           "صدر فراخ مشوي",
-          "فراخ مشوية بدون جلد"
+          "فراخ مشوية بدون جلد",
+          "صدر دجاج مشوي"
         ],
         "en": [
           "grilled chicken breast",
@@ -114,7 +117,8 @@
         "grilled",
         "lean meat",
         "high protein",
-        "poultry"
+        "poultry",
+        "meat_lean"
       ],
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_lean",
@@ -424,11 +428,13 @@
         "ar": [
           "بيض مسلوق",
           "بيضة مسلوقة",
-          "بيض كامل مسلوق"
+          "بيض كامل مسلوق",
+          "بيض"
         ],
         "en": [
           "hard boiled egg",
-          "boiled whole egg"
+          "boiled whole egg",
+          "boiled egg"
         ]
       },
       "searchTerms": [
@@ -436,7 +442,8 @@
         "boiled",
         "protein",
         "choline",
-        "breakfast"
+        "breakfast",
+        "meat_medium_fat"
       ],
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_medium_fat",
@@ -989,7 +996,9 @@
       "groupId": "meats",
       "primaryExchangeCategoryId": "plant_protein_legumes",
       "internalCode": "RP-MT-003",
-      "preparationState": "cooked"
+      "preparationState": "cooked",
+      "isSearchable": false,
+      "canonicalRecordId": "food_legume_rp_leg_003"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -1755,7 +1764,9 @@
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_lean",
       "internalCode": "RP-MT-012",
-      "preparationState": "grilled"
+      "preparationState": "grilled",
+      "isSearchable": false,
+      "canonicalRecordId": "food_chicken_breast_grilled_skinless"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -1838,7 +1849,9 @@
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_lean",
       "internalCode": "RP-MT-013",
-      "preparationState": "raw"
+      "preparationState": "raw",
+      "isSearchable": false,
+      "canonicalRecordId": "food_chicken_breast_raw_skinless"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -17805,7 +17818,9 @@
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_medium_fat",
       "internalCode": "RP-MT-191",
-      "preparationState": "boiled"
+      "preparationState": "boiled",
+      "isSearchable": false,
+      "canonicalRecordId": "food_egg_whole_boiled"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
