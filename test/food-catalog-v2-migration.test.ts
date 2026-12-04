@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { ALL_EXPANDED_FOOD_ITEMS } from '../src/clinical/food/data';
+import {
+  FOOD_CATALOG_V2,
+  FOOD_CATALOG_V2_VALIDATION_ISSUES,
+  adaptLegacyFoodRecord,
+  validateFoodCatalogV2,
+} from '../src/clinical/food/v2';
+
+test('V2 catalog migration preserves every legacy record and its nutrient values', () => {
+  assert.equal(FOOD_CATALOG_V2.length, ALL_EXPANDED_FOOD_ITEMS.length);
+  const legacyById = new Map(ALL_EXPANDED_FOOD_ITEMS.map((food) => [food.id, food]));
+  for (const food of FOOD_CATALOG_V2) {
+    const legacy = legacyById.get(food.identity.id);
+    assert.ok(legacy, `Missing legacy source record for ${food.identity.id}`);
+    assert.deepEqual(food.composition.nutrients, legacy.nutrients100g);
+    assert.equal(food.identity.canonicalName.ar, legacy.nameAr);
+    assert.equal(food.identity.canonicalName.en, legacy.nameEn);
+    assert.equal(food.composition.provenance.datasetId, legacy.sourceId);
+  }
+});
+
+test('V2 catalog validation reports no unknown source, duplicate identity, or invalid portion IDs', () => {
+  const blockingCodes = new Set([
+    'UNKNOWN_SOURCE',
+    'DUPLICATE_FOOD_ID',
+    'DUPLICATE_OR_MISSING_PORTION_ID',
+    'INVALID_PORTION_WEIGHT',
+    'INVALID_COMPOSITION_BASIS',
+    'EXCHANGE_ONLY_HAS_ANALYTICAL_VALUE',
+  ]);
+  const blockingIssues = FOOD_CATALOG_V2_VALIDATION_ISSUES.filter((issue) => blockingCodes.has(issue.code));
+  assert.deepEqual(blockingIssues, []);
+});
+
+test('exchange-only legacy records remain analytically null after migration', () => {
+  const legacy = ALL_EXPANDED_FOOD_ITEMS.find((food) => food.compositionBasis === 'exchange_only');
+  assert.ok(legacy);
+  const migrated = adaptLegacyFoodRecord(legacy);
+  assert.equal(migrated.composition.evidenceKind, 'exchange_only');
+  assert.equal(migrated.composition.nutrients.caloriesKcal, null);
+  assert.equal(migrated.composition.nutrients.carbsG, null);
+  assert.equal(migrated.composition.nutrients.proteinG, null);
+  assert.equal(migrated.composition.nutrients.fatG, null);
+});
+
+test('household gram weights and exchange mappings are distinct in V2', () => {
+  const legacy = ALL_EXPANDED_FOOD_ITEMS.find((food) => food.portions.length > 0);
+  assert.ok(legacy);
+  const migrated = adaptLegacyFoodRecord(legacy);
+  assert.equal(migrated.portions[0].household.gramWeight, legacy.portions[0].gramWeight);
+  assert.equal(migrated.portions[0].exchange?.equivalentFactor, legacy.portions[0].exchangeEquivalentFactor);
+  assert.notEqual(migrated.portions[0].household.gramWeight, migrated.portions[0].exchange?.equivalentFactor);
+});
+
+test('validator catches an analytical nutrient accidentally assigned to an exchange-only food', () => {
+  const source = FOOD_CATALOG_V2.find((food) => food.composition.evidenceKind === 'exchange_only');
+  assert.ok(source);
+  const invalid = {
+    ...source,
+    composition: {
+      ...source.composition,
+      nutrients: { ...source.composition.nutrients, caloriesKcal: 42 },
+    },
+  };
+  assert.ok(validateFoodCatalogV2([invalid]).some((issue) => issue.code === 'EXCHANGE_ONLY_HAS_ANALYTICAL_VALUE'));
+});
