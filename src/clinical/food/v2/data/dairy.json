@@ -667,7 +667,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 120,
           "isDefault": true
@@ -680,7 +680,7 @@
     ],
     "notes": {
       "ar": "تركيبة قياسية مراجعة سريرياً للحليب المبخر غير المحلى كامل الدسم (~2.1 ضعف تركيز الحليب الكامل). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 120 جم (نصف كوب).",
-      "en": "Clinically reviewed ~2.1x concentrated unsweetened evaporated whole cow milk (~7.6% milkfat, ~10.0% lactose, ~6.8% protein; Atwater check: 135.6 kcal vs 134.0 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 120g (0.5 cup)."
+      "en": "Clinically reviewed ~2.1x concentrated unsweetened evaporated whole cow milk (~7.6% milkfat, ~10.0% lactose, ~6.8% protein; Atwater check: 135.6 kcal vs 134.0 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 120g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -1028,7 +1028,7 @@
           },
           "measure": {
             "ar": "ربع كوب",
-            "en": "0.25 cup"
+            "en": "1/4 cup"
           },
           "gramWeight": 31,
           "isDefault": true
@@ -1041,7 +1041,7 @@
     ],
     "notes": {
       "ar": "تركيبة قياسية مراجعة سريرياً للحليب البودرة كامل الدسم المجفف (~26.7% دهون، ~38.4% لاكتوز، ~26.3% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 31 جم (ربع كوب).",
-      "en": "Clinically reviewed spray-dried whole cow milk powder (~26.7% milkfat, ~38.4% lactose, ~26.3% milk protein, low moisture; Atwater delta -3.1 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 31g (0.25 cup)."
+      "en": "Clinically reviewed spray-dried whole cow milk powder (~26.7% milkfat, ~38.4% lactose, ~26.3% milk protein, low moisture; Atwater delta -3.1 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 31g (1/4 cup)."
     },
     "isCustom": false
   },
@@ -1206,7 +1206,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 160,
           "isDefault": true
@@ -1219,7 +1219,7 @@
     ],
     "notes": {
       "ar": "تركيبة قياسية مراجعة سريرياً للزبادي قليل الدسم (~1.6% دهون، ~7.0% كربوهيدرات، ~5.3% بروتين). وزن الحصة البديلة وفق RegimePlan 2026 (ص 6): 160 جم (ثلثا كوب).",
-      "en": "Clinically reviewed plain low-fat yogurt standard (~1.6% milkfat, concentrated milk solids ~7.0% lactose, ~5.3% dairy protein; Atwater delta -0.6 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 160g (0.6666666666666666 cup)."
+      "en": "Clinically reviewed plain low-fat yogurt standard (~1.6% milkfat, concentrated milk solids ~7.0% lactose, ~5.3% dairy protein; Atwater delta -0.6 kcal). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 160g (2/3 cup)."
     },
     "isCustom": false
   },
@@ -1465,7 +1465,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 23,
           "isDefault": true
@@ -1478,7 +1478,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 01091). وزن بديل الألبان من RegimePlan 2026 (ص 6): 23 جم (ثلث كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 01091). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 23g (0.3333333333333333 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 01091). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 23g (1/3 cup)."
     },
     "isCustom": false
   },
