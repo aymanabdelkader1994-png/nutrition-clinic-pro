@@ -42,6 +42,7 @@ The canonical V2 catalog currently contains 677 records across eight JSON sectio
 - All 677 records are now stored in normalized V2 JSON sections and loaded as the runtime source of truth.
 - Existing application consumers receive a compatibility-adapted `FoodItemRecord` shape, preserving IDs, nutrient values, portions, exchange factors and internal codes.
 - Curated Egyptian Arabic/English aliases are now carried into the existing search engine for core foods including baladi bread, rice, ful medames, molokhia, buffalo milk, chicken breast, boiled egg and chicken liver.
+- Four duplicate records from overlapping meat/legume modules now point to canonical records. Their old IDs remain available for saved plans, but are hidden from new search results; aliases were merged into the canonical entries.
 - Two NNI 2006 rows were imported with page-level locators; raw mature chickpeas were matched directly to USDA SR Legacy FDC 173756; and raw brown lentils use a documented proxy to USDA generic raw lentils FDC 172420. Their carbohydrate calculation basis remains `unspecified` and available carbohydrate remains null because the reproduced table does not define whether its COH value includes/excludes fibre.
 
 ## Target design
