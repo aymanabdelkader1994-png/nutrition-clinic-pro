@@ -581,7 +581,7 @@ describe('Task B: Deterministic Semantic Meat/Seafood Translation Engine', () =>
 describe('Task C & D: Catalog Provenance Counts & Isolated Dual-Run Reproducibility', () => {
   it('confirms exact 676-record provenance breakdown and analytical/exchange invariants', () => {
     const all = getAllFoodItems();
-    assert.equal(all.length, 676);
+    assert.equal(all.length, 677);
 
     const bySource: Record<string, number> = {};
     const byVerification: Record<string, number> = {};
@@ -600,19 +600,19 @@ describe('Task C & D: Catalog Provenance Counts & Isolated Dual-Run Reproducibil
     }
 
     assert.deepEqual(bySource, {
-      usda_fdc: 359,
+      usda_fdc: 360,
       egyptian_nni_2006: 8,
       clinic_reviewed: 15,
       regimeplan_2026: 258,
       egyptian_exchange_guide_2026: 36,
     });
     assert.deepEqual(byVerification, {
-      verified_standard: 366,
+      verified_standard: 367,
       clinic_reviewed: 307,
       recipe_based: 3,
     });
     assert.deepEqual(byBasis, {
-      analytical_table: 366,
+      analytical_table: 367,
       exchange_only: 294,
       clinic_estimated: 13,
       recipe_based: 3,
