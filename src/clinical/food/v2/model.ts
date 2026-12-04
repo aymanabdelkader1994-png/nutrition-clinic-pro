@@ -254,7 +254,7 @@ export function adaptV2FoodRecordToLegacy(record: FoodCatalogRecordV2): FoodItem
       ...(household.notes?.en ? { notesEn: household.notes.en } : {}),
       isDefaultServing: household.isDefault,
     })),
-    tags: [...record.identity.searchTerms],
+    tags: [...new Set([...record.identity.searchTerms, ...record.identity.aliases.ar, ...record.identity.aliases.en])],
     ...(record.notes?.ar ? { notesAr: record.notes.ar } : {}),
     ...(record.notes?.en ? { notesEn: record.notes.en } : {}),
   };
