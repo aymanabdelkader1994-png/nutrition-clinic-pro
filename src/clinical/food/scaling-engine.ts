@@ -970,6 +970,9 @@ export function searchFoodItems(
   const targetSourceId = options?.sourceId || options?.dataSourceId;
 
   const filtered = database.filter((food) => {
+    // Hidden legacy duplicate IDs remain addressable for saved plans but are not offered in search.
+    if (food.isSearchable === false) return false;
+
     // 1. Exchange Category filter
     if (options?.exchangeCategory && food.primaryExchangeCategoryId !== options.exchangeCategory) {
       return false;
