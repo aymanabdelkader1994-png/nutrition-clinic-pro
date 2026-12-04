@@ -9,22 +9,22 @@ Base branch for this work: `fix/clinical-food-and-planner-remediation`
 Baseline commit: `7dfb5a7d6b627e980058deb90fa82bee79d82bd4`
 Implementation branch: `feat/food-database-rebuild`
 
-The current catalog contains 677 records across eight TypeScript modules:
+The canonical V2 catalog currently contains 677 records across eight JSON sections. Two exchange-only records were upgraded using traceable NNI 2006 table rows (dried figs and raw chicken liver), bringing the exchange-only count to 292:
 
 | Module | Records | Analytical table | Clinic estimate | Recipe based | Exchange only |
 |---|---:|---:|---:|---:|---:|
 | Starches | 133 | 77 | 4 | 1 | 51 |
-| Fruits | 66 | 44 | 0 | 0 | 22 |
+| Fruits | 66 | 45 | 0 | 0 | 21 |
 | Vegetables | 91 | 59 | 0 | 1 | 31 |
 | Dairy | 31 | 8 | 9 | 0 | 14 |
 | Legumes | 31 | 14 | 0 | 0 | 17 |
-| Meats & cheeses | 201 | 98 | 0 | 1 | 102 |
+| Meats & cheeses | 201 | 99 | 0 | 1 | 101 |
 | Fats | 86 | 65 | 0 | 0 | 21 |
 | Occasions | 38 | 2 | 0 | 0 | 36 |
-| **Total** | **677** | **367** | **13** | **3** | **294** |
+| **Total** | **677** | **369** | **13** | **3** | **292** |
 
-- 294/677 records (43.4%) have no analytical energy/macronutrient profile.
-- 157 additional records have all four primary values but at least one tracked secondary nutrient is missing. This is a completeness flag, not proof that every secondary field is clinically required.
+- 292/677 records (43.1%) have no analytical energy/macronutrient profile.
+- 159 additional records have all four primary values but at least one tracked secondary nutrient is missing. This is a completeness flag, not proof that every secondary field is clinically required.
 - Exchange-only entries are not automatically defects: some composite dishes and poorly specified foods should remain unassayed until a defensible source or standardized recipe is available.
 
 ## Confirmed architecture and maintenance risks
@@ -36,6 +36,13 @@ The current catalog contains 677 records across eight TypeScript modules:
 5. The current `FoodItemRecord` combines food identity, nutrient composition, household portions, and exchange mapping in one record. This makes it harder to update one concern without affecting the others.
 6. `FoodDataSource` is a source registry, but record-level provenance is too coarse for reliable multi-source or nutrient-specific traceability.
 7. Search, nutrient scaling, recall, and meal planning consume the catalog through shared types and functions. The rebuild must preserve a compatibility adapter until all consumers are migrated and tested.
+
+## Current V2 migration status
+
+- All 677 records are now stored in normalized V2 JSON sections and loaded as the runtime source of truth.
+- Existing application consumers receive a compatibility-adapted `FoodItemRecord` shape, preserving IDs, nutrient values, portions, exchange factors and internal codes.
+- Curated Egyptian Arabic/English aliases are now carried into the existing search engine for core foods including baladi bread, rice, ful medames, molokhia, buffalo milk, chicken breast, boiled egg and chicken liver.
+- Two NNI 2006 rows were imported with page-level locators. Their carbohydrate calculation basis remains `unspecified` and available carbohydrate remains null because the reproduced table does not define whether its COH value includes/excludes fibre.
 
 ## Target design
 
