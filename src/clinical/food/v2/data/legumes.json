@@ -736,8 +736,14 @@
         "en": "Raw Brown Lentils"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "عدس ناشف",
+          "عدس جاف"
+        ],
+        "en": [
+          "dry lentils",
+          "lentils raw"
+        ]
       },
       "searchTerms": [
         "legumes",
@@ -753,47 +759,40 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 352,
+        "carbsG": 63.35,
         "availableCarbsG": null,
-        "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
-        "saturatedFatG": null,
-        "transFatG": null,
-        "monounsaturatedFatG": null,
-        "polyunsaturatedFatG": null,
-        "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "carbCalculationBasis": "total_by_difference",
+        "proteinG": 24.63,
+        "fatG": 1.06,
+        "fiberG": 10.7,
+        "totalSugarsG": 2.03,
+        "addedSugarsG": null,
+        "saturatedFatG": 0.154,
+        "transFatG": 0,
+        "monounsaturatedFatG": 0.193,
+        "polyunsaturatedFatG": 0.526,
+        "cholesterolMg": 0,
+        "sodiumMg": 6,
+        "potassiumMg": 677,
+        "calciumMg": 35,
+        "ironMg": 6.51,
+        "waterG": 8.26,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
-          "saturatedFatG",
-          "transFatG",
-          "monounsaturatedFatG",
-          "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
+          "availableCarbsG",
+          "addedSugarsG"
         ]
       },
-      "evidenceKind": "exchange_only",
+      "evidenceKind": "clinic_estimated",
       "verificationStatus": "clinic_reviewed",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "usda_fdc",
+        "sourceRecordId": "172420",
+        "matchMethod": "documented_proxy",
+        "sourceFoodDescription": "Lentils, raw",
+        "sourceRelease": "USDA SR Legacy, final release April 2018",
+        "locator": "FoodData Central FDC 172420 / NDB 16069",
+        "rationale": "USDA SR Legacy provides a generic raw lentil record but does not identify the brown/green variety. Used as a documented proxy for this brown-lentil entry; it is not a variety-specific assay. Keep this record clinic_estimated."
       }
     },
     "portions": [
@@ -815,11 +814,35 @@
           "categoryId": "plant_protein_legumes",
           "equivalentFactor": 1
         }
+      },
+      {
+        "household": {
+          "id": "portion_raw_brown_lentils_1_cup_usda",
+          "name": {
+            "ar": "كوب عدس جاف (~192 جم)",
+            "en": "1 cup raw lentils (192 g)"
+          },
+          "measure": {
+            "ar": "كوب",
+            "en": "1 cup"
+          },
+          "gramWeight": 192,
+          "isDefault": false
+        },
+        "exchange": {
+          "categoryId": "plant_protein_legumes",
+          "equivalentFactor": 6,
+          "evidenceStatus": "clinical_linear_scaling",
+          "notice": {
+            "ar": "تم حساب البدائل خطيًا من الحصة المرجعية 32 جم؛ وزن الكوب من USDA.",
+            "en": "Exchange count linearly scaled from the 32 g reference portion; cup weight from USDA."
+          }
+        }
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 32 جم (ملعقتان كبيرتان ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (2.5 tbsp). Analytical 100g composition is unassayed."
+      "ar": "القيم مبنية على مرجع USDA العام للعدس الجاف النيء (FDC 172420). المصدر لا يحدد اللون أو الصنف، لذلك هذه قيمة بديلة موثقة وليست تحليلًا خاصًا بالعدس البني. الحصة المنزلية 1 كوب = 192 جم من مرجع USDA.",
+      "en": "Composition uses USDA's generic raw lentil record (FDC 172420). The source does not identify the lentil colour/variety, so this is a documented proxy, not a brown-variety assay. USDA household measure: 1 cup = 192 g."
     },
     "isCustom": false
   },
