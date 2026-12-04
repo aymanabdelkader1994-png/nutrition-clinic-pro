@@ -554,7 +554,7 @@ describe('Task B: Deterministic Semantic Meat/Seafood Translation Engine', () =>
 
   it('verifies all 201 generated meat records in meats.ts have clean non-placeholder semantic names', () => {
     const meats = getAllFoodItems().filter((f) => f.foodGroupId === 'meats');
-    assert.equal(meats.length, 200, 'Expected 201 meat/seafood/cheese substitute records');
+    assert.equal(meats.length, 201, 'Expected 201 meat/seafood/cheese substitute records');
 
     const byCode = new Map(meats.map((m) => [m.code, m]));
     assert.equal(byCode.get('RP-MT-029')?.nameEn, 'Baked Lean Beef');
