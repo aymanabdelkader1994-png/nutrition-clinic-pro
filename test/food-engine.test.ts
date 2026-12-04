@@ -553,6 +553,23 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     assert.ok(pastry.notesEn?.includes('not the finished cream-filled mille-feuille dessert'));
   });
 
+  it('adds a sourced boiled-beef reference while disclosing its specific imported cut', () => {
+    const beef = getFoodItemById('food_meat_usda_174730_boiled_beef')!;
+    assert.ok(beef);
+    assert.equal(beef.sourceId, 'usda_fdc');
+    assert.equal(beef.sourceRecordId, '174730');
+    assert.equal(beef.preparationState, 'boiled');
+    assert.equal(beef.compositionBasis, 'analytical_table');
+    assert.equal(beef.nutrients100g.caloriesKcal, 126);
+    assert.equal(beef.nutrients100g.proteinG, 24.2);
+    assert.equal(beef.nutrients100g.fatG, 3.26);
+    assert.equal(beef.nutrients100g.carbsG, 0);
+    assert.ok(beef.notesEn?.includes('not a universal average for all local beef cuts'));
+
+    const search = searchFoodItems(getAllFoodItems(), 'لحم مسلوق عادي');
+    assert.ok(search.some((food) => food.id === 'food_meat_usda_174730_boiled_beef'));
+  });
+
   it('keeps cooked orzo usable while clearly marking the USDA cooked-pasta proxy as an estimate', () => {
     const orzo = getFoodItemById('food_starch_rp_rp_st_053')!;
     assert.ok(orzo);
