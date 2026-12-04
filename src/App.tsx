@@ -88,8 +88,8 @@ export default function App() {
 
   // Macronutrient State
   const [selectedDietPreset, setSelectedDietPreset] = useState<DietaryApproachPresetId | 'custom'>('balanced_clinical');
-  const [carbsPercent, setCarbsPercent] = useState<number>(35);
-  const [proteinPercent, setProteinPercent] = useState<number>(35);
+  const [carbsPercent, setCarbsPercent] = useState<number>(50);
+  const [proteinPercent, setProteinPercent] = useState<number>(20);
   const [fatPercent, setFatPercent] = useState<number>(30);
 
   // Accordion toggle for equation citations
