@@ -1437,13 +1437,13 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     assert.equal(mixedComposite.observedTotals.proteinG, scaledChicken.proteinG);
   });
 
-  it('REM-05: sets carbCalculationBasis=unspecified on all 296 exchange_only records while preserving analytical bases and null nutrients', () => {
+  it('REM-05: sets carbCalculationBasis=unspecified on all 294 exchange_only records while preserving analytical bases and null nutrients', () => {
     const all = getAllFoodItems();
     const exchangeOnlyItems = all.filter((f) => f.compositionBasis === 'exchange_only');
     const nonExchangeItems = all.filter((f) => f.compositionBasis !== 'exchange_only');
 
-    assert.equal(exchangeOnlyItems.length, 296, 'Expected exactly 296 exchange_only catalog records');
-    assert.equal(nonExchangeItems.length, 380, 'Expected exactly 380 non-exchange_only catalog records');
+    assert.equal(exchangeOnlyItems.length, 294, 'Expected exactly 294 exchange_only catalog records');
+    assert.equal(nonExchangeItems.length, 382, 'Expected exactly 382 non-exchange_only catalog records');
 
     const coreTrackedKeys: Array<keyof FoodNutrientProfile100g> = [
       'caloriesKcal',
