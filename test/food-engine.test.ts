@@ -512,8 +512,8 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     const analyticalOrReviewedItems = allItems.filter(
       (f) => f.sourceId === 'usda_fdc' || f.sourceId === 'egyptian_nni_2006' || f.sourceId === 'clinic_reviewed'
     );
-    assert.equal(exchangeOnlyItems.length, 296, `Expected strictly 296 exchange_only items, got ${exchangeOnlyItems.length}`);
-    assert.equal(analyticalOrReviewedItems.length, 380, `Expected 380 analytical/reviewed items, got ${analyticalOrReviewedItems.length}`);
+    assert.equal(exchangeOnlyItems.length, 295, `Expected strictly 295 exchange_only items after USDA puff-pastry verification, got ${exchangeOnlyItems.length}`);
+    assert.equal(analyticalOrReviewedItems.length, 381, `Expected 381 analytical/reviewed items after USDA puff-pastry verification, got ${analyticalOrReviewedItems.length}`);
 
     // Verify all 4 macros, availableCarbsG, and micronutrients are strictly null on exchange_only items
     for (const item of exchangeOnlyItems) {
@@ -533,6 +533,24 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
       assert.ok(item.nutrients100g.missingNutrientKeys.includes('fiberG'));
       assert.ok(item.nutrients100g.missingNutrientKeys.includes('sodiumMg'));
     }
+  });
+
+  it('verifies raw frozen puff pastry against USDA FDC 172790 without confusing it with filled mille-feuille', () => {
+    const pastry = getFoodItemById('food_starch_rp_rp_st_112')!;
+    assert.ok(pastry);
+    assert.equal(pastry.sourceId, 'usda_fdc');
+    assert.equal(pastry.sourceRecordId, '172790');
+    assert.equal(pastry.compositionBasis, 'analytical_table');
+    assert.equal(pastry.verificationStatus, 'verified_standard');
+    assert.equal(pastry.preparationState, 'raw');
+    assert.equal(pastry.nutrients100g.caloriesKcal, 551);
+    assert.equal(pastry.nutrients100g.carbsG, 45.1);
+    assert.equal(pastry.nutrients100g.proteinG, 7.3);
+    assert.equal(pastry.nutrients100g.fatG, 38.1);
+    assert.equal(pastry.nutrients100g.fiberG, 1.5);
+    assert.equal(pastry.nutrients100g.transFatG, null);
+    assert.deepEqual(pastry.nutrients100g.missingNutrientKeys, ['transFatG']);
+    assert.ok(pastry.notesEn?.includes('not the finished cream-filled mille-feuille dessert'));
   });
 
   it('verifies bilingual search across newly added foods in Arabic and English', () => {
