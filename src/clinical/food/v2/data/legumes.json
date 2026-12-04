@@ -8,8 +8,16 @@
         "en": "Ful Medames (Egyptian Stewed Fava Beans, Cooked Plain)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "فول مدمس",
+          "فول مدمس سادة",
+          "فول مطبوخ"
+        ],
+        "en": [
+          "ful medames",
+          "egyptian fava beans",
+          "stewed fava beans"
+        ]
       },
       "searchTerms": [
         "ful",
