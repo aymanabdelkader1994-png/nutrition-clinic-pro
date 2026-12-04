@@ -173,11 +173,11 @@
           "id": "portion_lentils_half_cup",
           "name": {
             "ar": "نصف كوب عدس مطبوخ (~100 جم، بديل بقوليات واحد)",
-            "en": "0.5 Cup Cooked Lentils (~100g, 1 Plant Protein Exchange)"
+            "en": "1/2 Cup Cooked Lentils (~100g, 1 Plant Protein Exchange)"
           },
           "measure": {
             "ar": "نصف كوب مطبوخ (~100 جم)",
-            "en": "0.5 cup cooked (~100g)"
+            "en": "1/2 cup cooked (~100g)"
           },
           "gramWeight": 100,
           "isDefault": true
@@ -194,8 +194,8 @@
       }
     ],
     "notes": {
-      "ar": "عدس مسلوق؛ غني بالألياف الغذائية والحديد وحمض الفوليك. حصة 0.5 كوب مطبوخ (~100 جم) موثقة بجدول بدائل ADA/AND (2014 ص 0.006934125804853888 ص 16) كبديل نشويات + بديل لحوم خفيفة الدسم. السجل القياسي المرجعي لمرجع USDA 16070 — يرتبط بسجل RegimePlan (RP-LEG-002).",
-      "en": "Boiled brown/green lentils; high in soluble fiber, folate, and non-heme iron. 0.5 cup cooked portion (~100g) verified in ADA/AND Choose Your Foods (2014, p. 0.006934125804853888, p. 16) as 1 Starch + 1 Lean Meat exchange. Canonical reference for USDA NDB 16070; cross-referenced with RP-LEG-002."
+      "ar": "عدس مسلوق؛ غني بالألياف الغذائية والحديد وحمض الفوليك. حصة 1/2 كوب مطبوخ (~100 جم) موثقة بجدول بدائل ADA/AND (2014 ص 14 / 2019 ص 16) كبديل نشويات + بديل لحوم خفيفة الدسم. السجل القياسي المرجعي لمرجع USDA 16070 — يرتبط بسجل RegimePlan (RP-LEG-002).",
+      "en": "Boiled brown/green lentils; high in soluble fiber, folate, and non-heme iron. 1/2 cup cooked portion (~100g) verified in ADA/AND Choose Your Foods (2014, p. 14 / 2019, p. 16) as 1 Starch + 1 Lean Meat exchange. Canonical reference for USDA NDB 16070; cross-referenced with RP-LEG-002."
     },
     "isCustom": false
   },
@@ -355,7 +355,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 99,
           "isDefault": true
@@ -368,7 +368,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16070). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 99 جم (نصف كوب). سجل بديل RegimePlan (99 جم) المرتبط بمرجع USDA 16070؛ يطابق السجل المرجعي الأساسي متعدد الحصص food_lentils_brown_cooked (USDA-16070).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16070). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 99g (0.5 cup). RegimePlan exchange sibling (99g) for USDA NDB 16070; cross-referenced with canonical multi-portion record food_lentils_brown_cooked (USDA-16070)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16070). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 99g (1/2 cup). RegimePlan exchange sibling (99g) for USDA NDB 16070; cross-referenced with canonical multi-portion record food_lentils_brown_cooked (USDA-16070)."
     },
     "isCustom": false
   },
@@ -434,7 +434,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 82,
           "isDefault": true
@@ -447,7 +447,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16057). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 82 جم (نصف كوب). سجل البقوليات الأساسي (82 جم) المرتبط بمرجع USDA 16057؛ يرتبط بالسجل المماثل ضمن قائمة بدائل اللحوم النباتية RP-MT-003 (78 جم).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16057). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 82g (0.5 cup). Primary legumes entry (82g) for USDA NDB 16057; cross-referenced with meat-substitutes companion RP-MT-003 (78g, USDA NDB 16057)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16057). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 82g (1/2 cup). Primary legumes entry (82g) for USDA NDB 16057; cross-referenced with meat-substitutes companion RP-MT-003 (78g, USDA NDB 16057)."
     },
     "isCustom": false
   },
@@ -513,7 +513,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 86,
           "isDefault": true
@@ -526,7 +526,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16015). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 86 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16015). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 86g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16015). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 86g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -607,7 +607,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 89,
           "isDefault": true
@@ -620,7 +620,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 89 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 89g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 89g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -686,7 +686,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 99,
           "isDefault": true
@@ -699,7 +699,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16109). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 99 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16109). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 99g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16109). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 99g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -953,7 +953,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 96,
           "isDefault": true
@@ -966,7 +966,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16072). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 96 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16072). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 96g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16072). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 96g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -1034,7 +1034,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 84,
           "isDefault": true
@@ -1047,7 +1047,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16038). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 84 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16038). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 84g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16038). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 84g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -1113,7 +1113,7 @@
           },
           "measure": {
             "ar": "ثلاثة أرباع كوب",
-            "en": "0.75 cup"
+            "en": "3/4 cup"
           },
           "gramWeight": 120,
           "isDefault": true
@@ -1126,7 +1126,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 11212). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 120 جم (ثلاثة أرباع كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11212). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 120g (0.75 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 11212). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 120g (3/4 cup)."
     },
     "isCustom": false
   },
@@ -1192,7 +1192,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 105,
           "isDefault": true
@@ -1205,7 +1205,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16081). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 105 جم (نصف كوب). سجل البقوليات الأساسي للماش المطبوخ؛ يرتبط بالسجل المماثل ضمن قائمة بدائل اللحوم النباتية RP-MT-001 (105 جم).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16081). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 105g (0.5 cup). Primary legumes entry for Cooked Mung Beans; cross-referenced with meat-substitutes companion RP-MT-001 (105g)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16081). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 105g (1/2 cup). Primary legumes entry for Cooked Mung Beans; cross-referenced with meat-substitutes companion RP-MT-001 (105g)."
     },
     "isCustom": false
   },
@@ -1365,7 +1365,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 80,
           "isDefault": true
@@ -1378,7 +1378,7 @@
     ],
     "notes": {
       "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16043). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 80 جم (نصف كوب).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16043). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 80g (0.5 cup)."
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16043). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 80g (1/2 cup)."
     },
     "isCustom": false
   },
@@ -1538,7 +1538,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 97,
           "isDefault": true
@@ -1551,7 +1551,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 97 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 97g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 97g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -1632,7 +1632,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 93,
           "isDefault": true
@@ -1645,7 +1645,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 93 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي للبسلة المجروشة المطبوخة؛ يرتبط بالسجل المماثل RP-MT-023 (93 جم).",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 93g (0.5 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Split Peas; cross-referenced with meat-substitutes companion RP-MT-023 (93g)."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 93g (1/2 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Split Peas; cross-referenced with meat-substitutes companion RP-MT-023 (93g)."
     },
     "isCustom": false
   },
@@ -1726,7 +1726,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 100,
           "isDefault": true
@@ -1739,7 +1739,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 100 جم (ثلثا كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي للترمس المطبوخ؛ يرتبط بالسجل المماثل RP-MT-022 (100 جم).",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 100g (0.6666666666666666 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Lupini Beans; cross-referenced with meat-substitutes companion RP-MT-022 (100g)."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 100g (2/3 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Lupini Beans; cross-referenced with meat-substitutes companion RP-MT-022 (100g)."
     },
     "isCustom": false
   },
@@ -1820,7 +1820,7 @@
           },
           "measure": {
             "ar": "ثلث كوب",
-            "en": "0.3333333333333333 cup"
+            "en": "1/3 cup"
           },
           "gramWeight": 32,
           "isDefault": true
@@ -1833,7 +1833,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 32 جم (ثلث كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي للحمص المحمص؛ يرتبط بالسجل المماثل RP-MT-021 (32 جم).",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (0.3333333333333333 cup). Analytical 100g composition is unassayed. Primary legumes entry for Roasted Chickpeas; cross-referenced with meat-substitutes companion RP-MT-021 (32g)."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (1/3 cup). Analytical 100g composition is unassayed. Primary legumes entry for Roasted Chickpeas; cross-referenced with meat-substitutes companion RP-MT-021 (32g)."
     },
     "isCustom": false
   },
@@ -1914,7 +1914,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 98,
           "isDefault": true
@@ -1927,7 +1927,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 98 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي لدال توور المطبوخ؛ يرتبط بالسجل المماثل RP-MT-020 (98 جم).",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 98g (0.5 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Toor Dal; cross-referenced with meat-substitutes companion RP-MT-020 (98g)."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 98g (1/2 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Toor Dal; cross-referenced with meat-substitutes companion RP-MT-020 (98g)."
     },
     "isCustom": false
   },
@@ -2008,7 +2008,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 105,
           "isDefault": true
@@ -2021,7 +2021,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي لدال أوراد المطبوخ؛ يرتبط بالسجل المماثل RP-MT-019 (105 جم).",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 105g (0.5 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Urad Dal; cross-referenced with meat-substitutes companion RP-MT-019 (105g)."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 105g (1/2 cup). Analytical 100g composition is unassayed. Primary legumes entry for Cooked Urad Dal; cross-referenced with meat-substitutes companion RP-MT-019 (105g)."
     },
     "isCustom": false
   },
@@ -2196,7 +2196,7 @@
           },
           "measure": {
             "ar": "نصف كوب",
-            "en": "0.5 cup"
+            "en": "1/2 cup"
           },
           "gramWeight": 150,
           "isDefault": true
@@ -2209,7 +2209,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 150 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 150g (0.5 cup). Analytical 100g composition is unassayed."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 150g (1/2 cup). Analytical 100g composition is unassayed."
     },
     "isCustom": false
   },
@@ -2478,7 +2478,7 @@
           },
           "measure": {
             "ar": "ثلثا كوب",
-            "en": "0.6666666666666666 cup"
+            "en": "2/3 cup"
           },
           "gramWeight": 98,
           "isDefault": true
@@ -2491,7 +2491,7 @@
     ],
     "notes": {
       "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 98 جم (ثلثا كوب). التركيبة التحليلية لكل 100 جم غير محللة. سجل البقوليات الأساسي للحمص المعلب؛ يرتبط بالسجل المماثل RP-MT-017 (98 جم).",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 98g (0.6666666666666666 cup). Analytical 100g composition is unassayed. Primary legumes entry for Canned Chickpeas; cross-referenced with meat-substitutes companion RP-MT-017 (98g)."
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 98g (2/3 cup). Analytical 100g composition is unassayed. Primary legumes entry for Canned Chickpeas; cross-referenced with meat-substitutes companion RP-MT-017 (98g)."
     },
     "isCustom": false
   },
