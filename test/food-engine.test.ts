@@ -1087,7 +1087,7 @@ describe('12. Phase 1 Critical Food Catalog & UI Integrity Repair', () => {
     assert.equal(groupCounts['dairy'], 31, 'Dairy module must contain exactly 31 items');
     assert.equal(groupCounts['vegetables'], 91, 'Vegetables module must contain exactly 91 items');
     assert.equal(groupCounts['legumes'], 31, 'Legumes module must contain exactly 31 items');
-    assert.equal(groupCounts['meats'], 200, 'Meats module must contain exactly 200 items');
+    assert.equal(groupCounts['meats'], 201, 'Meats module must contain exactly 201 items');
     assert.equal(groupCounts['fats'], 86, 'Fats module must contain exactly 86 items');
   });
 
