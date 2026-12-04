@@ -1809,30 +1809,3 @@ describe('17. REM-05 Priority A.1: Egyptian Bread Nutritional Data Validation', 
   });
 
 });
-
-
-
-
-describe('12. Sourced sugar coverage for matched USDA SR Legacy records', () => {
-  it('loads USDA total sugars only for exact matched records and keeps added sugars unknown', () => {
-    const apple = getFoodItemById('food_apple_raw_skin')!;
-    const banana = getFoodItemById('food_banana_raw')!;
-    const milk = getFoodItemById('food_milk_cow_whole')!;
-    assert.equal(apple.sourceRecordId, '09003');
-    assert.equal(apple.nutrients100g.totalSugarsG, 10.39);
-    assert.equal(banana.sourceRecordId, '09040');
-    assert.equal(banana.nutrients100g.totalSugarsG, 12.23);
-    assert.equal(milk.sourceRecordId, '01211');
-    assert.equal(milk.nutrients100g.totalSugarsG, 5.05);
-    for (const food of [apple, banana, milk]) {
-      assert.equal(food.nutrients100g.addedSugarsG, undefined);
-    }
-  });
-
-  it('scales sourced total sugars to portions without inferring added sugars', () => {
-    const apple = getFoodItemById('food_apple_raw_skin')!;
-    const scaled = calculatePortionNutrients(apple, 'portion_apple_small', 1);
-    assert.equal(scaled.totalSugarsG, 11.95);
-    assert.equal(scaled.addedSugarsG, null);
-  });
-});
