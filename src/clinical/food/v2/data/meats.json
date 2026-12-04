@@ -8,8 +8,15 @@
         "en": "Chicken Breast, Meat Only, Raw (Skinless)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "صدور فراخ نيئة",
+          "صدر فراخ نيء",
+          "فراخ نيئة بدون جلد"
+        ],
+        "en": [
+          "raw chicken breast",
+          "skinless chicken breast raw"
+        ]
       },
       "searchTerms": [
         "chicken",
@@ -92,8 +99,15 @@
         "en": "Chicken Breast, Grilled / Roasted, Meat Only (Skinless)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "صدور فراخ مشوية",
+          "صدر فراخ مشوي",
+          "فراخ مشوية بدون جلد"
+        ],
+        "en": [
+          "grilled chicken breast",
+          "skinless grilled chicken"
+        ]
       },
       "searchTerms": [
         "chicken",
@@ -407,8 +421,15 @@
         "en": "Egg, Whole, Hard-Boiled"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "بيض مسلوق",
+          "بيضة مسلوقة",
+          "بيض كامل مسلوق"
+        ],
+        "en": [
+          "hard boiled egg",
+          "boiled whole egg"
+        ]
       },
       "searchTerms": [
         "egg",
@@ -4768,8 +4789,13 @@
         "en": "Boiled Chicken Breast"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "صدر فراخ مسلوق",
+          "صدور فراخ مسلوقة"
+        ],
+        "en": [
+          "boiled chicken breast"
+        ]
       },
       "searchTerms": [
         "meats",
@@ -18341,8 +18367,14 @@
         "en": "Beef, New Zealand Imported Manufacturing Beef, Cooked, Boiled"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "لحم بقري مسلوق",
+          "لحمة بقري مسلوقة"
+        ],
+        "en": [
+          "boiled beef",
+          "cooked boiled beef"
+        ]
       },
       "searchTerms": [
         "meats",
