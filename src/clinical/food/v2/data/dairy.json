@@ -19,6 +19,8 @@
         "whole milk"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "USDA-01211",
       "scientificName": "Bos taurus",
       "preparationState": "raw"
     },
@@ -101,6 +103,8 @@
         "calcium"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "USDA-01085",
       "scientificName": "Bos taurus",
       "preparationState": "raw"
     },
@@ -184,6 +188,8 @@
         "calcium"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "NNI-02-005",
       "scientificName": "Bubalus bubalis",
       "preparationState": "boiled"
     },
@@ -265,6 +271,8 @@
         "low-fat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "USDA-01117",
       "scientificName": "Lactobacillus bulgaricus fermented milk",
       "preparationState": "raw"
     },
@@ -364,6 +372,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-001",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -445,6 +455,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-002",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -534,6 +546,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-003",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -613,6 +627,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-004",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -702,6 +718,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-005",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -791,6 +809,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-006",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -880,6 +900,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-007",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -974,6 +996,8 @@
         "raw"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_whole",
+      "internalCode": "RP-DA-008",
       "preparationState": "raw"
     },
     "composition": {
@@ -1063,6 +1087,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-009",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1152,6 +1178,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-010",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1241,6 +1269,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-011",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1330,6 +1360,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-012",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1419,6 +1451,8 @@
         "raw"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-013",
       "preparationState": "raw"
     },
     "composition": {
@@ -1500,6 +1534,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-014",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1594,6 +1630,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_skim",
+      "internalCode": "RP-DA-015",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1673,6 +1711,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-016",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1767,6 +1807,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-017",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1861,6 +1903,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-018",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1955,6 +1999,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-019",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2049,6 +2095,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-020",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2143,6 +2191,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-021",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2237,6 +2287,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-022",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2331,6 +2383,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-023",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2425,6 +2479,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-024",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2519,6 +2575,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-025",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2613,6 +2671,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-026",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2707,6 +2767,8 @@
         "ready-to-eat"
       ],
       "groupId": "dairy",
+      "primaryExchangeCategoryId": "milk_lowfat",
+      "internalCode": "RP-DA-027",
       "preparationState": "ready-to-eat"
     },
     "composition": {
