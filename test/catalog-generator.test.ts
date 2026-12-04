@@ -4,7 +4,7 @@
  * Covers:
  * - Task A: Staged isolation, validation failures, and transactional rollback (9 failure modes)
  * - Task B: Deterministic semantic Arabic-to-English meat/seafood translation + negative guards + 200-item catalog check
- * - Task C: Provenance attribution, exchange-vs-analytical separation, and sentinel accuracy across all 676 records
+ * - Task C: Provenance attribution, exchange-vs-analytical separation, and sentinel accuracy across all 677 records
  * - Task D: Dual-run isolated reproducibility SHA-256 verification (0 byte differences)
  */
 
@@ -579,7 +579,7 @@ describe('Task B: Deterministic Semantic Meat/Seafood Translation Engine', () =>
 });
 
 describe('Task C & D: Catalog Provenance Counts & Isolated Dual-Run Reproducibility', () => {
-  it('confirms exact 676-record provenance breakdown and analytical/exchange invariants', () => {
+  it('confirms exact 677-record provenance breakdown and analytical/exchange invariants', () => {
     const all = getAllFoodItems();
     assert.equal(all.length, 677);
 
