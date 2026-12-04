@@ -13076,4 +13076,69 @@ export const MEAT_FOOD_ITEMS: FoodItemRecord[] = [
     "notesAr": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 10). وزن الحصة البديلة: 35 جم (قطعة فيليه). التركيبة التحليلية لكل 100 جم غير محللة.",
     "notesEn": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 10). Standard exchange portion: 35g (35g portion). Analytical 100g composition is unassayed."
   }
+,
+  {
+    "id": "food_meat_usda_174730_boiled_beef",
+    "code": "USDA-174730",
+    "sourceId": "usda_fdc",
+    "nameEn": "Beef, New Zealand Imported Manufacturing Beef, Cooked, Boiled",
+    "nameAr": "لحم بقري مسلوق (قطع تصنيع مستوردة – مرجع USDA)",
+    "foodGroupId": "meats",
+    "primaryExchangeCategoryId": "meat_lean",
+    "preparationState": "boiled",
+    "verificationStatus": "verified_standard",
+    "compositionBasis": "analytical_table",
+    "isCustom": false,
+    "nutrients100g": {
+      "basisWeightG": 100,
+      "caloriesKcal": 126.0,
+      "carbsG": 0.0,
+      "availableCarbsG": null,
+      "carbCalculationBasis": "total_by_difference",
+      "proteinG": 24.2,
+      "fatG": 3.26,
+      "fiberG": 0.0,
+      "totalSugarsG": 0.0,
+      "saturatedFatG": 1.15,
+      "transFatG": 0.078,
+      "monounsaturatedFatG": 0.90,
+      "polyunsaturatedFatG": 0.25,
+      "cholesterolMg": 67.0,
+      "sodiumMg": 32.0,
+      "potassiumMg": 193.0,
+      "calciumMg": 6.0,
+      "ironMg": 1.78,
+      "waterG": 73.1,
+      "missingNutrientKeys": []
+    },
+    "portions": [
+      {
+        "id": "portion_beef_boiled_usda_3oz",
+        "portionNameEn": "3 oz serving (~85g)",
+        "portionNameAr": "حصة 3 أونصات (~85 جم)",
+        "householdMeasureEn": "3 oz",
+        "householdMeasureAr": "حوالي 85 جم",
+        "gramWeight": 85.0,
+        "exchangeCategory": "meat_lean",
+        "exchangeEquivalentFactor": 3.0,
+        "isDefaultServing": true
+      }
+    ],
+    "tags": [
+      "meats",
+      "beef",
+      "boiled",
+      "cooked",
+      "boiled beef",
+      "beef cooked boiled",
+      "لحم مسلوق",
+      "لحم بقري مسلوق",
+      "لحم مسلوق عادي",
+      "لحم بقري",
+      "لحم"
+    ],
+    "notesAr": "التركيبة التحليلية لكل 100 جم من USDA FoodData Central SR Legacy (FDC 174730): لحم بقري نيوزيلندي مستورد من فئة manufacturing beef، مطبوخ بالسلق. هذا مرجع تحليلي لصنف محدد وليس متوسطًا عامًا لكل قطع اللحم البقري المحلية؛ تختلف الدهون والسعرات حسب القطعية ونسبة الدهن.",
+    "notesEn": "Analytical composition per 100g from USDA FoodData Central SR Legacy (FDC 174730): New Zealand imported manufacturing beef, cooked, boiled. This is a specific reference cut, not a universal average for all local beef cuts; fat and energy vary with cut and trimming.",
+    "sourceRecordId": "174730"
+  }
 ];
