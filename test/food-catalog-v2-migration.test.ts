@@ -66,3 +66,25 @@ test('validator catches an analytical nutrient accidentally assigned to an excha
   };
   assert.ok(validateFoodCatalogV2([invalid]).some((issue) => issue.code === 'EXCHANGE_ONLY_HAS_ANALYTICAL_VALUE'));
 });
+
+
+test('NNI 2006 direct-match imports retain source locators and unknown carbohydrate semantics', () => {
+  const driedFigs = FOOD_CATALOG_V2.find((food) => food.identity.id === 'food_fruit_rp_rp_fr_031');
+  const rawChickenLiver = FOOD_CATALOG_V2.find((food) => food.identity.id === 'food_meat_rp_mt_047');
+  assert.ok(driedFigs);
+  assert.ok(rawChickenLiver);
+
+  assert.equal(driedFigs.composition.nutrients.caloriesKcal, 293);
+  assert.equal(driedFigs.composition.nutrients.carbsG, 66.6);
+  assert.equal(driedFigs.composition.nutrients.availableCarbsG, null);
+  assert.equal(driedFigs.composition.nutrients.carbCalculationBasis, 'unspecified');
+  assert.equal(driedFigs.composition.provenance.datasetId, 'egyptian_nni_2006');
+  assert.equal(driedFigs.composition.provenance.sourceFoodDescription, 'Figs dry');
+  assert.match(driedFigs.composition.provenance.locator ?? '', /p\. 58/);
+
+  assert.equal(rawChickenLiver.composition.nutrients.caloriesKcal, 122);
+  assert.equal(rawChickenLiver.composition.nutrients.ironMg, 10.5);
+  assert.equal(rawChickenLiver.composition.provenance.datasetId, 'egyptian_nni_2006');
+  assert.equal(rawChickenLiver.composition.provenance.sourceFoodDescription, 'Chicken liver');
+  assert.match(rawChickenLiver.composition.provenance.locator ?? '', /p\. 59/);
+});
