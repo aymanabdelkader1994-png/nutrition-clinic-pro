@@ -742,9 +742,9 @@ describe('11. Catalog Integrity Repair & Analytical Composition Verification', (
     assert.equal(buttermilk?.nutrients100g.caloriesKcal, 40.0);
   });
 
-  it('ensures all pagination artifacts are eliminated and catalog has 676 valid items', () => {
+  it('ensures all pagination artifacts are eliminated and catalog has 677 valid items', () => {
     const allItems = getAllFoodItems();
-    assert.equal(allItems.length, 676, 'Expected exactly 676 valid catalog records');
+    assert.equal(allItems.length, 677, 'Expected exactly 677 valid catalog records');
 
     const artifactItems = allItems.filter(
       (f) => f.nameAr.includes('صفحة') || f.nameEn.includes('صفحة')
@@ -759,7 +759,7 @@ describe('11. Catalog Integrity Repair & Analytical Composition Verification', (
 
     // Check unique IDs
     const idSet = new Set(allItems.map((f) => f.id));
-    assert.equal(idSet.size, 676, 'All 676 items must have strictly unique IDs');
+    assert.equal(idSet.size, 677, 'All 677 items must have strictly unique IDs');
 
     // Check non-empty bilingual names
     for (const item of allItems) {
@@ -796,7 +796,7 @@ describe('11. Catalog Integrity Repair & Analytical Composition Verification', (
 describe('12. Phase 1 Critical Food Catalog & UI Integrity Repair', () => {
   it('strictly validates code and ID uniqueness across all catalog records', () => {
     const allItems = getAllFoodItems();
-    assert.equal(allItems.length, 676);
+    assert.equal(allItems.length, 677);
 
     const idSet = new Set<string>();
     const codeSet = new Set<string>();
@@ -812,8 +812,8 @@ describe('12. Phase 1 Critical Food Catalog & UI Integrity Repair', () => {
       }
     }
 
-    assert.equal(idSet.size, 676, 'Expected 676 unique food IDs');
-    assert.equal(codeSet.size, 676, 'Expected 676 unique food codes');
+    assert.equal(idSet.size, 677, 'Expected 677 unique food IDs');
+    assert.equal(codeSet.size, 677, 'Expected 677 unique food codes');
   });
 
   it('verifies Pineapple and Kunafa codes are strictly disambiguated with stable IDs', () => {
@@ -1071,9 +1071,9 @@ describe('12. Phase 1 Critical Food Catalog & UI Integrity Repair', () => {
     }
   });
 
-  it('asserts deterministic master catalog partition across all 8 modules totaling 676 items', () => {
+  it('asserts deterministic master catalog partition across all 8 modules totaling 677 items', () => {
     const all = getAllFoodItems();
-    assert.equal(all.length, 676, 'Standard compiled catalog must contain exactly 676 items');
+    assert.equal(all.length, 677, 'Standard compiled catalog must contain exactly 677 items');
 
     const groupCounts: Record<string, number> = {};
     for (const item of all) {
