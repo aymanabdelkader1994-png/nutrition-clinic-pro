@@ -2212,7 +2212,7 @@
       "id": "food_occasion_rp_occ_021",
       "canonicalName": {
         "ar": "جلاش أو رقاق باللحم المفروم",
-        "en": "Phyllo / Roqaq Pie with Minced Meat (0.5 Palm)"
+        "en": "Phyllo / Roqaq Pie with Minced Meat (1/2 Palm)"
       },
       "aliases": {
         "ar": [],
@@ -2281,11 +2281,11 @@
           "id": "portion_food_occasion_rp_occ_021_serving",
           "name": {
             "ar": "حصة واحدة (نصف حجم كف اليد، ~80 جم؛ مرجع الدليل ~300 سعرة)",
-            "en": "1 Serving (0.5 palm size piece, ~80g; guide ref ~300 kcal)"
+            "en": "1 Serving (1/2 palm size piece, ~80g; guide ref ~300 kcal)"
           },
           "measure": {
             "ar": "نصف حجم كف اليد",
-            "en": "0.5 palm size piece"
+            "en": "1/2 palm size piece"
           },
           "gramWeight": 80,
           "isDefault": true
@@ -2304,7 +2304,7 @@
     ],
     "notes": {
       "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية نصف حجم كف اليد (80 جم، مرجع تقريبي ~300 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
-      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 0.5 palm size piece (80g, leaflet reference ~300 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/2 palm size piece (80g, leaflet reference ~300 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
     },
     "isCustom": false
   },
@@ -3334,7 +3334,7 @@
       "id": "food_occasion_rp_occ_032",
       "canonicalName": {
         "ar": "لب أسمر مصري (بذر بطيخ أسود)",
-        "en": "Egyptian Black Watermelon Seeds (El-Leb El-Asmar, 0.125 kg)"
+        "en": "Egyptian Black Watermelon Seeds (El-Leb El-Asmar, 1/8 kg)"
       },
       "aliases": {
         "ar": [],
@@ -3403,11 +3403,11 @@
           "id": "portion_food_occasion_rp_occ_032_serving",
           "name": {
             "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~604 سعرة)",
-            "en": "1 Serving (0.125 kg (125g), ~125g; guide ref ~604 kcal)"
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~604 kcal)"
           },
           "measure": {
             "ar": "ثمن كيلو (125 جم)",
-            "en": "0.125 kg (125g)"
+            "en": "1/8 kg (125g)"
           },
           "gramWeight": 125,
           "isDefault": true
@@ -3426,7 +3426,7 @@
     ],
     "notes": {
       "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~604 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
-      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 0.125 kg (125g) (125g, leaflet reference ~604 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~604 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
     },
     "isCustom": false
   },
@@ -3436,7 +3436,7 @@
       "id": "food_occasion_rp_occ_033",
       "canonicalName": {
         "ar": "لب سوري (بذور دوار الشمس بقشرها)",
-        "en": "Syrian Sunflower Seeds (El-Leb El-Souri, 0.125 kg)"
+        "en": "Syrian Sunflower Seeds (El-Leb El-Souri, 1/8 kg)"
       },
       "aliases": {
         "ar": [],
@@ -3505,11 +3505,11 @@
           "id": "portion_food_occasion_rp_occ_033_serving",
           "name": {
             "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~584 سعرة)",
-            "en": "1 Serving (0.125 kg (125g), ~125g; guide ref ~584 kcal)"
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~584 kcal)"
           },
           "measure": {
             "ar": "ثمن كيلو (125 جم)",
-            "en": "0.125 kg (125g)"
+            "en": "1/8 kg (125g)"
           },
           "gramWeight": 125,
           "isDefault": true
@@ -3528,7 +3528,7 @@
     ],
     "notes": {
       "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~584 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
-      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 0.125 kg (125g) (125g, leaflet reference ~584 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~584 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
     },
     "isCustom": false
   },
@@ -3538,7 +3538,7 @@
       "id": "food_occasion_rp_occ_034",
       "canonicalName": {
         "ar": "لب أبيض مصري (بذور القرع/اليقطين)",
-        "en": "Egyptian White Pumpkin Seeds (El-Leb El-Abyad, 0.125 kg)"
+        "en": "Egyptian White Pumpkin Seeds (El-Leb El-Abyad, 1/8 kg)"
       },
       "aliases": {
         "ar": [],
@@ -3607,11 +3607,11 @@
           "id": "portion_food_occasion_rp_occ_034_serving",
           "name": {
             "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~446 سعرة)",
-            "en": "1 Serving (0.125 kg (125g), ~125g; guide ref ~446 kcal)"
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~446 kcal)"
           },
           "measure": {
             "ar": "ثمن كيلو (125 جم)",
-            "en": "0.125 kg (125g)"
+            "en": "1/8 kg (125g)"
           },
           "gramWeight": 125,
           "isDefault": true
@@ -3630,7 +3630,7 @@
     ],
     "notes": {
       "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~446 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
-      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 0.125 kg (125g) (125g, leaflet reference ~446 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~446 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
     },
     "isCustom": false
   },
@@ -3640,7 +3640,7 @@
       "id": "food_occasion_rp_occ_035",
       "canonicalName": {
         "ar": "لب خشب مصري",
-        "en": "Egyptian Wood / Squash Seeds (El-Leb El-Khashab, 0.125 kg)"
+        "en": "Egyptian Wood / Squash Seeds (El-Leb El-Khashab, 1/8 kg)"
       },
       "aliases": {
         "ar": [],
@@ -3709,11 +3709,11 @@
           "id": "portion_food_occasion_rp_occ_035_serving",
           "name": {
             "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~450 سعرة)",
-            "en": "1 Serving (0.125 kg (125g), ~125g; guide ref ~450 kcal)"
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~450 kcal)"
           },
           "measure": {
             "ar": "ثمن كيلو (125 جم)",
-            "en": "0.125 kg (125g)"
+            "en": "1/8 kg (125g)"
           },
           "gramWeight": 125,
           "isDefault": true
@@ -3732,7 +3732,7 @@
     ],
     "notes": {
       "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~450 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
-      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 0.125 kg (125g) (125g, leaflet reference ~450 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~450 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
     },
     "isCustom": false
   },
@@ -3742,7 +3742,7 @@
       "id": "food_occasion_rp_occ_036",
       "canonicalName": {
         "ar": "لب بطيخ أصفر/أحمر مصري",
-        "en": "Egyptian Salted Watermelon Seeds (Leb El-Bateekh, 0.125 kg)"
+        "en": "Egyptian Salted Watermelon Seeds (Leb El-Bateekh, 1/8 kg)"
       },
       "aliases": {
         "ar": [],
@@ -3811,11 +3811,11 @@
           "id": "portion_food_occasion_rp_occ_036_serving",
           "name": {
             "ar": "حصة واحدة (ثمن كيلو (125 جم)، ~125 جم؛ مرجع الدليل ~680 سعرة)",
-            "en": "1 Serving (0.125 kg (125g), ~125g; guide ref ~680 kcal)"
+            "en": "1 Serving (1/8 kg (125g), ~125g; guide ref ~680 kcal)"
           },
           "measure": {
             "ar": "ثمن كيلو (125 جم)",
-            "en": "0.125 kg (125g)"
+            "en": "1/8 kg (125g)"
           },
           "gramWeight": 125,
           "isDefault": true
@@ -3834,7 +3834,7 @@
     ],
     "notes": {
       "ar": "الدليل المصري المصور لأطعمة المناسبات والأعياد: الحصة القياسية ثمن كيلو (125 جم) (125 جم، مرجع تقريبي ~680 سعرة). المغذيات لكل 100 جم غير محللة (exchange_only) وصنف مركب يتطلب مراجعة سريرية.",
-      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 0.125 kg (125g) (125g, leaflet reference ~680 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
+      "en": "Egyptian Holiday & Occasions Visual Guide: standard serving 1/8 kg (125g) (125g, leaflet reference ~680 kcal). 100g nutrient composition is unassayed (exchange_only null); composite item requiring clinical review."
     },
     "isCustom": false
   }
