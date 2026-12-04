@@ -19,6 +19,8 @@
         "mediterranean"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "USDA-04053",
       "scientificName": "Olea europaea",
       "preparationState": "raw"
     },
@@ -121,6 +123,8 @@
         "minerals"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "NNI-06-004",
       "scientificName": "Sesamum indicum",
       "preparationState": "raw"
     },
@@ -222,6 +226,8 @@
         "egyptian"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "NNI-06-008",
       "scientificName": "Linum usitatissimum",
       "preparationState": "raw"
     },
@@ -305,6 +311,8 @@
         "بذور"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-001",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -402,6 +410,8 @@
         "بذور خشخاش"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-002",
       "preparationState": "dried"
     },
     "composition": {
@@ -500,6 +510,8 @@
         "بذور هيمب"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-003",
       "preparationState": "raw"
     },
     "composition": {
@@ -582,6 +594,8 @@
         "صنوبر"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-004",
       "preparationState": "raw"
     },
     "composition": {
@@ -667,6 +681,8 @@
         "بذور يقطين"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-005",
       "preparationState": "roasted"
     },
     "composition": {
@@ -765,6 +781,8 @@
         "بذور يقطين"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-006",
       "preparationState": "raw"
     },
     "composition": {
@@ -848,6 +866,8 @@
         "لب سوري"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-007",
       "preparationState": "roasted"
     },
     "composition": {
@@ -946,6 +966,8 @@
         "لب سوري"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-008",
       "preparationState": "roasted"
     },
     "composition": {
@@ -1030,6 +1052,8 @@
         "لب عباد الشمس نيء"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-009",
       "preparationState": "raw"
     },
     "composition": {
@@ -1114,6 +1138,8 @@
         "سمسم"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-010",
       "preparationState": "dried"
     },
     "composition": {
@@ -1199,6 +1225,8 @@
         "بذور الكتان"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-011",
       "preparationState": "raw"
     },
     "composition": {
@@ -1284,6 +1312,8 @@
         "بذور الشيا"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-012",
       "preparationState": "dried"
     },
     "composition": {
@@ -1367,6 +1397,8 @@
         "جوز"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-013",
       "preparationState": "raw"
     },
     "composition": {
@@ -1452,6 +1484,8 @@
         "سمسم"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-014",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1536,6 +1570,8 @@
         "زبدة نباتية"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-015",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1634,6 +1670,8 @@
         "جبنة"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-016",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1732,6 +1770,8 @@
         "جبن"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-017",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1830,6 +1870,8 @@
         "جبن"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-018",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -1928,6 +1970,8 @@
         "جبنة معالجة"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-019",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2011,6 +2055,8 @@
         "جبنة"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-020",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2096,6 +2142,8 @@
         "جرير"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-021",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2181,6 +2229,8 @@
         "روكفور"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-022",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2265,6 +2315,8 @@
         "جبنة بري"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-023",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2350,6 +2402,8 @@
         "جودا"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-024",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2434,6 +2488,8 @@
         "جبنة سويسرية"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-025",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2517,6 +2573,8 @@
         "جبنة"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-026",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2602,6 +2660,8 @@
         "حلوم"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-027",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2700,6 +2760,8 @@
         "جبنة بارميزان"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-028",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2783,6 +2845,8 @@
         "جبنة شيدر"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-029",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -2868,6 +2932,8 @@
         "مكسرات"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-030",
       "preparationState": "raw"
     },
     "composition": {
@@ -2953,6 +3019,8 @@
         "مكسرات"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-031",
       "preparationState": "roasted"
     },
     "composition": {
@@ -3036,6 +3104,8 @@
         "مكسرات"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-032",
       "preparationState": "roasted"
     },
     "composition": {
@@ -3119,6 +3189,8 @@
         "مكسرات"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-033",
       "preparationState": "raw"
     },
     "composition": {
@@ -3201,6 +3273,8 @@
         "زبدة لوز"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-034",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3286,6 +3360,8 @@
         "فول سوداني"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-035",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3367,6 +3443,8 @@
         "أفوكادو"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-036",
       "preparationState": "raw"
     },
     "composition": {
@@ -3449,6 +3527,8 @@
         "زيتون أخضر"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-037",
       "preparationState": "canned"
     },
     "composition": {
@@ -3531,6 +3611,8 @@
         "زيتون أسود"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-038",
       "preparationState": "canned"
     },
     "composition": {
@@ -3613,6 +3695,8 @@
         "كريمة شوفان"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-039",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3710,6 +3794,8 @@
         "كريمة كاجو"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-040",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3807,6 +3893,8 @@
         "جبنة كاجو"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-041",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -3905,6 +3993,8 @@
         "تومية"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-042",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4002,6 +4092,8 @@
         "سلطة طحينة"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-043",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4099,6 +4191,8 @@
         "صلصة ثاوزند آيلاند"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-044",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4183,6 +4277,8 @@
         "صلصة خل وزيت"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-045",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4280,6 +4376,8 @@
         "صلصة سيزر"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-046",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4364,6 +4462,8 @@
         "صلصة رانش"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-047",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4445,6 +4545,8 @@
         "مايونيز"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-048",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4527,6 +4629,8 @@
         "زيت بذرة القطن"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-049",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4611,6 +4715,8 @@
         "زيت صويا"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-050",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4693,6 +4799,8 @@
         "زيت بذور اليقطين"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-051",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4790,6 +4898,8 @@
         "زيت بذور العنب"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-052",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4874,6 +4984,8 @@
         "زيت عصفر"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-053",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -4958,6 +5070,8 @@
         "زيت بذر كتان"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-054",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5040,6 +5154,8 @@
         "زيت جوز"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-055",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5123,6 +5239,8 @@
         "مارجرين"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-056",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5205,6 +5323,8 @@
         "زيت نباتي"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-057",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5302,6 +5422,8 @@
         "زيت ذرة"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-058",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5386,6 +5508,8 @@
         "زيت سمسم"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-059",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5470,6 +5594,8 @@
         "زيت عباد الشمس"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-060",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5555,6 +5681,8 @@
         "لب"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-061",
       "preparationState": "dried"
     },
     "composition": {
@@ -5641,6 +5769,8 @@
         "جوز"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-062",
       "preparationState": "roasted"
     },
     "composition": {
@@ -5738,6 +5868,8 @@
         "دقيق لوز"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-064",
       "preparationState": "raw"
     },
     "composition": {
@@ -5835,6 +5967,8 @@
         "زيت أفوكادو"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-065",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -5920,6 +6054,8 @@
         "زيت كانولا"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-066",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -6002,6 +6138,8 @@
         "زيت زيتون"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-067",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -6086,6 +6224,8 @@
         "مكسرات مشكلة محمصة"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-068",
       "preparationState": "roasted"
     },
     "composition": {
@@ -6168,6 +6308,8 @@
         "بندق محمص"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-069",
       "preparationState": "roasted"
     },
     "composition": {
@@ -6252,6 +6394,8 @@
         "بيكان محمص"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-070",
       "preparationState": "roasted"
     },
     "composition": {
@@ -6336,6 +6480,8 @@
         "زبدة فستق"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-071",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -6433,6 +6579,8 @@
         "زبدة كاجو"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-072",
       "preparationState": "ready-to-eat"
     },
     "composition": {
@@ -6517,6 +6665,8 @@
         "مكاديميا نيئة"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-073",
       "preparationState": "raw"
     },
     "composition": {
@@ -6601,6 +6751,8 @@
         "جوز برازيلي"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-074",
       "preparationState": "raw"
     },
     "composition": {
@@ -6685,6 +6837,8 @@
         "بيكان نيء"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-075",
       "preparationState": "raw"
     },
     "composition": {
@@ -6769,6 +6923,8 @@
         "بندق نيء"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-076",
       "preparationState": "raw"
     },
     "composition": {
@@ -6853,6 +7009,8 @@
         "فستق مملح"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-077",
       "preparationState": "roasted"
     },
     "composition": {
@@ -6935,6 +7093,8 @@
         "فستق محمص"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-078",
       "preparationState": "roasted"
     },
     "composition": {
@@ -7017,6 +7177,8 @@
         "فستق نيء"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-079",
       "preparationState": "raw"
     },
     "composition": {
@@ -7100,6 +7262,8 @@
         "سوداني"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-080",
       "preparationState": "roasted"
     },
     "composition": {
@@ -7185,6 +7349,8 @@
         "سوداني"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-081",
       "preparationState": "roasted"
     },
     "composition": {
@@ -7287,6 +7453,8 @@
         "سوداني"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-082",
       "preparationState": "raw"
     },
     "composition": {
@@ -7369,6 +7537,8 @@
         "كاجو مملح"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-083",
       "preparationState": "roasted"
     },
     "composition": {
@@ -7453,6 +7623,8 @@
         "كاجو محمص"
       ],
       "groupId": "fats",
+      "primaryExchangeCategoryId": "fat",
+      "internalCode": "RP-FT-084",
       "preparationState": "roasted"
     },
     "composition": {
