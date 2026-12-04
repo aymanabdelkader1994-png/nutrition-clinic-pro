@@ -176,8 +176,15 @@
         "en": "Egyptian Buffalo Milk, Whole (Traditional High-Fat)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "لبن جاموسي",
+          "لبن جاموس",
+          "حليب جاموسي"
+        ],
+        "en": [
+          "egyptian buffalo milk",
+          "whole buffalo milk"
+        ]
       },
       "searchTerms": [
         "milk",
@@ -891,8 +898,14 @@
         "en": "Fresh Traditional Yogurt"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "زبادي بلدي",
+          "لبن رايب متخثر"
+        ],
+        "en": [
+          "traditional yogurt",
+          "plain traditional yogurt"
+        ]
       },
       "searchTerms": [
         "dairy",
