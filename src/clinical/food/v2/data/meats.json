@@ -673,11 +673,11 @@
           "id": "portion_quraish_quarter_cup_regimeplan",
           "name": {
             "ar": "ربع كوب جبن قريش (~56 جم، بديل لحوم خفيفة الدسم واحد)",
-            "en": "0.25 Cup Fresh Curd (~56g, 1 Lean Meat Exchange)"
+            "en": "1/4 Cup Fresh Curd (~56g, 1 Lean Meat Exchange)"
           },
           "measure": {
             "ar": "ربع كوب (~56 جم)",
-            "en": "0.25 cup (~56g)"
+            "en": "1/4 cup (~56g)"
           },
           "gramWeight": 56,
           "isDefault": false,
@@ -700,7 +700,7 @@
           },
           "measure": {
             "ar": "ربع كوب (~30 جم)",
-            "en": "0.25 cup / 30g (~30g)"
+            "en": "1/4 cup / 30g (~30g)"
           },
           "gramWeight": 30,
           "isDefault": false,
