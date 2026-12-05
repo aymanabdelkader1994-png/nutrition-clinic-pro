@@ -4,6 +4,10 @@ import { FOOD_CATALOG_V2_VALIDATION_ISSUES, getFoodCatalogV2Record } from '../sr
 import { getFoodItemById } from '../src/clinical/food';
 
 const expected = [
+  { id: 'food_meat_rp_mt_002', source: 'chickpeas', page: '55', kcal: 352, carbs: 58.3, protein: 20.3, fat: 4.2, fiber: 5.3, sodium: 50, potassium: 962, calcium: 127, iron: 6.7, water: 8.6, portionG: 34 },
+  { id: 'food_meat_rp_mt_085', source: 'Sardines', page: '61', kcal: 156, carbs: 0, protein: 19.2, fat: 8.8, fiber: 0, sodium: 91, potassium: 212, calcium: 34, iron: 0.92, water: 70, portionG: 36 },
+  { id: 'food_meat_rp_mt_159', source: 'Chicken luncheon', page: '61', kcal: 144, carbs: 5.5, protein: 18, fat: 5.5, fiber: 1.5, sodium: 1003, potassium: 300, calcium: 20, iron: 1.06, water: 67, portionG: 61 },
+  { id: 'food_dairy_rp_da_007', source: 'Yoghurt', page: '62', kcal: 64, carbs: 5.5, protein: 3.4, fat: 3.2, fiber: 0, sodium: 62, potassium: 180, calcium: 168, iron: 0.2, water: 87, portionG: 245 },
   { id: 'food_starch_rp_rp_st_049', source: 'Corn flakes', page: '55', kcal: 373, carbs: 82.3, protein: 6.2, fat: 2.1, fiber: 2, sodium: 646, potassium: 139, calcium: 15, iron: 1.4, water: 5, portionG: 17 },
   { id: 'food_starch_rp_rp_st_071', source: 'Corn starch', page: '55', kcal: 380, carbs: 94.5, protein: 0.2, fat: 0.1, fiber: 0, sodium: 5, potassium: 7, calcium: 0, iron: 0, water: 5, portionG: 16 },
   { id: 'food_fruit_rp_rp_fr_044', source: 'Apricots dried', page: '58', kcal: 282, carbs: 64.6, protein: 4.2, fat: 0.6, fiber: 3.2, sodium: 18, potassium: 1615, calcium: 86, iron: 5, water: 24, portionG: 24 },
