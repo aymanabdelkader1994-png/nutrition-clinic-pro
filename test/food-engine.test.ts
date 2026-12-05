@@ -512,8 +512,8 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     const analyticalOrReviewedItems = allItems.filter(
       (f) => f.sourceId === 'usda_fdc' || f.sourceId === 'egyptian_nni_2006' || f.sourceId === 'clinic_reviewed'
     );
-    assert.equal(exchangeOnlyItems.length, 290, `Expected 290 exchange_only items after four source-backed upgrades, got ${exchangeOnlyItems.length}`);
-    assert.equal(analyticalOrReviewedItems.length, 387, `Expected 387 source-backed analytical/reviewed items after four source-backed upgrades, got ${analyticalOrReviewedItems.length}`);
+    assert.equal(exchangeOnlyItems.length, 282, `Expected 282 exchange_only items after eight additional NNI direct matches, got ${exchangeOnlyItems.length}`);
+    assert.equal(analyticalOrReviewedItems.length, 395, `Expected 395 analytical/reviewed items after eight additional NNI direct matches, got ${analyticalOrReviewedItems.length}`);
 
     // Verify all 4 macros, availableCarbsG, and micronutrients are strictly null on exchange_only items
     for (const item of exchangeOnlyItems) {
@@ -676,12 +676,18 @@ describe('11. Catalog Integrity Repair & Analytical Composition Verification', (
     assert.equal(brownSugar?.nutrients100g.proteinG, 0.1);
     assert.equal(brownSugar?.nutrients100g.fatG, 0.0);
 
-    // Unverified or variable syrups, flours, and commercial starches remain exchange_only with null nutrients
+    // Unverified or variable syrups, flours, and commercial starches remain exchange_only with null nutrients.
+    // Molasses (RP-ST-125) is excluded because it now has a direct NNI 2006 composition match.
+    const molasses = allItems.find((f) => f.code === 'RP-ST-125');
+    assert.ok(molasses);
+    assert.equal(molasses?.sourceId, 'egyptian_nni_2006');
+    assert.equal(molasses?.compositionBasis, 'analytical_table');
+    assert.equal(molasses?.nutrients100g.caloriesKcal, 280);
+    assert.equal(molasses?.nutrients100g.carbsG, 70);
     for (const code of [
       'RP-ST-122',
       'RP-ST-123',
       'RP-ST-124',
-      'RP-ST-125',
       'RP-ST-126',
       'RP-ST-120',
       'RP-ST-071',
@@ -1460,13 +1466,13 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     assert.equal(mixedComposite.observedTotals.proteinG, scaledChicken.proteinG);
   });
 
-  it('REM-05: sets carbCalculationBasis=unspecified on all 290 exchange_only records while preserving analytical bases and null nutrients', () => {
+  it('REM-05: sets carbCalculationBasis=unspecified on all 282 exchange_only records while preserving analytical bases and null nutrients', () => {
     const all = getAllFoodItems();
     const exchangeOnlyItems = all.filter((f) => f.compositionBasis === 'exchange_only');
     const nonExchangeItems = all.filter((f) => f.compositionBasis !== 'exchange_only');
 
-    assert.equal(exchangeOnlyItems.length, 290, 'Expected exactly 290 exchange_only catalog records');
-    assert.equal(nonExchangeItems.length, 387, 'Expected exactly 387 non-exchange_only catalog records');
+    assert.equal(exchangeOnlyItems.length, 282, 'Expected exactly 282 exchange_only catalog records after eight direct NNI matches');
+    assert.equal(nonExchangeItems.length, 395, 'Expected exactly 395 non-exchange_only catalog records after eight direct NNI matches');
 
     const coreTrackedKeys: Array<keyof FoodNutrientProfile100g> = [
       'caloriesKcal',
