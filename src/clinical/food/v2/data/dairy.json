@@ -921,47 +921,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 64,
+        "carbsG": 5.5,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 3.4,
+        "fatG": 3.2,
+        "fiberG": 0,
+        "totalSugarsG": null,
+        "addedSugarsG": null,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 62,
+        "potassiumMg": 180,
+        "calciumMg": 168,
+        "ironMg": 0.2,
+        "waterG": 87,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
+          "cholesterolMg"
         ]
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Yoghurt",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition PDF p. 62, NNI 2006 Food Composition Table, row: Yoghurt",
+        "rationale": "Direct match to the NNI 2006 row 'Yoghurt' for plain traditional yogurt."
       }
     },
     "portions": [
@@ -986,8 +984,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 6). وزن الحصة البديلة: 245 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة نظراً لاختلاف العلامات التجارية.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 6). Standard dairy/milk-substitute exchange portion: 245g (1 cup). Analytical 100g composition is unassayed due to formulation/brand variability."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق مباشرة لصف Yoghurt في جدول NNI 2006. الكربوهيدرات COH منقولة كما وردت، وتظل الكربوهيدرات المتاحة غير محددة. تم الحفاظ على الحصة المنزلية/البديلة من مرجع RegimePlan 2026.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Yoghurt'. Direct match to the NNI 2006 row 'Yoghurt' for plain traditional yogurt. COH is transcribed as reported; available carbohydrate remains unspecified. The existing household/exchange portion is retained separately from composition data."
     },
     "isCustom": false
   },
