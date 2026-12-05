@@ -39,13 +39,13 @@ The 290 exchange-only records all have all four primary macros null and one hous
 
 ## 3. Prioritization rules
 
-- **Tier 1 — common Egyptian daily foods / high clinical utility:** foods commonly used in Egyptian meals or frequently relevant to weight, diabetes, dyslipidemia and protein planning. Verify exact raw/cooked state and edible portion first.
-- **Tier 2 — regular but more specific / less frequent:** local foods with narrower use, processed foods, selected fish/cheeses, and seasonal traditional drinks/snacks.
-- **Tier 3 — niche, imported, or composite/recipe-dependent:** do not force a generic proxy. Composite dishes require a defined recipe and yield; otherwise retain exchange-only status.
+- **Tier 1 — common Egyptian daily foods / high clinical utility:** staples and commonly used local foods, including core legumes, chicken, beef, eggs, common Egyptian fish, local vegetables, dairy and familiar cooking fats.
+- **Tier 2 — seasonal, occasional, processed or narrower-use foods:** traditional Ramadan/Eid foods and drinks, less frequent local products, and commonly available processed foods.
+- **Tier 3 — niche/imported or composite/recipe-dependent:** do not force a generic proxy. Composite dishes require a defined recipe and yield; otherwise retain exchange-only status.
 
-Priority is a work-order ranking, not a claim that all foods in a tier are equally common. Within each tier, direct defensible source matches should be handled before proxy candidates. Hidden duplicate/legacy IDs must be resolved to their canonical record before enrichment.
+The tiers are a work-order proposal based on Egyptian use and clinical utility, not measured consumption statistics. Within each tier, direct defensible source matches should be handled before proxy candidates. Hidden duplicate/legacy IDs must be resolved to their canonical record before enrichment.
 
-### Tier 1 — first enrichment batch (98 records)
+### Tier 1 — first enrichment batch (85 records)
 
 | Stable ID | Food (AR / EN) | Section | State | Existing portion (not yet revalidated) |
 |---|---|---|---|---|
@@ -58,7 +58,6 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_starch_rp_rp_st_125` | عسل أسود مصري (دبس قصب السكر) / Egyptian Black Honey (Sugarcane Molasses) | starches | cooked | 20g; ملعقة كبيرة; exchange 1 |
 | `food_fruit_rp_rp_fr_044` | مشمش مجفف (مشمشية) / Dried Apricots (Mishmishiya) | fruits | dried | 24g; 3 ملاعق كبيرة (4-5 أنصاف); exchange 1 |
 | `food_fruit_rp_rp_fr_055` | بلح أصفر/أحمر زغلول طازج / Fresh Zaghloul / Samani Dates (Balah) | fruits | raw | 38g; تمرتان ونصف; exchange 1 |
-| `food_fruit_rp_rp_fr_057` | قمر الدين جاف (لفائف مشمش) / Qamar el-Din (Dried Apricot Paste Sheet) | fruits | dried | 19g; قطعة مربعة; exchange 1 |
 | `food_fruit_rp_rp_fr_062` | عصير مانجو طبيعي غير محلى / Natural Mango Juice (No Added Sugar) | fruits | raw | 115g; نصف كوب; exchange 1 |
 | `food_veg_rp_rp_vg_001` | ملوخية خضراء طازجة نيئة / Fresh Molokhia Greens (Jute Mallow) | vegetables | raw | 86g; كوب أوراق مفرومة; exchange 1 |
 | `food_veg_rp_rp_vg_014` | كوسة مشوية بالفرن دون زيت / Grilled Zucchini (Fat-Free) | vegetables | grilled | 105g; نصف كوب; exchange 1 |
@@ -68,7 +67,6 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_veg_rp_rp_vg_028` | بصل مسلوق بالماء / Boiled Onions | vegetables | boiled | 105g; نصف كوب; exchange 1 |
 | `food_veg_rp_rp_vg_041` | جزر مشوي بالفرن دون زيت / Roasted Carrots | vegetables | roasted | 41g; نصف كوب; exchange 1 |
 | `food_veg_rp_rp_vg_060` | سلق بلدي طازج نيء / Raw Swiss Chard (Selq) | vegetables | raw | 36g; كوب أوراق; exchange 1 |
-| `food_veg_rp_rp_vg_065` | بصل شالوت صغير نيء / Raw Shallots | vegetables | raw | 30g; حبتان صغيرتان; exchange 1 |
 | `food_veg_rp_rp_vg_078` | طماطم كاملة مقشرة معلبة / Canned Whole Peeled Tomatoes | vegetables | canned | 120g; نصف كوب; exchange 1 |
 | `food_veg_rp_rp_vg_080` | ملوخية جافة ناشفة مطحونة / Dry Powdered Molokhia Leaves | vegetables | dried | 9g; ملعقتان كبيرتان بودرة; exchange 1 |
 | `food_veg_rp_rp_vg_081` | ورق عنب طازج/مسلوق / Boiled Grape Leaves (Waraq Enab) | vegetables | boiled | 43g; 8-10 ورقات مسلوقة; exchange 1 |
@@ -82,20 +80,16 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_legume_rp_leg_017` | بسلة مجروشة مطبوخة / Cooked Split Yellow/Green Peas | legumes | cooked | 93g; نصف كوب; exchange 1 |
 | `food_legume_rp_leg_018` | ترمس مطبوخ حلو / Cooked Lupini / Termis Beans | legumes | cooked | 100g; ثلثا كوب; exchange 1 |
 | `food_legume_rp_leg_019` | حمص محمص (قضامة) / Dry Roasted Chickpeas (Qedameh) | legumes | ready-to-eat | 32g; ثلث كوب; exchange 1 |
-| `food_legume_rp_leg_022` | دال حمص شانا مطبوخ / Cooked Chana Dal | legumes | cooked | 78g; 7 ملاعق كبيرة; exchange 1 |
 | `food_legume_rp_leg_023` | فول مدمس معلب مصفى / Canned Fava Beans (Drained) | legumes | ready-to-eat | 150g; نصف كوب; exchange 1 |
 | `food_legume_rp_leg_024` | فول أخضر حراتي طازج / Fresh Green Fava Beans (Harati) | legumes | raw | 150g; كوب ونصف; exchange 1 |
 | `food_legume_rp_leg_025` | عدس أصفر نيء / Raw Yellow Lentils | legumes | raw | 32g; ملعقتان كبيرتان ونصف; exchange 1 |
 | `food_legume_rp_leg_026` | حمص معلب مصفى / Canned Chickpeas (Drained) | legumes | ready-to-eat | 98g; ثلثا كوب; exchange 1 |
-| `food_legume_rp_leg_027` | دقيق حمص طبيعي / Chickpea Besan Flour | legumes | raw | 34g; 6 ملاعق كبيرة; exchange 1 |
 | `food_meat_rp_mt_002` | حمص نيء / Raw Dried Chickpeas | meats | raw | 34g; ملعقتان كبيرتان  ونصف; exchange 1 |
 | `food_meat_rp_mt_006` | دبوس فراخ بدون جلد مشوي / Grilled Skinless Chicken Drumstick | meats | grilled | 29g; نصف دبوس; exchange 1 |
 | `food_meat_rp_mt_007` | دبوس فراخ بدون جلد نيء / Raw Skinless Chicken Drumstick | meats | raw | 36g; نصف دبوس; exchange 1 |
 | `food_meat_rp_mt_014` | حمص بطحينة / Hummus with Tahini | meats | cooked | 115g; حصة معيارية; exchange 0 |
 | `food_meat_rp_mt_015` | طعمية / Egyptian Taameya / Falafel | meats | cooked | 60g; حبتان  ونصف; exchange 0 |
-| `food_meat_rp_mt_016` | دقيق حمص / Chickpea Flour (Besan) | meats | raw | 34g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_017` | حمص معلب / Canned Chickpeas (Drained) | meats | ready-to-eat | 98g; كوب; exchange 1 |
-| `food_meat_rp_mt_018` | دال حمص مطبوخ / Cooked Chana Dal (Split Chickpeas) | meats | cooked | 78g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_021` | حمص محمص / Roasted Chickpeas | meats | roasted | 32g; ثلث كوب; exchange 1 |
 | `food_meat_rp_mt_022` | ترمس مطبوخ / Cooked Lupini Beans (Termis) | meats | cooked | 100g; كوب; exchange 1 |
 | `food_meat_rp_mt_023` | بسلة مجروشة مطبوخة / Cooked Split Peas | meats | cooked | 93g; نصف كوب; exchange 1 |
@@ -107,8 +101,6 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_meat_rp_mt_077` | كابوريا مقلدة / Imitation Crab (Surimi) | meats | cooked | 92g; 5 أصابع; exchange 1 |
 | `food_meat_rp_mt_081` | جمبري نهري مطبوخ / Cooked Freshwater Shrimp | meats | cooked | 42g; حبة; exchange 1 |
 | `food_meat_rp_mt_085` | سردين طازج نيء / Raw Fresh Sardines | meats | raw | 36g; 36 جم; exchange 1 |
-| `food_meat_rp_mt_109` | سجق فراخ / Chicken Sausage | meats | cooked | 45g; إصبع; exchange 1 |
-| `food_meat_rp_mt_111` | جناح فراخ مقلي / Fried Chicken Wing | meats | fried | 27g; 27 جم; exchange 1 |
 | `food_meat_rp_mt_115` | ورك فراخ بدون جلد مقلي / Fried Skinless Chicken Thigh | meats | fried | 25g; ورك متوسط  )07 غ(; exchange 1 |
 | `food_meat_rp_mt_116` | صدر فراخ مقلي / Fried Chicken Breast | meats | fried | 21g; صدر متوسط  )021 غ(; exchange 1 |
 | `food_meat_rp_mt_120` | جبنة بيضاء لايت / Light White Cheese (Reduced-Fat Feta) | meats | cooked | 58g; 58 جم; exchange 1 |
@@ -119,36 +111,31 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_meat_rp_mt_139` | بلطي مقلي / Fried Tilapia | meats | fried | 31g; قطعة فيليه  )501 غ(; exchange 1 |
 | `food_meat_rp_mt_145` | لحم ضاني مسلوق / Boiled Lamb | meats | boiled | 24g; 24 جم; exchange 1 |
 | `food_meat_rp_mt_146` | لحم بقري مفروم مشوح / Sautéed Ground Beef | meats | cooked | 26g; 26 جم; exchange 1 |
-| `food_meat_rp_mt_149` | لحم ضاني مفروم نيء / Raw Ground Lamb | meats | raw | 42g; 42 جم; exchange 1 |
 | `food_meat_rp_mt_152` | كبدة بقري مقلية / Pan-Fried Beef Liver | meats | fried | 28g; شريحة  )58 غ( = 3 حصص; exchange 1 |
-| `food_meat_rp_mt_153` | لحم ضاني في الفرن / Baked Lamb | meats | baked | 27g; 27 جم; exchange 1 |
-| `food_meat_rp_mt_154` | لحم ضاني مشوي / Grilled Lamb | meats | grilled | 29g; 29 جم; exchange 1 |
-| `food_meat_rp_mt_155` | لحم ضاني نيء / Raw Lamb | meats | raw | 41g; 41 جم; exchange 1 |
 | `food_meat_rp_mt_156` | لحم بقري مفروم في الفرن / Baked Ground Beef | meats | baked | 28g; 28 جم; exchange 1 |
 | `food_meat_rp_mt_157` | لحم بقري مفروم مشوي / Grilled Ground Beef | meats | grilled | 27g; 27 جم; exchange 1 |
 | `food_meat_rp_mt_158` | لحم بقري مفروم نيء / Raw Ground Beef | meats | raw | 41g; 41 جم; exchange 1 |
-| `food_meat_rp_mt_159` | لانشون فراخ / Chicken Luncheon Meat | meats | cooked | 61g; حصة معيارية; exchange 1 |
-| `food_meat_rp_mt_160` | ناجتس فراخ / Chicken Nuggets | meats | cooked | 49g; حبتان  ونصف; exchange 1 |
 | `food_meat_rp_mt_161` | كبدة فراخ مقلية / Pan-Cooked / Fried Chicken Liver | meats | fried | 27g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_162` | فراخ مشوية على الفحم / Charcoal-Grilled Chicken | meats | grilled | 26g; ربع فرخة  )051 غ(; exchange 1 |
 | `food_meat_rp_mt_165` | فراخ بانيه / Breaded Chicken Cutlet (Pané) | meats | cooked | 30g; صدر متوسط  )561 غ(; exchange 1 |
+| `food_meat_rp_mt_170` | سجق بقري مشوي / Grilled Beef Sausage | meats | grilled | 38g; 38 جم; exchange 1 |
+| `food_meat_rp_mt_171` | شاورما لحمة / Beef Shawarma | meats | cooked | 28g; 28 جم; exchange 1 |
 | `food_meat_rp_mt_172` | شاورما فراخ / Chicken Shawarma | meats | cooked | 27g; 27 جم; exchange 1 |
+| `food_meat_rp_mt_173` | كفتة مشوية / Grilled Kofta | meats | grilled | 31g; 31 جم; exchange 1 |
 | `food_meat_rp_mt_186` | جبنة بيضاء دمياطي / Egyptian Domiati White Cheese | meats | cooked | 48g; 48 جم; exchange 1 |
 | `food_meat_rp_mt_188` | بيض مخفوق / Scrambled Egg | meats | cooked | 70g; حبة كبيرة  وربع; exchange 1 |
 | `food_meat_rp_mt_189` | بيض بوشيه / Poached Egg | meats | cooked | 56g; حبة كبيرة; exchange 1 |
 | `food_meat_rp_mt_190` | بيض مقلي / Fried Egg | meats | fried | 51g; حبة متوسطة; exchange 1 |
 | `food_meat_rp_mt_192` | بيض نيء / Raw Whole Egg | meats | raw | 56g; حبة كبيرة; exchange 1 |
 | `food_meat_rp_mt_194` | سردين مقلي / Fried Sardines | meats | fried | 32g; 32 جم; exchange 1 |
-| `food_fat_rp_ft_005` | لب القرع محمص / Pumpkin Seeds, Roasted | fats | roasted | 10g; ملعقة كبيرة ونصف; exchange 1 |
 | `food_fat_rp_ft_042` | ثومية / Toum (Middle Eastern Garlic Sauce) | fats | ready-to-eat | 8g; ملعقة كبيرة; exchange 1 |
 | `food_fat_rp_ft_043` | طحينة بالخل / Seasoned Tahini Dressing (Tahini with Vinegar) | fats | ready-to-eat | 19g; حصة معيارية; exchange 1 |
 | `food_fat_rp_ft_057` | زيت نباتي / Vegetable Oil (Blended Cooking Oil) | fats | ready-to-eat | 5g; ملعقة صغيرة; exchange 1 |
-| `food_fat_rp_ft_062` | عين جمل محمص / Walnuts, Roasted | fats | roasted | 7g; ملعقة كبيرة; exchange 1 |
-| `food_fat_rp_ft_084` | كاجو محمص / Cashews, Dry Roasted, Unsalted | fats | roasted | 11g; حبات; exchange 1 |
-| `food_occasion_rp_occ_002` | قمر الدين / Qamar Al-Din Apricot Nectar | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
+| `food_occasion_rp_occ_032` | لب أسمر مصري (بذر بطيخ أسود) / Egyptian Black Watermelon Seeds (El-Leb El-Asmar, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
+| `food_occasion_rp_occ_033` | لب سوري (بذور دوار الشمس بقشرها) / Syrian Sunflower Seeds (El-Leb El-Souri, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
 | `food_occasion_rp_occ_034` | لب أبيض مصري (بذور القرع/اليقطين) / Egyptian White Pumpkin Seeds (El-Leb El-Abyad, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
 
-### Tier 2 — second enrichment batch (170 records)
+### Tier 2 — second enrichment batch (201 records)
 
 | Stable ID | Food (AR / EN) | Section | State | Existing portion (not yet revalidated) |
 |---|---|---|---|---|
@@ -213,6 +200,7 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_fruit_rp_rp_fr_047` | مانجو مجففة طبيعية / Dried Mango Slices | fruits | dried | 19g; حبتان ونصف شرائح; exchange 1 |
 | `food_fruit_rp_rp_fr_049` | مانغوستين طازجة نيئة / Fresh Mangosteen | fruits | raw | 86g; حبتان وثلاثة أرباع; exchange 1 |
 | `food_fruit_rp_rp_fr_056` | عجوة تمر مهروسة / Date Paste (Ajwa) | fruits | ready-to-eat | 20g; ملعقة كبيرة; exchange 1 |
+| `food_fruit_rp_rp_fr_057` | قمر الدين جاف (لفائف مشمش) / Qamar el-Din (Dried Apricot Paste Sheet) | fruits | dried | 19g; قطعة مربعة; exchange 1 |
 | `food_veg_rp_rp_vg_006` | بروكلي مطهو على البخار / Steamed Broccoli | vegetables | cooked | 78g; نصف كوب; exchange 1 |
 | `food_veg_rp_rp_vg_012` | فلفل رومي مشوي بالفرن / Roasted Bell Pepper | vegetables | roasted | 77g; نصف كوب; exchange 1 |
 | `food_veg_rp_rp_vg_018` | قرنبيط مشوي بالفرن / Roasted Cauliflower | vegetables | roasted | 78g; نصف كوب; exchange 1 |
@@ -222,6 +210,7 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_veg_rp_rp_vg_047` | شمر مطبوخ بالبخار / Cooked Fennel Bulb | vegetables | cooked | 96g; نصف كوب; exchange 1 |
 | `food_veg_rp_rp_vg_054` | بسلة سكرية قرون نيئة (شوجر سناب) / Raw Sugar Snap Peas | vegetables | raw | 63g; كوب قرون; exchange 1 |
 | `food_veg_rp_rp_vg_061` | كرنب أوراق أخضر نيء (كولارد) / Raw Collard Greens | vegetables | raw | 36g; كوب مفروم; exchange 1 |
+| `food_veg_rp_rp_vg_065` | بصل شالوت صغير نيء / Raw Shallots | vegetables | raw | 30g; حبتان صغيرتان; exchange 1 |
 | `food_veg_rp_rp_vg_069` | فلفل هابانيرو شديد الحرارة / Raw Habanero Pepper | vegetables | raw | 57g; نصف كوب مفروم; exchange 1 |
 | `food_veg_rp_rp_vg_070` | فلفل بوبلانو مكسيكي نيء / Raw Poblano Pepper | vegetables | raw | 98g; حبة متوسطة; exchange 1 |
 | `food_veg_rp_rp_vg_071` | فلفل عين الطائر التايلاندي حار / Raw Bird's Eye Chili | vegetables | raw | 57g; نصف كوب مفروم; exchange 1 |
@@ -245,7 +234,11 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_legume_rp_leg_005` | فاصوليا حمراء مطبوخة / Cooked Red Kidney Beans | legumes | cooked | 89g; نصف كوب; exchange 1 |
 | `food_legume_rp_leg_020` | دال توور مطبوخ / Cooked Toor Dal (Yellow Pigeon Peas) | legumes | cooked | 98g; نصف كوب; exchange 1 |
 | `food_legume_rp_leg_021` | دال أوراد مطبوخ / Cooked Urad Dal (Black Gram) | legumes | cooked | 105g; نصف كوب; exchange 1 |
+| `food_legume_rp_leg_022` | دال حمص شانا مطبوخ / Cooked Chana Dal | legumes | cooked | 78g; 7 ملاعق كبيرة; exchange 1 |
+| `food_legume_rp_leg_027` | دقيق حمص طبيعي / Chickpea Besan Flour | legumes | raw | 34g; 6 ملاعق كبيرة; exchange 1 |
 | `food_meat_rp_mt_001` | ماش مطبوخ / Cooked Mung Beans | meats | cooked | 105g; نصف كوب; exchange 1 |
+| `food_meat_rp_mt_016` | دقيق حمص / Chickpea Flour (Besan) | meats | raw | 34g; حصة معيارية; exchange 1 |
+| `food_meat_rp_mt_018` | دال حمص مطبوخ / Cooked Chana Dal (Split Chickpeas) | meats | cooked | 78g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_019` | دال أوراد مطبوخ / Cooked Urad Dal (Black Gram) | meats | cooked | 105g; نصف كوب; exchange 1 |
 | `food_meat_rp_mt_020` | دال توور مطبوخ / Cooked Toor Dal (Split Pigeon Peas) | meats | cooked | 98g; نصف كوب; exchange 1 |
 | `food_meat_rp_mt_034` | سمان مشوي / Grilled Quail | meats | grilled | 24g; حصة معيارية; exchange 1 |
@@ -259,6 +252,8 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_meat_rp_mt_098` | محار مطبوخ / Cooked Clams / Oysters | meats | cooked | 27g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_099` | بلح البحر مطبوخ / Cooked Mussels | meats | cooked | 29g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_101` | كاليماري مشوي / Grilled Calamari | meats | grilled | 33g; حصة معيارية; exchange 1 |
+| `food_meat_rp_mt_109` | سجق فراخ / Chicken Sausage | meats | cooked | 45g; إصبع; exchange 1 |
+| `food_meat_rp_mt_111` | جناح فراخ مقلي / Fried Chicken Wing | meats | fried | 27g; 27 جم; exchange 1 |
 | `food_meat_rp_mt_117` | برجر نباتي / Plant-Based Veggie Burger Patty | meats | cooked | 45g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_118` | لحم صويا جاف / Dry Textured Soy Protein (TVP) | meats | dried | 14g; ملعقتان كبيرتان  ونصف; exchange 1 |
 | `food_meat_rp_mt_119` | سيتان / Seitan (Wheat Gluten) | meats | cooked | 34g; 34 جم; exchange 1 |
@@ -275,14 +270,17 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_meat_rp_mt_142` | لانشون بقري / Beef Luncheon Meat | meats | cooked | 54g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_144` | إسكالوب بانيه / Breaded Beef Escalope (Pané) | meats | cooked | 26g; حبة; exchange 1 |
 | `food_meat_rp_mt_148` | سلامي بقري / Beef Salami | meats | cooked | 56g; حصة معيارية; exchange 1 |
+| `food_meat_rp_mt_149` | لحم ضاني مفروم نيء / Raw Ground Lamb | meats | raw | 42g; 42 جم; exchange 1 |
 | `food_meat_rp_mt_150` | ستيك بقري مشوي / Grilled Beef Steak | meats | grilled | 26g; قطعة  )061 غ( = 6 حصص; exchange 1 |
 | `food_meat_rp_mt_151` | ستيك بقري نيء / Raw Beef Steak | meats | raw | 34g; قطعة  )512 غ( = 6 حصص; exchange 1 |
+| `food_meat_rp_mt_153` | لحم ضاني في الفرن / Baked Lamb | meats | baked | 27g; 27 جم; exchange 1 |
+| `food_meat_rp_mt_154` | لحم ضاني مشوي / Grilled Lamb | meats | grilled | 29g; 29 جم; exchange 1 |
+| `food_meat_rp_mt_155` | لحم ضاني نيء / Raw Lamb | meats | raw | 41g; 41 جم; exchange 1 |
+| `food_meat_rp_mt_159` | لانشون فراخ / Chicken Luncheon Meat | meats | cooked | 61g; حصة معيارية; exchange 1 |
+| `food_meat_rp_mt_160` | ناجتس فراخ / Chicken Nuggets | meats | cooked | 49g; حبتان  ونصف; exchange 1 |
 | `food_meat_rp_mt_167` | هوت دوج بقري / Beef Hot Dog / Frankfurter | meats | cooked | 60g; إصبع  وربع; exchange 1 |
 | `food_meat_rp_mt_168` | ريش ضاني مشوية / Grilled Lamb Ribs | meats | grilled | 32g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_169` | بيبروني بقري / Beef Pepperoni | meats | cooked | 39g; شريحة; exchange 1 |
-| `food_meat_rp_mt_170` | سجق بقري مشوي / Grilled Beef Sausage | meats | grilled | 38g; 38 جم; exchange 1 |
-| `food_meat_rp_mt_171` | شاورما لحمة / Beef Shawarma | meats | cooked | 28g; 28 جم; exchange 1 |
-| `food_meat_rp_mt_173` | كفتة مشوية / Grilled Kofta | meats | grilled | 31g; 31 جم; exchange 1 |
 | `food_meat_rp_mt_174` | شرائح دجاج نباتية / Plant-Based Chick'n Strips | meats | cooked | 30g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_175` | سجق نباتي / Plant-Based Vegetarian Sausage | meats | cooked | 34g; 34 جم; exchange 1 |
 | `food_meat_rp_mt_176` | توفو طري / Soft Tofu | meats | cooked | 97g; 97 جم; exchange 1 |
@@ -297,6 +295,7 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_meat_rp_mt_196` | سمك موسى مقلي / Fried Sole Fish | meats | fried | 35g; قطعة فيليه; exchange 1 |
 | `food_fat_rp_ft_001` | زبدة لب عباد الشمس / Sunflower Seed Butter | fats | ready-to-eat | 9g; ملعقة كبيرة; exchange 1 |
 | `food_fat_rp_ft_002` | بذور خشخاش / Poppy Seeds, Dried | fats | dried | 12g; ملعقة كبيرة ونصف; exchange 1 |
+| `food_fat_rp_ft_005` | لب القرع محمص / Pumpkin Seeds, Roasted | fats | roasted | 10g; ملعقة كبيرة ونصف; exchange 1 |
 | `food_fat_rp_ft_007` | لب عباد الشمس مملح / Sunflower Seed Kernels, Roasted Salted | fats | roasted | 10g; 10 جم; exchange 1 |
 | `food_fat_rp_ft_015` | زبدة نباتية / Plant-Based Butter Spread | fats | ready-to-eat | 6g; ملعقة كبيرة; exchange 1 |
 | `food_fat_rp_ft_016` | بارميزان نباتي / Vegan Parmesan Alternative | fats | ready-to-eat | 35g; حصة معيارية; exchange 1 |
@@ -308,9 +307,12 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_fat_rp_ft_041` | جبنة كاجو / Cashew Cheese Spread (Cultured Recipe) | fats | ready-to-eat | 14g; ملعقة كبيرة; exchange 1 |
 | `food_fat_rp_ft_045` | صلصة خل وزيت / Oil & Vinegar Vinaigrette Dressing | fats | ready-to-eat | 10g; 10 جم; exchange 1 |
 | `food_fat_rp_ft_051` | زيت بذور اليقطين / Pumpkin Seed Oil | fats | ready-to-eat | 5g; ملعقة صغيرة; exchange 1 |
+| `food_fat_rp_ft_062` | عين جمل محمص / Walnuts, Roasted | fats | roasted | 7g; ملعقة كبيرة; exchange 1 |
 | `food_fat_rp_ft_064` | دقيق لوز / Almond Flour, Blanched | fats | raw | 10g; ملعقة كبيرة ونصف; exchange 1 |
 | `food_fat_rp_ft_071` | زبدة فستق / Pistachio Butter | fats | ready-to-eat | 11g; 11 جم; exchange 1 |
+| `food_fat_rp_ft_084` | كاجو محمص / Cashews, Dry Roasted, Unsalted | fats | roasted | 11g; حبات; exchange 1 |
 | `food_occasion_rp_occ_001` | بلح باللبن / Ramadan Dates with Milk Drink | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
+| `food_occasion_rp_occ_002` | قمر الدين / Qamar Al-Din Apricot Nectar | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
 | `food_occasion_rp_occ_003` | عرقسوس مصري / Traditional Licorice Infusion (Erq Sous) | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
 | `food_occasion_rp_occ_004` | كركديه بالسكر / Sweetened Hibiscus Drink (Karkadeh) | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
 | `food_occasion_rp_occ_005` | تمر هندي طبيعي بدون سكر / Unsweetened Tamarind Drink | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
@@ -319,15 +321,6 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_occasion_rp_occ_008` | دوم باللبن / Doum Palm Drink with Milk | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
 | `food_occasion_rp_occ_010` | سوبيا مصرية / Egyptian Sobia Coconut Milk Drink | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
 | `food_occasion_rp_occ_011` | طبق خشاف رمضاني (7 قطع فواكه مجففة) / Ramadan Khoshaf Dried Fruit Compote (7 pieces) | occasions | ready-to-eat | 180g; طبق صغير; exchange 0 |
-| `food_occasion_rp_occ_032` | لب أسمر مصري (بذر بطيخ أسود) / Egyptian Black Watermelon Seeds (El-Leb El-Asmar, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
-| `food_occasion_rp_occ_033` | لب سوري (بذور دوار الشمس بقشرها) / Syrian Sunflower Seeds (El-Leb El-Souri, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
-| `food_occasion_rp_occ_035` | لب خشب مصري / Egyptian Wood / Squash Seeds (El-Leb El-Khashab, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
-
-### Tier 3 — defer pending demand, direct source, or recipe evidence (22 records)
-
-| Stable ID | Food (AR / EN) | Section | State | Existing portion (not yet revalidated) |
-|---|---|---|---|---|
-| `food_occasion_rp_occ_009` | كوب خروب طبيعي / Traditional Carob Drink (Kharroub) | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
 | `food_occasion_rp_occ_012` | كنافة محشية بالقشطة/المكسرات / Stuffed Kunafa with Cream / Nuts (Palm Size) | occasions | ready-to-eat | 140g; قطعة حجم كف اليد; exchange 0 |
 | `food_occasion_rp_occ_013` | بسبوسة بالسمن والقطر / Traditional Semolina Basbousa (Palm Size) | occasions | ready-to-eat | 125g; قطعة حجم كف اليد; exchange 0 |
 | `food_occasion_rp_occ_014` | بقلاوة شرقية محشية / Stuffed Baklava (3 pieces) | occasions | ready-to-eat | 75g; 3 قطع متوسطة; exchange 0 |
@@ -340,14 +333,21 @@ Priority is a work-order ranking, not a claim that all foods in a tier are equal
 | `food_occasion_rp_occ_021` | جلاش أو رقاق باللحم المفروم / Phyllo / Roqaq Pie with Minced Meat (1/2 Palm) | occasions | ready-to-eat | 80g; نصف حجم كف اليد; exchange 0 |
 | `food_occasion_rp_occ_022` | قطايف باللحم المفروم / Savory Qatayef with Minced Beef | occasions | ready-to-eat | 40g; حبة واحدة; exchange 0 |
 | `food_occasion_rp_occ_023` | قطايف بالجبنة المقلية / Savory Qatayef with White Cheese | occasions | ready-to-eat | 40g; حبة واحدة; exchange 0 |
-| `food_occasion_rp_occ_024` | سبرنج رولز بالخضار / Vegetable Spring Roll | occasions | ready-to-eat | 40g; حبة واحدة; exchange 0 |
-| `food_occasion_rp_occ_025` | سبرنج رولز باللحم / Meat Spring Roll | occasions | ready-to-eat | 40g; حبة واحدة; exchange 0 |
 | `food_occasion_rp_occ_026` | كحك العيد سادة بالسمن البلدي / Traditional Plain Eid Kahk | occasions | ready-to-eat | 35g; حبة واحدة; exchange 0 |
 | `food_occasion_rp_occ_027` | كحك العيد بالعجوة / Eid Kahk with Date Filling (Agwa) | occasions | ready-to-eat | 42g; حبة واحدة; exchange 0 |
 | `food_occasion_rp_occ_028` | كحك العيد بالمكسرات وعين الجمل / Eid Kahk with Walnut / Nut Filling | occasions | ready-to-eat | 42g; حبة واحدة; exchange 0 |
 | `food_occasion_rp_occ_029` | بسكويت العيد بالنشادر والزبدة / Eid Ammonia Butter Biscuit | occasions | ready-to-eat | 20g; حبة واحدة; exchange 0 |
 | `food_occasion_rp_occ_030` | بيتي فور مشكل بالسمن والشوكولاتة / Petit Four Butter Cookie with Jam / Chocolate | occasions | ready-to-eat | 20g; حبة واحدة; exchange 0 |
 | `food_occasion_rp_occ_031` | غريبة دايبة بالسمن البلدي / Ghorayeba Melt-in-Mouth Butter Cookie | occasions | ready-to-eat | 30g; حبة واحدة; exchange 0 |
+| `food_occasion_rp_occ_035` | لب خشب مصري / Egyptian Wood / Squash Seeds (El-Leb El-Khashab, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
+
+### Tier 3 — defer pending demand, direct source, or recipe evidence (4 records)
+
+| Stable ID | Food (AR / EN) | Section | State | Existing portion (not yet revalidated) |
+|---|---|---|---|---|
+| `food_occasion_rp_occ_009` | كوب خروب طبيعي / Traditional Carob Drink (Kharroub) | occasions | ready-to-eat | 250g; كوب متوسط; exchange 0 |
+| `food_occasion_rp_occ_024` | سبرنج رولز بالخضار / Vegetable Spring Roll | occasions | ready-to-eat | 40g; حبة واحدة; exchange 0 |
+| `food_occasion_rp_occ_025` | سبرنج رولز باللحم / Meat Spring Roll | occasions | ready-to-eat | 40g; حبة واحدة; exchange 0 |
 | `food_occasion_rp_occ_036` | لب بطيخ أصفر/أحمر مصري / Egyptian Salted Watermelon Seeds (Leb El-Bateekh, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
 
 ## 4. Secondary-field gap profile (161 records)
