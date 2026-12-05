@@ -11695,8 +11695,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 3). وزن الحصة البديلة: 20 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. القيم مطابقة لصف Molasses في جدول NNI 2006، المستخدم هنا للعسل الأسود المصري/دبس القصب. لا تُخلط هذه القيم مع العسل النحل.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 20g (1 tbsp). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق لصف Molasses في جدول NNI 2006، ويُستخدم هنا للعسل الأسود المصري/دبس القصب، وليس عسل النحل. وزن الحصة المنزلية/البديلة محفوظ من مرجع RegimePlan 2026 ولا يُستخدم كمصدر للتركيب.",
+      "en": "Per-100 g composition matches the NNI 2006 row 'Molasses', applied to Egyptian sugarcane molasses (black honey), not bee honey. The existing household/exchange portion is retained from RegimePlan 2026 and is not used as a composition source."
     },
     "isCustom": false
   },
