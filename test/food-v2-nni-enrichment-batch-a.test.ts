@@ -22,6 +22,17 @@ test('NNI 2006 Batch A records retain exact source provenance and null semantics
     assert.equal(record.composition.provenance.datasetId, 'egyptian_nni_2006');
     assert.equal(record.composition.provenance.matchMethod, 'direct_record');
     assert.equal(record.composition.provenance.sourceFoodDescription, sourceDescription);
+    const expectedPdfPage: Record<string, string> = {
+      food_veg_rp_rp_vg_001: '60',
+      food_starch_rp_rp_st_125: '63',
+      food_legume_rp_leg_001: '56',
+      food_legume_rp_leg_025: '56',
+      food_meat_rp_mt_025: '60',
+      food_meat_rp_mt_063: '60',
+      food_meat_rp_mt_068: '60',
+      food_meat_rp_mt_192: '61',
+    };
+    assert.match(record.composition.provenance.locator ?? '', new RegExp(`PDF p. ${expectedPdfPage[id]}\\b`));
     assert.equal(record.composition.nutrients.caloriesKcal, kcal);
     assert.equal(record.composition.nutrients.carbsG, carbs);
     assert.equal(record.composition.nutrients.proteinG, protein);
