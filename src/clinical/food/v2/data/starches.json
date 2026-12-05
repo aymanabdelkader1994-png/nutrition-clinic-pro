@@ -4792,47 +4792,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 373,
+        "carbsG": 82.3,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 6.2,
+        "fatG": 2.1,
+        "fiberG": 2,
+        "totalSugarsG": null,
+        "addedSugarsG": null,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 646,
+        "potassiumMg": 139,
+        "calciumMg": 15,
+        "ironMg": 1.4,
+        "waterG": 5,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
+          "cholesterolMg"
         ]
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Corn flakes",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition PDF p. 55, NNI 2006 Food Composition Table, row: Corn flakes",
+        "rationale": "Direct match to the NNI 2006 row 'Corn flakes'. COH is transcribed as reported; available carbohydrate remains unspecified."
       }
     },
     "portions": [
@@ -4857,8 +4855,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 2). وزن الحصة البديلة: 17 جم (ثلثا كوب). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 2). Standard starch exchange portion: 17g (2/3 cup). Analytical 100g composition is unassayed."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق مباشرة لصف Corn flakes في جدول NNI 2006. الكربوهيدرات COH منقولة كما وردت، وتظل الكربوهيدرات المتاحة غير محددة. تم الحفاظ على الحصة المنزلية/البديلة من مرجع RegimePlan 2026.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Corn flakes'. COH is transcribed as reported; available carbohydrate remains unspecified. The existing household/exchange portion is retained separately from composition data."
     },
     "isCustom": false
   },
