@@ -1549,17 +1549,28 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
       );
     }
 
-    // Explicit provenance spot-checks across analytical_table (USDA & NNI), clinic_estimated, and recipe_based
+    // Explicit provenance spot-checks across USDA/NNI sources, documented proxies, and recipe_based records
     const usdaLentils = getFoodItemById('food_lentils_brown_cooked')!;
     assert.equal(usdaLentils.nutrients100g.carbCalculationBasis, 'total_by_difference');
     const nniItems = all.filter((f) => f.sourceId === 'egyptian_nni_2006');
-    assert.equal(nniItems.length, 10);
+    assert.equal(nniItems.length, 18);
     const nniUnspecifiedCarbohydrateItems = nniItems.filter(
       (food) => food.nutrients100g.carbCalculationBasis === 'unspecified'
     );
     assert.deepEqual(
       nniUnspecifiedCarbohydrateItems.map((food) => food.id).sort(),
-      ['food_fruit_rp_rp_fr_031', 'food_meat_rp_mt_047'].sort()
+      [
+        'food_fruit_rp_rp_fr_031',
+        'food_meat_rp_mt_047',
+        'food_veg_rp_rp_vg_001',
+        'food_starch_rp_rp_st_125',
+        'food_legume_rp_leg_001',
+        'food_legume_rp_leg_025',
+        'food_meat_rp_mt_025',
+        'food_meat_rp_mt_063',
+        'food_meat_rp_mt_068',
+        'food_meat_rp_mt_192',
+      ].sort()
     );
     assert.ok(
       nniItems.filter((food) => !nniUnspecifiedCarbohydrateItems.includes(food))
