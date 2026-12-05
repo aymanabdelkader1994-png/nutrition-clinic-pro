@@ -512,8 +512,8 @@ describe('10. Phase 4 Catalog Expansion & Cottage Cheese Verification', () => {
     const analyticalOrReviewedItems = allItems.filter(
       (f) => f.sourceId === 'usda_fdc' || f.sourceId === 'egyptian_nni_2006' || f.sourceId === 'clinic_reviewed'
     );
-    assert.equal(exchangeOnlyItems.length, 282, `Expected 282 exchange_only items after eight additional NNI direct matches, got ${exchangeOnlyItems.length}`);
-    assert.equal(analyticalOrReviewedItems.length, 395, `Expected 395 analytical/reviewed items after eight additional NNI direct matches, got ${analyticalOrReviewedItems.length}`);
+    assert.equal(exchangeOnlyItems.length, 278, `Expected 278 exchange_only items after Batch A and four direct NNI Batch B matches, got ${exchangeOnlyItems.length}`);
+    assert.equal(analyticalOrReviewedItems.length, 399, `Expected 399 analytical/reviewed items after Batch A and four direct NNI Batch B matches, got ${analyticalOrReviewedItems.length}`);
 
     // Verify all 4 macros, availableCarbsG, and micronutrients are strictly null on exchange_only items
     for (const item of exchangeOnlyItems) {
@@ -1467,13 +1467,13 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     assert.equal(mixedComposite.observedTotals.proteinG, scaledChicken.proteinG);
   });
 
-  it('REM-05: sets carbCalculationBasis=unspecified on all 282 exchange_only records while preserving analytical bases and null nutrients', () => {
+  it('REM-05: sets carbCalculationBasis=unspecified on all 278 exchange_only records while preserving analytical bases and null nutrients', () => {
     const all = getAllFoodItems();
     const exchangeOnlyItems = all.filter((f) => f.compositionBasis === 'exchange_only');
     const nonExchangeItems = all.filter((f) => f.compositionBasis !== 'exchange_only');
 
-    assert.equal(exchangeOnlyItems.length, 282, 'Expected exactly 282 exchange_only catalog records after eight direct NNI matches');
-    assert.equal(nonExchangeItems.length, 395, 'Expected exactly 395 non-exchange_only catalog records after eight direct NNI matches');
+    assert.equal(exchangeOnlyItems.length, 278, 'Expected exactly 278 exchange_only catalog records after NNI Batch A and B');
+    assert.equal(nonExchangeItems.length, 399, 'Expected exactly 399 non-exchange_only catalog records after NNI Batch A and B');
 
     const coreTrackedKeys: Array<keyof FoodNutrientProfile100g> = [
       'caloriesKcal',
@@ -1534,6 +1534,10 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
         'food_meat_rp_mt_063',
         'food_meat_rp_mt_068',
         'food_meat_rp_mt_192',
+        'food_starch_rp_rp_st_071',
+        'food_starch_rp_rp_st_122',
+        'food_fruit_rp_rp_fr_044',
+        'food_fruit_rp_rp_fr_012',
       ]).has(item.id);
       assert.equal(
         item.nutrients100g.carbCalculationBasis,
@@ -1553,7 +1557,7 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     const usdaLentils = getFoodItemById('food_lentils_brown_cooked')!;
     assert.equal(usdaLentils.nutrients100g.carbCalculationBasis, 'total_by_difference');
     const nniItems = all.filter((f) => f.sourceId === 'egyptian_nni_2006');
-    assert.equal(nniItems.length, 18);
+    assert.equal(nniItems.length, 22);
     const nniUnspecifiedCarbohydrateItems = nniItems.filter(
       (food) => food.nutrients100g.carbCalculationBasis === 'unspecified'
     );
