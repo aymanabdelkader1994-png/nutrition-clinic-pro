@@ -677,7 +677,7 @@ describe('11. Catalog Integrity Repair & Analytical Composition Verification', (
     assert.equal(brownSugar?.nutrients100g.fatG, 0.0);
 
     // Unverified or variable syrups, flours, and commercial starches remain exchange_only with null nutrients.
-    // Molasses (RP-ST-125) is excluded because it now has a direct NNI 2006 composition match.
+    // Molasses (RP-ST-125) is excluded because its generic NNI 2006 row is used as a documented proxy.
     const molasses = allItems.find((f) => f.code === 'RP-ST-125');
     assert.ok(molasses);
     assert.equal(molasses?.sourceId, 'egyptian_nni_2006');
