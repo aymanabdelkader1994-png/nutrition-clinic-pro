@@ -3050,8 +3050,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 34 جم (شريحة  )501 غ( = 3 حصص). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Beef liver في جدول NNI 2006 للكبدة البقري النيئة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 34g (34g portion). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق لصف Beef liver في جدول NNI 2006 للكبدة البقري النيئة. COH منقول كما ورد، وavailable carbohydrate يظل غير محدد. الحصة المنزلية/البديلة محفوظة من مرجع RegimePlan 2026.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Beef liver' for raw beef liver. COH is transcribed as reported; available carbohydrate remains unspecified. The household/exchange portion is retained from RegimePlan 2026."
     },
     "isCustom": false
   },
@@ -6320,8 +6320,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 23 جم (حصة معيارية). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Beef Basterma في جدول NNI 2006 للبسطرمة البقري.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 23g (23g portion). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق لصف Beef Basterma في جدول NNI 2006 للبسطرمة البقري. الحصة المنزلية/البديلة محفوظة من مرجع RegimePlan 2026؛ لا تُستخدم لاشتقاق القيم التحليلية.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Beef Basterma'. The household/exchange portion is retained from RegimePlan 2026 and is not used to derive analytical values."
     },
     "isCustom": false
   },
@@ -6763,8 +6763,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 34 جم (34 جم). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Camel meat في جدول NNI 2006؛ حالة الجدول الأساسية للأغذية نيئة ما لم يذكر خلاف ذلك.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 34g (34g portion). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق لصف Camel meat في جدول NNI 2006؛ حالة الجدول الأساسية للأغذية نيئة ما لم يذكر خلاف ذلك. الحصة المنزلية/البديلة محفوظة من مرجع RegimePlan 2026.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Camel meat'; the table's default food state is raw unless otherwise stated. The household/exchange portion is retained from RegimePlan 2026."
     },
     "isCustom": false
   },
@@ -17969,8 +17969,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 10). وزن الحصة البديلة: 56 جم (حبة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Egg chicken, whole في جدول NNI 2006 للبيض الكامل النيء.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 10). Standard exchange portion: 56g (56g portion). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق لصف Egg chicken, whole في جدول NNI 2006 للبيض الكامل النيء. الحصة المنزلية/البديلة محفوظة من مرجع RegimePlan 2026.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Egg chicken, whole' for raw whole egg. The household/exchange portion is retained from RegimePlan 2026."
     },
     "isCustom": false
   },
