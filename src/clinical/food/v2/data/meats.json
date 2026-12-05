@@ -105,11 +105,13 @@
           "صدور فراخ مشوية",
           "صدر فراخ مشوي",
           "فراخ مشوية بدون جلد",
-          "صدر دجاج مشوي"
+          "صدر دجاج مشوي",
+          "صدر فراخ في الفرن"
         ],
         "en": [
           "grilled chicken breast",
-          "skinless grilled chicken"
+          "skinless grilled chicken",
+          "Baked Chicken Breast"
         ]
       },
       "searchTerms": [
@@ -118,7 +120,10 @@
         "lean meat",
         "high protein",
         "poultry",
-        "meat_lean"
+        "meat_lean",
+        "baked",
+        "baked chicken breast",
+        "صدر فراخ في الفرن"
       ],
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_lean",
@@ -786,7 +791,9 @@
       "groupId": "meats",
       "primaryExchangeCategoryId": "plant_protein_legumes",
       "internalCode": "RP-MT-001",
-      "preparationState": "cooked"
+      "preparationState": "cooked",
+      "isSearchable": false,
+      "canonicalRecordId": "food_legume_rp_leg_012"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -862,8 +869,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. ورد هذا الصنف في قسم البقوليات بملف RegimePlan (ص 7) وتم تصنيفه كبديل بقوليات (1 نشويات + 1 لحوم خفيفة). يرتبط بسجل البقوليات الأساسي RP-LEG-012.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard exchange portion: 105g (105g portion). Analytical 100g composition is unassayed. Listed under RegimePlan Legumes (p. 7) and classified as plant_protein_legumes (1 Starch + 1 Lean Meat). Cross-referenced with primary legumes entry RP-LEG-012."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. ورد هذا الصنف في قسم البقوليات بملف RegimePlan (ص 7) وتم تصنيفه كبديل بقوليات (1 نشويات + 1 لحوم خفيفة). يرتبط بسجل البقوليات الأساسي RP-LEG-012. هذا سجل قديم مخفي من البحث لتجنب التكرار، مع الحفاظ على المعرّف للخطط والسجلات السابقة. السجل الأساسي: food_legume_rp_leg_012.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard exchange portion: 105g (105g portion). Analytical 100g composition is unassayed. Listed under RegimePlan Legumes (p. 7) and classified as plant_protein_legumes (1 Starch + 1 Lean Meat). Cross-referenced with primary legumes entry RP-LEG-012. This legacy duplicate is hidden from search while its ID remains resolvable for saved plans and records. Canonical record: food_legume_rp_leg_012."
     },
     "isCustom": false
   },
@@ -1679,7 +1686,9 @@
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_lean",
       "internalCode": "RP-MT-011",
-      "preparationState": "baked"
+      "preparationState": "baked",
+      "isSearchable": false,
+      "canonicalRecordId": "food_chicken_breast_grilled_skinless"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -1737,8 +1746,8 @@
       }
     ],
     "notes": {
-      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 05064). وزن البديل القياسي من RegimePlan 2026 (ص 7): 23 جم (صدر متوسط  )021 غ(). سجل بديل RegimePlan (23 جم)؛ يشترك في مرجع USDA 05064 مع السجل الأساسي متعدد الحصص food_chicken_breast_grilled_skinless ومع RP-MT-012.",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 05064). RegimePlan Food Exchange Lists (2026, p. 7) exchange portion: 23g (23g portion). RegimePlan exchange item (23g); shares USDA NDB 05064 with canonical record food_chicken_breast_grilled_skinless and sibling RP-MT-012."
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 05064). وزن البديل القياسي من RegimePlan 2026 (ص 7): 23 جم (صدر متوسط  )021 غ(). سجل بديل RegimePlan (23 جم)؛ يشترك في مرجع USDA 05064 مع السجل الأساسي متعدد الحصص food_chicken_breast_grilled_skinless ومع RP-MT-012. هذا سجل قديم مخفي من البحث لتجنب التكرار، مع الحفاظ على المعرّف للخطط والسجلات السابقة. السجل الأساسي: food_chicken_breast_grilled_skinless.",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 05064). RegimePlan Food Exchange Lists (2026, p. 7) exchange portion: 23g (23g portion). RegimePlan exchange item (23g); shares USDA NDB 05064 with canonical record food_chicken_breast_grilled_skinless and sibling RP-MT-012. This legacy duplicate is hidden from search while its ID remains resolvable for saved plans and records. Canonical record: food_chicken_breast_grilled_skinless."
     },
     "isCustom": false
   },
@@ -2250,7 +2259,9 @@
       "groupId": "meats",
       "primaryExchangeCategoryId": "plant_protein_legumes",
       "internalCode": "RP-MT-017",
-      "preparationState": "ready-to-eat"
+      "preparationState": "ready-to-eat",
+      "isSearchable": false,
+      "canonicalRecordId": "food_legume_rp_leg_026"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -2326,8 +2337,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 98 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة. صنف بقوليات من RegimePlan (ص 7)؛ يرتبط بسجل البقوليات الأساسي RP-LEG-026.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard exchange portion: 98g (98g portion). Analytical 100g composition is unassayed. RegimePlan Legumes entry (p. 7) classified as plant_protein_legumes; cross-referenced with primary legumes entry RP-LEG-026."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 98 جم (كوب). التركيبة التحليلية لكل 100 جم غير محللة. صنف بقوليات من RegimePlan (ص 7)؛ يرتبط بسجل البقوليات الأساسي RP-LEG-026. هذا سجل قديم مخفي من البحث لتجنب التكرار، مع الحفاظ على المعرّف للخطط والسجلات السابقة. السجل الأساسي: food_legume_rp_leg_026.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard exchange portion: 98g (98g portion). Analytical 100g composition is unassayed. RegimePlan Legumes entry (p. 7) classified as plant_protein_legumes; cross-referenced with primary legumes entry RP-LEG-026. This legacy duplicate is hidden from search while its ID remains resolvable for saved plans and records. Canonical record: food_legume_rp_leg_026."
     },
     "isCustom": false
   },
@@ -2459,7 +2470,9 @@
       "groupId": "meats",
       "primaryExchangeCategoryId": "plant_protein_legumes",
       "internalCode": "RP-MT-019",
-      "preparationState": "cooked"
+      "preparationState": "cooked",
+      "isSearchable": false,
+      "canonicalRecordId": "food_legume_rp_leg_021"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -2535,8 +2548,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. صنف بقوليات من RegimePlan (ص 7)؛ يرتبط بسجل البقوليات الأساسي RP-LEG-021.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard exchange portion: 105g (105g portion). Analytical 100g composition is unassayed. RegimePlan Legumes entry (p. 7) classified as plant_protein_legumes; cross-referenced with primary legumes entry RP-LEG-021."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 105 جم (نصف كوب). التركيبة التحليلية لكل 100 جم غير محللة. صنف بقوليات من RegimePlan (ص 7)؛ يرتبط بسجل البقوليات الأساسي RP-LEG-021. هذا سجل قديم مخفي من البحث لتجنب التكرار، مع الحفاظ على المعرّف للخطط والسجلات السابقة. السجل الأساسي: food_legume_rp_leg_021.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard exchange portion: 105g (105g portion). Analytical 100g composition is unassayed. RegimePlan Legumes entry (p. 7) classified as plant_protein_legumes; cross-referenced with primary legumes entry RP-LEG-021. This legacy duplicate is hidden from search while its ID remains resolvable for saved plans and records. Canonical record: food_legume_rp_leg_021."
     },
     "isCustom": false
   },
@@ -6234,17 +6247,28 @@
     "identity": {
       "id": "food_meat_rp_mt_063",
       "canonicalName": {
-        "ar": "بسطرمة",
-        "en": "Pastrami"
+        "ar": "بسطرمة بقري مصرية",
+        "en": "Egyptian Beef Basterma"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "بسطرمة",
+          "بسطرمة بقري"
+        ],
+        "en": [
+          "Beef Basterma",
+          "Egyptian Basterma"
+        ]
       },
       "searchTerms": [
         "meats",
         "meat_lean",
-        "cooked"
+        "cooked",
+        "basterma",
+        "egyptian",
+        "beef",
+        "بسطرمة",
+        "بسطرمة بقري"
       ],
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_lean",
@@ -7029,8 +7053,8 @@
     "identity": {
       "id": "food_meat_rp_mt_072",
       "canonicalName": {
-        "ar": "باسترامي",
-        "en": "Pastrami"
+        "ar": "باسترامي (مرجع USDA)",
+        "en": "Pastrami (USDA SR Legacy)"
       },
       "aliases": {
         "ar": [],
@@ -7039,7 +7063,10 @@
       "searchTerms": [
         "meats",
         "meat_lean",
-        "cooked"
+        "cooked",
+        "usda",
+        "sr legacy",
+        "beef pastrami"
       ],
       "groupId": "meats",
       "primaryExchangeCategoryId": "meat_lean",
