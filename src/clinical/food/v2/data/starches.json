@@ -11669,7 +11669,7 @@
         "matchMethod": "direct_record",
         "sourceFoodDescription": "Molasses",
         "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
-        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 63, row: Molasses",
+        "locator": "MOHP Applied Nutrition PDF p. 63, NNI 2006 Food Composition Table, row: Molasses",
         "rationale": "القيم مطابقة لصف Molasses في جدول NNI 2006، المستخدم هنا للعسل الأسود المصري/دبس القصب. لا تُخلط هذه القيم مع العسل النحل."
       }
     },
