@@ -4,6 +4,7 @@ import { FOOD_CATALOG_V2_VALIDATION_ISSUES, getFoodCatalogV2Record } from '../sr
 import { getFoodItemById } from '../src/clinical/food';
 
 const expected = [
+  { id: 'food_starch_rp_rp_st_049', source: 'Corn flakes', page: '55', kcal: 373, carbs: 82.3, protein: 6.2, fat: 2.1, fiber: 2, sodium: 646, potassium: 139, calcium: 15, iron: 1.4, water: 5, portionG: 17 },
   { id: 'food_starch_rp_rp_st_071', source: 'Corn starch', page: '55', kcal: 380, carbs: 94.5, protein: 0.2, fat: 0.1, fiber: 0, sodium: 5, potassium: 7, calcium: 0, iron: 0, water: 5, portionG: 16 },
   { id: 'food_fruit_rp_rp_fr_044', source: 'Apricots dried', page: '58', kcal: 282, carbs: 64.6, protein: 4.2, fat: 0.6, fiber: 3.2, sodium: 18, potassium: 1615, calcium: 86, iron: 5, water: 24, portionG: 24 },
   { id: 'food_fruit_rp_rp_fr_012', source: 'HalawaTehinia', page: '63', kcal: 520, carbs: 57, protein: 11.2, fat: 27.5, fiber: 1.2, sodium: 22, potassium: 95, calcium: 42, iron: 3, water: 2, portionG: 27 },
