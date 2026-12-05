@@ -300,8 +300,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 35 جم (3 ملاعق كبيرة ونصف). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Beans, broad في جدول NNI 2006 للفول العريض الجاف النيء.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 35g (3.5 tbsp). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق لصف Beans, broad في جدول NNI 2006 للفول العريض الجاف النيء. COH منقول كما ورد، وavailable carbohydrate يظل غير محدد. الحصة المنزلية/البديلة محفوظة من مرجع RegimePlan 2026.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Beans, broad' for raw dry fava beans. COH is transcribed as reported; available carbohydrate remains unspecified. The household/exchange portion is retained from RegimePlan 2026."
     },
     "isCustom": false
   },
@@ -2518,8 +2518,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 32 جم (ملعقتان كبيرتان ونصف). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Lentils peeled yellow في جدول NNI 2006 للعدس الأصفر المقشور النيء.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (2.5 tbsp). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق لصف Lentils peeled yellow في جدول NNI 2006 للعدس الأصفر المقشور النيء. COH منقول كما ورد، وavailable carbohydrate يظل غير محدد. الحصة المنزلية/البديلة محفوظة من مرجع RegimePlan 2026.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Lentils peeled yellow' for raw peeled yellow lentils. COH is transcribed as reported; available carbohydrate remains unspecified. The household/exchange portion is retained from RegimePlan 2026."
     },
     "isCustom": false
   },
