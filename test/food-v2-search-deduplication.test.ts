@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { FOOD_CATALOG_V2, FOOD_CATALOG_V2_VALIDATION_ISSUES } from '../src/clinical/food/v2/catalog';
+import { FOOD_CATALOG_V2, FOOD_CATALOG_V2_VALIDATION_ISSUES, getFoodCatalogV2Record } from '../src/clinical/food/v2/catalog';
 import { getFoodItemById, searchFoodCatalog } from '../src/clinical/food';
 
 const hiddenPairs = [
@@ -29,6 +29,19 @@ test('legacy duplicate IDs remain resolvable but are excluded from search', () =
     const results = searchFoodCatalog(pair.query);
     assert.ok(results.some((food) => food.id === pair.canonical), `Search must return canonical ID for ${pair.query}`);
     assert.ok(!results.some((food) => food.id === pair.hidden), `Search must not return hidden duplicate ${pair.hidden}`);
+  }
+});
+
+test('canonical legume search records preserve exchange breakdowns from hidden legacy duplicates', () => {
+  for (const id of ['food_legume_rp_leg_003', 'food_legume_rp_leg_012', 'food_legume_rp_leg_021', 'food_legume_rp_leg_026']) {
+    const record = getFoodCatalogV2Record(id);
+    assert.ok(record, `Missing canonical legume record ${id}`);
+    const portion = record.portions[0];
+    assert.ok(portion, `Missing exchange portion for ${id}`);
+    const exchange = portion.exchange;
+    assert.ok(exchange, `Missing exchange mapping for ${id}`);
+    assert.equal(exchange.evidenceStatus, 'clinic_reviewed');
+    assert.deepEqual(exchange.breakdown, { starch: 1, meat_lean: 1 });
   }
 });
 
