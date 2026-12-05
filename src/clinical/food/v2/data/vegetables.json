@@ -338,7 +338,7 @@
         "matchMethod": "direct_record",
         "sourceFoodDescription": "Jew's mallow",
         "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
-        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Jew's mallow",
+        "locator": "MOHP Applied Nutrition PDF p. 60, NNI 2006 Food Composition Table, row: Jew's mallow",
         "rationale": "القيم مطابقة مباشرة لصف Jew's mallow (الملوخية) في جدول NNI 2006. الكربوهيدرات COH كما وردت في الجدول؛ لا يُفترض أنها كربوهيدرات متاحة، لذلك availableCarbsG غير محدد."
       }
     },
