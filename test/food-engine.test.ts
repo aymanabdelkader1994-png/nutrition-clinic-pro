@@ -1692,7 +1692,7 @@ describe('16. REM-05 Phase 1B: Search Ranking, PDF Meat Exchange Fixes, Cross-Re
     assertMeatRange(171, 196, 'meat_medium_fat');
   });
 
-  it('includes symmetric bilingual cross-references across all 12 duplicate sourceRecordId groups and RP-MT/RP-LEG overlaps', () => {
+  it('includes symmetric bilingual cross-references across all 11 remaining duplicate sourceRecordId groups and RP-MT/RP-LEG overlaps', () => {
     const all = getAllFoodItems();
     const bySourceRec = new Map<string, FoodItemRecord[]>();
     for (const item of all) {
@@ -1704,7 +1704,7 @@ describe('16. REM-05 Phase 1B: Search Ranking, PDF Meat Exchange Fixes, Cross-Re
     }
 
     const duplicates = [...bySourceRec.values()].filter((group) => group.length > 1);
-    assert.equal(duplicates.length, 12);
+    assert.equal(duplicates.length, 11);
     for (const group of duplicates) {
       for (const item of group) {
         const hasCounterpartRef = group.some(
