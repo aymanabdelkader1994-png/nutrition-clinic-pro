@@ -237,47 +237,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 326,
+        "carbsG": 54,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 24.1,
+        "fatG": 1.5,
+        "fiberG": 6.9,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 35,
+        "potassiumMg": 724,
+        "calciumMg": 85,
+        "ironMg": 5.8,
+        "waterG": 10.3,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
-        ]
+          "cholesterolMg"
+        ],
+        "totalSugarsG": null,
+        "addedSugarsG": null
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Beans, broad",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Beans, broad",
+        "rationale": "مطابقة مباشرة لصف Beans, broad في جدول NNI 2006 للفول العريض الجاف النيء."
       }
     },
     "portions": [
@@ -302,8 +300,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 35 جم (3 ملاعق كبيرة ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 35g (3.5 tbsp). Analytical 100g composition is unassayed."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 35 جم (3 ملاعق كبيرة ونصف). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Beans, broad في جدول NNI 2006 للفول العريض الجاف النيء.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 35g (3.5 tbsp). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
     },
     "isCustom": false
   },
@@ -2457,47 +2455,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 340,
+        "carbsG": 60.5,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 22.9,
+        "fatG": 0.7,
+        "fiberG": 2.3,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 41,
+        "potassiumMg": 765,
+        "calciumMg": 50,
+        "ironMg": 6.8,
+        "waterG": 11.5,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
-        ]
+          "cholesterolMg"
+        ],
+        "totalSugarsG": null,
+        "addedSugarsG": null
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Lentils peeled yellow",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Lentils peeled yellow",
+        "rationale": "مطابقة مباشرة لصف Lentils peeled yellow في جدول NNI 2006 للعدس الأصفر المقشور النيء."
       }
     },
     "portions": [
@@ -2522,8 +2518,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 32 جم (ملعقتان كبيرتان ونصف). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (2.5 tbsp). Analytical 100g composition is unassayed."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 7). وزن الحصة البديلة: 32 جم (ملعقتان كبيرتان ونصف). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Lentils peeled yellow في جدول NNI 2006 للعدس الأصفر المقشور النيء.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 7). Standard legume exchange portion: 32g (2.5 tbsp). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
     },
     "isCustom": false
   },
