@@ -301,47 +301,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 54,
+        "carbsG": 6.3,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 5,
+        "fatG": 1,
+        "fiberG": 1.5,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 42,
+        "potassiumMg": 380,
+        "calciumMg": 270,
+        "ironMg": 4.2,
+        "waterG": 83,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
-        ]
+          "cholesterolMg"
+        ],
+        "totalSugarsG": null,
+        "addedSugarsG": null
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Jew's mallow",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Jew's mallow",
+        "rationale": "القيم مطابقة مباشرة لصف Jew's mallow (الملوخية) في جدول NNI 2006. الكربوهيدرات COH كما وردت في الجدول؛ لا يُفترض أنها كربوهيدرات متاحة، لذلك availableCarbsG غير محدد."
       }
     },
     "portions": [
@@ -366,8 +364,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 86 جم (كوب أوراق مفرومة). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 86g (1 cup chopped leaves). Analytical 100g composition is unassayed."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 86 جم (كوب أوراق مفرومة). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. القيم مطابقة مباشرة لصف Jew's mallow (الملوخية) في جدول NNI 2006. الكربوهيدرات COH كما وردت في الجدول؛ لا يُفترض أنها كربوهيدرات متاحة، لذلك availableCarbsG غير محدد.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 86g (1 cup chopped leaves). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
     },
     "isCustom": false
   },
