@@ -17,10 +17,11 @@ test('NNI 2006 Batch A records retain exact source provenance and null semantics
   for (const [id, sourceDescription, kcal, carbs, protein, fat, fiber] of expected) {
     const record = getFoodCatalogV2Record(id);
     assert.ok(record, `Missing record ${id}`);
-    assert.equal(record.composition.evidenceKind, 'analytical_table');
-    assert.equal(record.composition.verificationStatus, 'verified_standard');
+    const isGenericMolassesProxy = id === 'food_starch_rp_rp_st_125';
+    assert.equal(record.composition.evidenceKind, isGenericMolassesProxy ? 'clinic_estimated' : 'analytical_table');
+    assert.equal(record.composition.verificationStatus, isGenericMolassesProxy ? 'clinic_reviewed' : 'verified_standard');
     assert.equal(record.composition.provenance.datasetId, 'egyptian_nni_2006');
-    assert.equal(record.composition.provenance.matchMethod, 'direct_record');
+    assert.equal(record.composition.provenance.matchMethod, isGenericMolassesProxy ? 'documented_proxy' : 'direct_record');
     assert.equal(record.composition.provenance.sourceFoodDescription, sourceDescription);
     const expectedPdfPage: Record<string, string> = {
       food_veg_rp_rp_vg_001: '60',
