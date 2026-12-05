@@ -364,8 +364,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 5). وزن الحصة البديلة: 86 جم (كوب أوراق مفرومة). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. القيم مطابقة مباشرة لصف Jew's mallow (الملوخية) في جدول NNI 2006. الكربوهيدرات COH كما وردت في الجدول؛ لا يُفترض أنها كربوهيدرات متاحة، لذلك availableCarbsG غير محدد.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 5). Standard vegetable exchange portion: 86g (1 cup chopped leaves). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
+      "ar": "التركيب الغذائي لكل 100 جم مطابق لصف Jew's mallow (الملوخية) في جدول NNI 2006. COH منقول كما ورد؛ تعريفه بالنسبة للألياف غير محسوم هنا، لذلك available carbohydrate يظل غير محدد. وزن الحصة المنزلية/البديلة محفوظ من مرجع RegimePlan 2026 ولا يُستخدم كمصدر للتركيب.",
+      "en": "Per-100 g composition directly matches the NNI 2006 row 'Jew's mallow'. COH is transcribed as reported; its available-carbohydrate interpretation is left unspecified. The existing household/exchange portion is retained from RegimePlan 2026 and is not used as a composition source."
     },
     "isCustom": false
   },
