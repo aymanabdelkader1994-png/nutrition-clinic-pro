@@ -2987,47 +2987,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 132,
+        "carbsG": 4.4,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 19.5,
+        "fatG": 4,
+        "fiberG": 0,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 88,
+        "potassiumMg": 303,
+        "calciumMg": 10,
+        "ironMg": 7.8,
+        "waterG": 70,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
-        ]
+          "cholesterolMg"
+        ],
+        "totalSugarsG": null,
+        "addedSugarsG": null
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Beef liver",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Beef liver",
+        "rationale": "مطابقة مباشرة لصف Beef liver في جدول NNI 2006 للكبدة البقري النيئة."
       }
     },
     "portions": [
@@ -3039,7 +3037,7 @@
             "en": "1 Meat Exchange (~34g)"
           },
           "measure": {
-            "ar": "شريحة  )501 غ( = 3 حصص",
+            "ar": "حصة 34 جم",
             "en": "34g portion"
           },
           "gramWeight": 34,
@@ -3052,8 +3050,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 34 جم (شريحة  )501 غ( = 3 حصص). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 34g (34g portion). Analytical 100g composition is unassayed."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 34 جم (شريحة  )501 غ( = 3 حصص). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Beef liver في جدول NNI 2006 للكبدة البقري النيئة.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 34g (34g portion). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
     },
     "isCustom": false
   },
@@ -6259,47 +6257,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 156,
+        "carbsG": 0,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 29.9,
+        "fatG": 4,
+        "fiberG": 0,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 1500,
+        "potassiumMg": 212,
+        "calciumMg": 45,
+        "ironMg": 4,
+        "waterG": 58,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
-        ]
+          "cholesterolMg"
+        ],
+        "totalSugarsG": null,
+        "addedSugarsG": null
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Beef Basterma",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Beef Basterma",
+        "rationale": "مطابقة مباشرة لصف Beef Basterma في جدول NNI 2006 للبسطرمة البقري."
       }
     },
     "portions": [
@@ -6324,8 +6320,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 23 جم (حصة معيارية). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 23g (23g portion). Analytical 100g composition is unassayed."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 23 جم (حصة معيارية). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Beef Basterma في جدول NNI 2006 للبسطرمة البقري.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 23g (23g portion). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
     },
     "isCustom": false
   },
@@ -6704,47 +6700,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 108,
+        "carbsG": 0,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 19,
+        "fatG": 3.6,
+        "fiberG": 0,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 187,
+        "potassiumMg": 347,
+        "calciumMg": 15,
+        "ironMg": 7.8,
+        "waterG": 76,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
-        ]
+          "cholesterolMg"
+        ],
+        "totalSugarsG": null,
+        "addedSugarsG": null
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Camel meat",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Camel meat",
+        "rationale": "مطابقة مباشرة لصف Camel meat في جدول NNI 2006؛ حالة الجدول الأساسية للأغذية نيئة ما لم يذكر خلاف ذلك."
       }
     },
     "portions": [
@@ -6769,8 +6763,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 34 جم (34 جم). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 34g (34g portion). Analytical 100g composition is unassayed."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 8). وزن الحصة البديلة: 34 جم (34 جم). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Camel meat في جدول NNI 2006؛ حالة الجدول الأساسية للأغذية نيئة ما لم يذكر خلاف ذلك.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 8). Standard exchange portion: 34g (34g portion). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
     },
     "isCustom": false
   },
@@ -17912,47 +17906,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 149,
+        "carbsG": 0.3,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 12.6,
+        "fatG": 10.8,
+        "fiberG": 0,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 155,
+        "potassiumMg": 130,
+        "calciumMg": 62,
+        "ironMg": 2.5,
+        "waterG": 75,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
-        ]
+          "cholesterolMg"
+        ],
+        "totalSugarsG": null,
+        "addedSugarsG": null
       },
-      "evidenceKind": "exchange_only",
-      "verificationStatus": "clinic_reviewed",
+      "evidenceKind": "analytical_table",
+      "verificationStatus": "verified_standard",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "direct_record",
+        "sourceFoodDescription": "Egg chicken, whole",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Egg chicken, whole",
+        "rationale": "مطابقة مباشرة لصف Egg chicken, whole في جدول NNI 2006 للبيض الكامل النيء."
       }
     },
     "portions": [
@@ -17977,8 +17969,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 10). وزن الحصة البديلة: 56 جم (حبة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 10). Standard exchange portion: 56g (56g portion). Analytical 100g composition is unassayed."
+      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 10). وزن الحصة البديلة: 56 جم (حبة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations. مطابقة مباشرة لصف Egg chicken, whole في جدول NNI 2006 للبيض الكامل النيء.",
+      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 10). Standard exchange portion: 56g (56g portion). Analytical 100g composition is unassayed. Source: NNI 2006 Food Composition Table, 100 g edible portion; reproduced in the MOHP Applied Nutrition coursebook PDF. COH definition is retained as unspecified for available-carbohydrate calculations."
     },
     "isCustom": false
   },
