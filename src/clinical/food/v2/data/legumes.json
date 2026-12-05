@@ -274,7 +274,7 @@
         "matchMethod": "direct_record",
         "sourceFoodDescription": "Beans, broad",
         "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
-        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Beans, broad",
+        "locator": "MOHP Applied Nutrition PDF p. 56, NNI 2006 Food Composition Table, row: Beans, broad",
         "rationale": "مطابقة مباشرة لصف Beans, broad في جدول NNI 2006 للفول العريض الجاف النيء."
       }
     },
@@ -2492,7 +2492,7 @@
         "matchMethod": "direct_record",
         "sourceFoodDescription": "Lentils peeled yellow",
         "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
-        "locator": "MOHP Applied Nutrition coursebook PDF, NNI 2006 Food Composition Table, PDF p. 55, row: Lentils peeled yellow",
+        "locator": "MOHP Applied Nutrition PDF p. 56, NNI 2006 Food Composition Table, row: Lentils peeled yellow",
         "rationale": "مطابقة مباشرة لصف Lentils peeled yellow في جدول NNI 2006 للعدس الأصفر المقشور النيء."
       }
     },
