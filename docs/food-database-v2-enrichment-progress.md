@@ -13,10 +13,10 @@
 | Vegetables | 91 | 30 | 60 | 0 | 1 |
 | Dairy | 31 | 13 | 9 | 9 | 0 |
 | Legumes | 31 | 13 | 17 | 1 | 0 |
-| Meats and fish | 201 | 94 | 105 | 1 | 1 |
+| Meats and fish | 201 | 94 | 106 | 0 | 1 |
 | Fats | 86 | 21 | 65 | 0 | 0 |
 | Occasion foods | 38 | 36 | 2 | 0 | 0 |
-| **Total** | **677** | **273** | **385** | **16** | **3** |
+| **Total** | **677** | **273** | **386** | **15** | **3** |
 
 The 273 exchange-only records retain their exchange/portion role but have no analytical primary macros. They must not be treated as calorie- or macro-calculable foods until supported composition data is added.
 
@@ -42,7 +42,7 @@ All source values are per 100 g edible portion. COH values are transcribed as pu
 
 The V2 catalog now has **27 NNI-sourced records** in total. This count includes records already present before Batches A and B.
 
-An additional stacked correction replaces the mismatched roasted USDA source for boiled skinless chicken drumstick (NDB 05073) with NDB 05671, a braised moist-heat proxy. It is explicitly classified as clinic-estimated, not a direct boiled assay. This correction changes one meat record from analytical-table to clinic-estimated without changing the exchange-only count.
+A separate stacked follow-on PR proposes a correction for the boiled skinless chicken drumstick: its current NDB 05073 source is roasted, so the follow-on replaces it with NDB 05671 (braised) as an explicitly documented moist-heat proxy. That correction is not included in this Batch B branch; if applied, it shifts one record from analytical-table to clinic-estimated without changing the exchange-only count.
 
 ## Remaining exchange-only workload
 
