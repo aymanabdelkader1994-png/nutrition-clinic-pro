@@ -470,7 +470,12 @@
         },
         "exchange": {
           "categoryId": "plant_protein_legumes",
-          "equivalentFactor": 1
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
         }
       }
     ],
@@ -1303,7 +1308,12 @@
         },
         "exchange": {
           "categoryId": "plant_protein_legumes",
-          "equivalentFactor": 1
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
         }
       }
     ],
@@ -2141,7 +2151,12 @@
         },
         "exchange": {
           "categoryId": "plant_protein_legumes",
-          "equivalentFactor": 1
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
         }
       }
     ],
@@ -2623,7 +2638,12 @@
         },
         "exchange": {
           "categoryId": "plant_protein_legumes",
-          "equivalentFactor": 1
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
         }
       }
     ],
