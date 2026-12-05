@@ -681,7 +681,8 @@ describe('11. Catalog Integrity Repair & Analytical Composition Verification', (
     const molasses = allItems.find((f) => f.code === 'RP-ST-125');
     assert.ok(molasses);
     assert.equal(molasses?.sourceId, 'egyptian_nni_2006');
-    assert.equal(molasses?.compositionBasis, 'analytical_table');
+    assert.equal(molasses?.compositionBasis, 'clinic_estimated');
+    assert.equal(molasses?.verificationStatus, 'clinic_reviewed');
     assert.equal(molasses?.nutrients100g.caloriesKcal, 280);
     assert.equal(molasses?.nutrients100g.carbsG, 70);
     for (const code of [
