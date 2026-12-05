@@ -4583,32 +4583,40 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": 155,
+        "caloriesKcal": 149,
         "carbsG": 0,
         "availableCarbsG": null,
         "carbCalculationBasis": "total_by_difference",
-        "proteinG": 24.2,
-        "fatG": 5.7,
+        "proteinG": 23.93,
+        "fatG": 5.95,
         "fiberG": 0,
-        "saturatedFatG": 1.5,
+        "totalSugarsG": 0,
+        "addedSugarsG": null,
+        "saturatedFatG": 1.601,
         "transFatG": 0.03,
-        "monounsaturatedFatG": 2.18,
-        "polyunsaturatedFatG": 1.2,
-        "cholesterolMg": 130,
-        "sodiumMg": 128,
-        "potassiumMg": 256,
-        "calciumMg": 11,
-        "ironMg": 1.14,
-        "waterG": 69.9,
-        "missingNutrientKeys": []
+        "monounsaturatedFatG": 2.375,
+        "polyunsaturatedFatG": 1.28,
+        "cholesterolMg": 132,
+        "sodiumMg": 117,
+        "potassiumMg": 239,
+        "calciumMg": 12,
+        "ironMg": 0.94,
+        "waterG": 69.94,
+        "missingNutrientKeys": [
+          "availableCarbsG",
+          "addedSugarsG"
+        ]
       },
-      "evidenceKind": "analytical_table",
-      "verificationStatus": "verified_standard",
+      "evidenceKind": "clinic_estimated",
+      "verificationStatus": "clinic_reviewed",
       "provenance": {
         "datasetId": "usda_fdc",
-        "sourceRecordId": "05073",
-        "matchMethod": "legacy_unverified",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "sourceRecordId": "05671",
+        "matchMethod": "documented_proxy",
+        "sourceFoodDescription": "Chicken, broilers or fryers, dark meat, drumstick, meat only, cooked, braised",
+        "sourceRelease": "USDA National Nutrient Database for Standard Reference, Release 28 (2015)",
+        "locator": "USDA SR28 Food Group 05 Poultry Products, PDF p. 133, NDB No. 05671",
+        "rationale": "The USDA braised, skinless drumstick is used as a documented moist-heat proxy for the catalog's boiled skinless drumstick. It is not a direct boiled preparation assay; cooking-water retention can differ."
       }
     },
     "portions": [
@@ -4633,8 +4641,8 @@
       }
     ],
     "notes": {
-      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 05073). وزن البديل القياسي من RegimePlan 2026 (ص 8): 25 جم (نصف دبوس). يشترك في مرجع USDA 05073 لدبوس الدجاج المطهو مع سجل دبوس الدجاج في الفرن RP-MT-044.",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 05073). RegimePlan Food Exchange Lists (2026, p. 8) exchange portion: 25g (25g portion). Shares USDA NDB 05073 cooked drumstick assay with baked counterpart RP-MT-044 (29g vs 25g)."
+      "ar": "تم استبدال المصدر غير المطابق NDB 05073 (دبوس مطهو/محمّر) بمرجع USDA NDB 05671: دبوس دجاج بدون جلد، مطهو بطريقة braised. استخدمناه كبديل موثق لطهي الدبوس المسلوق لأنه أقرب لطهي الرطوبة، لكنه ليس تحليلًا مباشرًا للدبوس المسلوق؛ لذلك صُنّف clinic_estimated. القيم لكل 100 جم من الجزء الصالح للأكل. تم الحفاظ على وزن البديل 25 جم من RegimePlan 2026.",
+      "en": "Replaced the mismatched NDB 05073 roasted-drumstick source with USDA NDB 05671: skinless drumstick, cooked, braised. Braised is used as a documented moist-heat proxy for the catalog's boiled drumstick, not as a direct boiled assay; therefore this record is clinic_estimated. Values are per 100 g edible portion. The 25 g RegimePlan 2026 exchange portion is preserved."
     },
     "isCustom": false
   },
