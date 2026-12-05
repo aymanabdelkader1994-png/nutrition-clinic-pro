@@ -1522,8 +1522,18 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
     // the reproduced 2006 table retain 'unspecified' because the table does
     // not define whether its COH field includes or excludes dietary fibre.
     for (const item of nonExchangeItems) {
-      const nniCarbDefinitionUnspecified =
-        item.id === 'food_fruit_rp_rp_fr_031' || item.id === 'food_meat_rp_mt_047';
+      const nniCarbDefinitionUnspecified = new Set([
+        'food_fruit_rp_rp_fr_031',
+        'food_meat_rp_mt_047',
+        'food_veg_rp_rp_vg_001',
+        'food_starch_rp_rp_st_125',
+        'food_legume_rp_leg_001',
+        'food_legume_rp_leg_025',
+        'food_meat_rp_mt_025',
+        'food_meat_rp_mt_063',
+        'food_meat_rp_mt_068',
+        'food_meat_rp_mt_192',
+      ]).has(item.id);
       assert.equal(
         item.nutrients100g.carbCalculationBasis,
         nniCarbDefinitionUnspecified ? 'unspecified' : 'total_by_difference',
