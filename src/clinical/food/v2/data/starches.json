@@ -11632,47 +11632,45 @@
       "basis": "per_100g_edible_portion",
       "nutrients": {
         "basisWeightG": 100,
-        "caloriesKcal": null,
-        "carbsG": null,
+        "caloriesKcal": 280,
+        "carbsG": 70,
         "availableCarbsG": null,
         "carbCalculationBasis": "unspecified",
-        "proteinG": null,
-        "fatG": null,
-        "fiberG": null,
+        "proteinG": 0,
+        "fatG": 0,
+        "fiberG": 0,
         "saturatedFatG": null,
         "transFatG": null,
         "monounsaturatedFatG": null,
         "polyunsaturatedFatG": null,
         "cholesterolMg": null,
-        "sodiumMg": null,
-        "potassiumMg": null,
-        "calciumMg": null,
-        "ironMg": null,
-        "waterG": null,
+        "sodiumMg": 88,
+        "potassiumMg": 1400,
+        "calciumMg": 29,
+        "ironMg": 5.7,
+        "waterG": 26,
         "missingNutrientKeys": [
-          "caloriesKcal",
-          "carbsG",
-          "proteinG",
-          "fatG",
-          "fiberG",
+          "availableCarbsG",
+          "totalSugarsG",
+          "addedSugarsG",
           "saturatedFatG",
           "transFatG",
           "monounsaturatedFatG",
           "polyunsaturatedFatG",
-          "cholesterolMg",
-          "sodiumMg",
-          "potassiumMg",
-          "calciumMg",
-          "ironMg",
-          "waterG"
-        ]
+          "cholesterolMg"
+        ],
+        "totalSugarsG": null,
+        "addedSugarsG": null
       },
-      "evidenceKind": "exchange_only",
+      "evidenceKind": "clinic_estimated",
       "verificationStatus": "clinic_reviewed",
       "provenance": {
-        "datasetId": "regimeplan_2026",
-        "matchMethod": "exchange_reference",
-        "rationale": "Migrated from legacy record; source matching and edition metadata require record-level review."
+        "datasetId": "egyptian_nni_2006",
+        "matchMethod": "documented_proxy",
+        "sourceFoodDescription": "Molasses",
+        "sourceRelease": "NNI Food Composition Tables for Egypt, 2006 (table reproduced in MOHP Applied Nutrition coursebook)",
+        "locator": "MOHP Applied Nutrition PDF p. 63, NNI 2006 Food Composition Table, row: Molasses",
+        "rationale": "The Egyptian NNI 2006 table reports a generic 'Molasses' row. It is used as a documented proxy for this catalog entry for Egyptian black honey/sugarcane molasses; the source does not specify the botanical source, so this is not labelled as a sugarcane-specific assay."
       }
     },
     "portions": [
@@ -11697,8 +11695,8 @@
       }
     ],
     "notes": {
-      "ar": "سجل بديل غذائي فقط من RegimePlan 2026 (ص 3). وزن الحصة البديلة: 20 جم (ملعقة كبيرة). التركيبة التحليلية لكل 100 جم غير محللة.",
-      "en": "Exchange-only food item from RegimePlan Food Exchange Lists (2026, p. 3). Standard starch exchange portion: 20g (1 tbsp). Analytical 100g composition is unassayed."
+      "ar": "القيم من صف Molasses العام في جدول NNI 2006، وتُستخدم كتقدير موثق لعسل القصب الأسود المصري. الجدول لا يحدد مصدر الدبس النباتي، لذلك لا تُعرض القيم كتحليل خاص بدبس قصب السكر. COH منقول كما ورد وavailable carbohydrate يظل غير محدد. الحصة المنزلية/البديلة محفوظة من مرجع RegimePlan 2026.",
+      "en": "Values use the generic NNI 2006 'Molasses' row as a documented proxy for Egyptian black honey/sugarcane molasses. The source does not specify botanical origin, so this is not represented as a sugarcane-specific assay. COH is transcribed as reported and available carbohydrate remains unspecified. The household/exchange portion is retained from RegimePlan 2026."
     },
     "isCustom": false
   },

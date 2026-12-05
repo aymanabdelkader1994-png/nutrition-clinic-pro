@@ -601,20 +601,20 @@ describe('Task C & D: Catalog Provenance Counts & Isolated Dual-Run Reproducibil
 
     assert.deepEqual(bySource, {
       usda_fdc: 362,
-      egyptian_nni_2006: 10,
+      egyptian_nni_2006: 18,
       clinic_reviewed: 15,
-      regimeplan_2026: 254,
+      regimeplan_2026: 246,
       egyptian_exchange_guide_2026: 36,
     });
     assert.deepEqual(byVerification, {
-      verified_standard: 370,
-      clinic_reviewed: 304,
+      verified_standard: 377,
+      clinic_reviewed: 297,
       recipe_based: 3,
     });
     assert.deepEqual(byBasis, {
-      analytical_table: 370,
-      exchange_only: 290,
-      clinic_estimated: 14,
+      analytical_table: 377,
+      exchange_only: 282,
+      clinic_estimated: 15,
       recipe_based: 3,
     });
 
