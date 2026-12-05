@@ -1630,8 +1630,9 @@ describe('16. REM-05 Phase 1B: Search Ranking, PDF Meat Exchange Fixes, Cross-Re
     const lentilResults = searchFoodCatalog('lentils');
     const brownIdx = lentilResults.findIndex((f) => f.id === 'food_lentils_brown_cooked');
     const rpLegIdx = lentilResults.findIndex((f) => f.id === 'food_legume_rp_leg_002');
-    assert.ok(brownIdx >= 0 && rpLegIdx >= 0);
-    assert.ok(brownIdx < rpLegIdx, 'Canonical food_lentils_brown_cooked should outrank RP-LEG-002');
+    assert.ok(brownIdx >= 0, 'Canonical cooked brown lentils must remain searchable');
+    assert.equal(rpLegIdx, -1, 'Hidden RP-LEG-002 duplicate must not appear in search');
+    assert.equal(searchFoodCatalog('Cooked Brown Lentils (RegimePlan)')[0]?.id, 'food_lentils_brown_cooked');
 
     const exactChickpeaResults = searchFoodCatalog('Cooked Chickpeas');
     assert.equal(exactChickpeaResults[0].id, 'food_legume_rp_leg_003');

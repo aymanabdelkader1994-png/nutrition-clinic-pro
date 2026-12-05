@@ -130,8 +130,12 @@
         "en": "Lentils, Brown / Green, Boiled / Cooked in Water"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "عدس بني مطبوخ"
+        ],
+        "en": [
+          "Cooked Brown Lentils (RegimePlan)"
+        ]
       },
       "searchTerms": [
         "lentils",
@@ -325,7 +329,9 @@
       "groupId": "legumes",
       "primaryExchangeCategoryId": "plant_protein_legumes",
       "internalCode": "RP-LEG-002",
-      "preparationState": "cooked"
+      "preparationState": "cooked",
+      "isSearchable": false,
+      "canonicalRecordId": "food_lentils_brown_cooked"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -381,8 +387,8 @@
       }
     ],
     "notes": {
-      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16070). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 99 جم (نصف كوب). سجل بديل RegimePlan (99 جم) المرتبط بمرجع USDA 16070؛ يطابق السجل المرجعي الأساسي متعدد الحصص food_lentils_brown_cooked (USDA-16070).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16070). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 99g (1/2 cup). RegimePlan exchange sibling (99g) for USDA NDB 16070; cross-referenced with canonical multi-portion record food_lentils_brown_cooked (USDA-16070)."
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 16070). وزن بديل البقوليات من RegimePlan 2026 (ص 7): 99 جم (نصف كوب). سجل بديل RegimePlan (99 جم) المرتبط بمرجع USDA 16070؛ يطابق السجل المرجعي الأساسي متعدد الحصص food_lentils_brown_cooked (USDA-16070). هذا سجل قديم مخفي من البحث لتجنب التكرار، مع الحفاظ على المعرّف للخطط والسجلات السابقة. السجل الأساسي: food_lentils_brown_cooked.",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 16070). RegimePlan Food Exchange Lists (2026, p. 7) legume exchange portion: 99g (1/2 cup). RegimePlan exchange sibling (99g) for USDA NDB 16070; cross-referenced with canonical multi-portion record food_lentils_brown_cooked (USDA-16070). This legacy duplicate is hidden from search while its ID remains resolvable for saved plans and records. Canonical record: food_lentils_brown_cooked."
     },
     "isCustom": false
   },
@@ -464,7 +470,12 @@
         },
         "exchange": {
           "categoryId": "plant_protein_legumes",
-          "equivalentFactor": 1
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
         }
       }
     ],
@@ -1297,7 +1308,12 @@
         },
         "exchange": {
           "categoryId": "plant_protein_legumes",
-          "equivalentFactor": 1
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
         }
       }
     ],
@@ -2054,8 +2070,12 @@
         "en": "Cooked Urad Dal (Black Gram)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "دال أوراد مطبوخ"
+        ],
+        "en": [
+          "Cooked Urad Dal (Black Gram)"
+        ]
       },
       "searchTerms": [
         "legumes",
@@ -2131,7 +2151,12 @@
         },
         "exchange": {
           "categoryId": "plant_protein_legumes",
-          "equivalentFactor": 1
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
         }
       }
     ],
@@ -2532,8 +2557,12 @@
         "en": "Canned Chickpeas (Drained)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "حمص معلب"
+        ],
+        "en": [
+          "Canned Chickpeas (Drained)"
+        ]
       },
       "searchTerms": [
         "legumes",
@@ -2609,7 +2638,12 @@
         },
         "exchange": {
           "categoryId": "plant_protein_legumes",
-          "equivalentFactor": 1
+          "equivalentFactor": 1,
+          "evidenceStatus": "clinic_reviewed",
+          "breakdown": {
+            "starch": 1,
+            "meat_lean": 1
+          }
         }
       }
     ],

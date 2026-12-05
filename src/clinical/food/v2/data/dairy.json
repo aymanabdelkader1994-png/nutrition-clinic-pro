@@ -8,8 +8,12 @@
         "en": "Cow's Milk, Whole (3.25% Milkfat)"
       },
       "aliases": {
-        "ar": [],
-        "en": []
+        "ar": [
+          "لبن كامل الدسم"
+        ],
+        "en": [
+          "Whole Cow Milk"
+        ]
       },
       "searchTerms": [
         "milk",
@@ -381,7 +385,9 @@
       "groupId": "dairy",
       "primaryExchangeCategoryId": "milk_whole",
       "internalCode": "RP-DA-001",
-      "preparationState": "ready-to-eat"
+      "preparationState": "ready-to-eat",
+      "isSearchable": false,
+      "canonicalRecordId": "food_milk_cow_whole"
     },
     "composition": {
       "basis": "per_100g_edible_portion",
@@ -439,8 +445,8 @@
       }
     ],
     "notes": {
-      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 01211). وزن بديل الألبان من RegimePlan 2026 (ص 6): 255 جم (كوب). سجل بديل RegimePlan (255 جم) المرتبط بمرجع USDA 01211؛ يطابق السجل القياسي متعدد الحصص food_milk_cow_whole (USDA-01211).",
-      "en": "Analytical 100g composition from USDA SR Legacy (NDB 01211). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 255g (1 cup). RegimePlan exchange sibling (255g) for USDA NDB 01211; cross-referenced with canonical multi-portion record food_milk_cow_whole (USDA-01211)."
+      "ar": "التركيبة التحليلية لكل 100 جم من USDA SR Legacy (NDB 01211). وزن بديل الألبان من RegimePlan 2026 (ص 6): 255 جم (كوب). سجل بديل RegimePlan (255 جم) المرتبط بمرجع USDA 01211؛ يطابق السجل القياسي متعدد الحصص food_milk_cow_whole (USDA-01211). هذا سجل قديم مخفي من البحث لتجنب التكرار، مع الحفاظ على المعرّف للخطط والسجلات السابقة. السجل الأساسي: food_milk_cow_whole.",
+      "en": "Analytical 100g composition from USDA SR Legacy (NDB 01211). RegimePlan Food Exchange Lists (2026, p. 6) exchange portion: 255g (1 cup). RegimePlan exchange sibling (255g) for USDA NDB 01211; cross-referenced with canonical multi-portion record food_milk_cow_whole (USDA-01211). This legacy duplicate is hidden from search while its ID remains resolvable for saved plans and records. Canonical record: food_milk_cow_whole."
     },
     "isCustom": false
   },
