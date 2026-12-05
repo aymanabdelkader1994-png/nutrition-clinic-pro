@@ -36,8 +36,12 @@ test('canonical legume search records preserve exchange breakdowns from hidden l
   for (const id of ['food_legume_rp_leg_003', 'food_legume_rp_leg_012', 'food_legume_rp_leg_021', 'food_legume_rp_leg_026']) {
     const record = getFoodCatalogV2Record(id);
     assert.ok(record, `Missing canonical legume record ${id}`);
-    assert.equal(record.portions[0].exchange.evidenceStatus, 'clinic_reviewed');
-    assert.deepEqual(record.portions[0].exchange.breakdown, { starch: 1, meat_lean: 1 });
+    const portion = record.portions[0];
+    assert.ok(portion, `Missing exchange portion for ${id}`);
+    const exchange = portion.exchange;
+    assert.ok(exchange, `Missing exchange mapping for ${id}`);
+    assert.equal(exchange.evidenceStatus, 'clinic_reviewed');
+    assert.deepEqual(exchange.breakdown, { starch: 1, meat_lean: 1 });
   }
 });
 
