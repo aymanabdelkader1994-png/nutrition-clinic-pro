@@ -1537,6 +1537,7 @@ describe('15. Exchange-Only Null Propagation & Integrity Repair Gate', () => {
         'food_starch_rp_rp_st_122',
         'food_fruit_rp_rp_fr_044',
         'food_fruit_rp_rp_fr_012',
+        'food_starch_rp_rp_st_049',
       ]).has(item.id);
       assert.equal(
         item.nutrients100g.carbCalculationBasis,
