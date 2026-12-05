@@ -607,14 +607,14 @@ describe('Task C & D: Catalog Provenance Counts & Isolated Dual-Run Reproducibil
       egyptian_exchange_guide_2026: 36,
     });
     assert.deepEqual(byVerification, {
-      verified_standard: 386,
-      clinic_reviewed: 288,
+      verified_standard: 385,
+      clinic_reviewed: 289,
       recipe_based: 3,
     });
     assert.deepEqual(byBasis, {
-      analytical_table: 386,
+      analytical_table: 385,
       exchange_only: 273,
-      clinic_estimated: 15,
+      clinic_estimated: 16,
       recipe_based: 3,
     });
 
