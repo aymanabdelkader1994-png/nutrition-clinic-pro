@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getFoodCatalogV2Record, FOOD_CATALOG_V2_VALIDATION_ISSUES } from '../src/clinical/food/v2/catalog';
+import { getFoodCatalogV2Record, FOOD_CATALOG_V2, FOOD_CATALOG_V2_VALIDATION_ISSUES } from '../src/clinical/food/v2/catalog';
+import { getAllFoodItems, getFoodItemById, searchFoodCatalog } from '../src/clinical/food';
 
 const expected = [
   ['food_veg_rp_rp_vg_001', 'Jew\'s mallow', 54, 6.3, 5, 1, 1.5],
@@ -54,4 +55,26 @@ test('raw beef liver household label no longer contains corrupted gram text', ()
   assert.ok(record);
   assert.equal(record.portions[0].household.gramWeight, 34);
   assert.equal(record.portions[0].household.measure.ar, 'حصة 34 جم');
+});
+
+
+test('public clinical food APIs consume the canonical V2 JSON catalog through the compatibility adapter', () => {
+  const runtimeFoods = getAllFoodItems();
+  assert.equal(runtimeFoods.length, FOOD_CATALOG_V2.length);
+
+  for (const v2Food of FOOD_CATALOG_V2) {
+    const runtimeFood = getFoodItemById(v2Food.identity.id);
+    assert.ok(runtimeFood, `Runtime API cannot resolve V2 ID ${v2Food.identity.id}`);
+    assert.equal(runtimeFood.nameAr, v2Food.identity.canonicalName.ar);
+    assert.equal(runtimeFood.nameEn, v2Food.identity.canonicalName.en);
+    assert.deepEqual(runtimeFood.nutrients100g, v2Food.composition.nutrients);
+    assert.equal(runtimeFood.portions.length, v2Food.portions.length);
+  }
+
+  const molokhia = searchFoodCatalog('ملوخية');
+  assert.ok(molokhia.some((food) => food.id === 'food_veg_rp_rp_vg_001'));
+  const enrichedMolasses = getFoodItemById('food_starch_rp_rp_st_125');
+  assert.ok(enrichedMolasses);
+  assert.equal(enrichedMolasses.compositionBasis, 'clinic_estimated');
+  assert.equal(enrichedMolasses.nutrients100g.caloriesKcal, 280);
 });
