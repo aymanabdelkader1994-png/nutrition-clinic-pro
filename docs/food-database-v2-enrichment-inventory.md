@@ -45,14 +45,13 @@ The 290 exchange-only records all have all four primary macros null and one hous
 
 The tiers are a work-order proposal based on Egyptian use and clinical utility, not measured consumption statistics. Within each tier, direct defensible source matches should be handled before proxy candidates. Hidden duplicate/legacy IDs must be resolved to their canonical record before enrichment.
 
-### Tier 1 — first enrichment batch (85 records)
+### Tier 1 — first enrichment batch (83 records)
 
 | Stable ID | Food (AR / EN) | Section | State | Existing portion (not yet revalidated) |
 |---|---|---|---|---|
 | `food_starch_rp_rp_st_008` | عيش سن / Sunn Bread (Whole Wheat & Bran Egyptian Flatbread) | starches | baked | 28g; ربع رغيف سن; exchange 1 |
 | `food_starch_rp_rp_st_022` | فريك مطبوخ / Cooked Freekeh (Green Wheat) | starches | cooked | 86g; نصف كوب; exchange 1 |
 | `food_starch_rp_rp_st_023` | شعرية ناشفة / Dry Vermicelli Pasta | starches | raw | 20g; 3 ملاعق كبيرة ونصف; exchange 1 |
-| `food_starch_rp_rp_st_060` | أرز أربوريو نيء / Raw Arborio Risotto Rice | starches | raw | 19g; ملعقة كبيرة ونصف; exchange 1 |
 | `food_starch_rp_rp_st_062` | فريك نيء / Raw Freekeh Green Wheat | starches | raw | 20g; ملعقتان كبيرتان; exchange 1 |
 | `food_starch_rp_rp_st_114` | بطاطس مقلية بالزيت / French Fried Potatoes | starches | fried | 36g; نصف حبة صغيرة; exchange 1 |
 | `food_starch_rp_rp_st_125` | عسل أسود مصري (دبس قصب السكر) / Egyptian Black Honey (Sugarcane Molasses) | starches | cooked | 20g; ملعقة كبيرة; exchange 1 |
@@ -98,7 +97,6 @@ The tiers are a work-order proposal based on Egyptian use and clinical utility, 
 | `food_meat_rp_mt_030` | لحم بقري قليل الدهن مشوي / Lean Beef | meats | cooked | 25g; 25 جم; exchange 1 |
 | `food_meat_rp_mt_031` | لحم بقري قليل الدهن نيء / Raw Lean Beef | meats | raw | 32g; 32 جم; exchange 1 |
 | `food_meat_rp_mt_071` | لحم بقري مفروم قليل الدهن مشوح / Lean Ground Beef | meats | cooked | 25g; 25 جم; exchange 1 |
-| `food_meat_rp_mt_077` | كابوريا مقلدة / Imitation Crab (Surimi) | meats | cooked | 92g; 5 أصابع; exchange 1 |
 | `food_meat_rp_mt_081` | جمبري نهري مطبوخ / Cooked Freshwater Shrimp | meats | cooked | 42g; حبة; exchange 1 |
 | `food_meat_rp_mt_085` | سردين طازج نيء / Raw Fresh Sardines | meats | raw | 36g; 36 جم; exchange 1 |
 | `food_meat_rp_mt_115` | ورك فراخ بدون جلد مقلي / Fried Skinless Chicken Thigh | meats | fried | 25g; ورك متوسط  )07 غ(; exchange 1 |
@@ -135,7 +133,7 @@ The tiers are a work-order proposal based on Egyptian use and clinical utility, 
 | `food_occasion_rp_occ_033` | لب سوري (بذور دوار الشمس بقشرها) / Syrian Sunflower Seeds (El-Leb El-Souri, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
 | `food_occasion_rp_occ_034` | لب أبيض مصري (بذور القرع/اليقطين) / Egyptian White Pumpkin Seeds (El-Leb El-Abyad, 1/8 kg) | occasions | ready-to-eat | 125g; ثمن كيلو (125 جم); exchange 0 |
 
-### Tier 2 — second enrichment batch (201 records)
+### Tier 2 — second enrichment batch (203 records)
 
 | Stable ID | Food (AR / EN) | Section | State | Existing portion (not yet revalidated) |
 |---|---|---|---|---|
@@ -157,6 +155,7 @@ The tiers are a work-order proposal based on Egyptian use and clinical utility, 
 | `food_starch_rp_rp_st_056` | أودون مطبوخ / Cooked Udon Noodles | starches | cooked | 69g; 6 ملاعق كبيرة ونصف; exchange 1 |
 | `food_starch_rp_rp_st_058` | أرز بسمتي مطبوخ / Cooked Basmati Rice | starches | cooked | 59g; 6 ملاعق كبيرة; exchange 1 |
 | `food_starch_rp_rp_st_059` | أرز ياسمين مطبوخ / Cooked Jasmine Rice | starches | cooked | 53g; ثلث كوب; exchange 1 |
+| `food_starch_rp_rp_st_060` | أرز أربوريو نيء / Raw Arborio Risotto Rice | starches | raw | 19g; ملعقة كبيرة ونصف; exchange 1 |
 | `food_starch_rp_rp_st_061` | أرز لزج مطبوخ / Cooked Glutinous Sticky Rice | starches | cooked | 71g; 6 ملاعق كبيرة ونصف; exchange 1 |
 | `food_starch_rp_rp_st_064` | أرز بسمتي نيء / Raw Basmati Rice | starches | raw | 19g; ملعقة كبيرة ونصف; exchange 1 |
 | `food_starch_rp_rp_st_067` | نيوكي بطاطس / Potato Gnocchi | starches | cooked | 40g; ربع كوب; exchange 1 |
@@ -247,6 +246,7 @@ The tiers are a work-order proposal based on Egyptian use and clinical utility, 
 | `food_meat_rp_mt_063` | بسطرمة / Pastrami | meats | cooked | 23g; حصة معيارية; exchange 1 |
 | `food_meat_rp_mt_067` | لحم جملي مطبوخ / Cooked Camel Meat | meats | cooked | 22g; 22 جم; exchange 1 |
 | `food_meat_rp_mt_068` | لحم جملي نيء / Raw Camel Meat | meats | raw | 34g; 34 جم; exchange 1 |
+| `food_meat_rp_mt_077` | كابوريا مقلدة / Imitation Crab (Surimi) | meats | cooked | 92g; 5 أصابع; exchange 1 |
 | `food_meat_rp_mt_080` | ماكريل معلب بالزيت / Canned Mackerel in Oil | meats | ready-to-eat | 34g; 34 جم; exchange 1 |
 | `food_meat_rp_mt_084` | أويستر نيء / Raw Oysters | meats | raw | 74g; حبة ونصف; exchange 1 |
 | `food_meat_rp_mt_098` | محار مطبوخ / Cooked Clams / Oysters | meats | cooked | 27g; حصة معيارية; exchange 1 |
