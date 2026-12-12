@@ -40,6 +40,7 @@ import {
   calculateDailyMealPlanAnalysis,
   createDailyMealPlan,
   createSampleEgyptianMealPlan,
+  generateTargetAwareMealPlan,
   deleteSavedMealPlan,
   getMealPlanStorageStatus,
   getSavedMealPlans,
@@ -244,8 +245,41 @@ export function MealPlannerWorkbench({
 
   const handleLoadSample = () => {
     setErrorBanner(null);
+    const hasCompleteTargets =
+      typeof phase1Targets.targetCalories === 'number' && phase1Targets.targetCalories > 0 &&
+      typeof phase1Targets.targetProteinG === 'number' && phase1Targets.targetProteinG > 0 &&
+      typeof phase1Targets.targetCarbsG === 'number' && phase1Targets.targetCarbsG > 0 &&
+      typeof phase1Targets.targetFatG === 'number' && phase1Targets.targetFatG > 0;
+
+    if (hasCompleteTargets) {
+      try {
+        const generated = generateTargetAwareMealPlan(phase1Targets, patientName);
+        setPlan(generated.plan);
+        const kcalText = `${Math.round(generated.achieved.kcal)} / ${Math.round(phase1Targets.targetCalories!)} kcal`;
+        const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g`;
+        showNotice(
+          isAr
+            ? generated.withinTolerance
+              ? `تم إنشاء خطة متنوعة محسوبة: ${kcalText} — ${macroText}`
+              : `أفضل تركيبة متاحة: ${kcalText} — ${macroText}. راجع فروق الماكروز قبل اعتماد الخطة.`
+            : generated.withinTolerance
+              ? `Fresh optimized plan: ${kcalText} — ${macroText}`
+              : `Best available combination: ${kcalText} — ${macroText}. Review macro differences before clinical use.`,
+          generated.withinTolerance ? 'success' : 'warning'
+        );
+      } catch (err) {
+        setErrorBanner(err instanceof Error ? err.message : String(err));
+      }
+      return;
+    }
+
     setPlan(createSampleEgyptianMealPlan(patientName));
-    showNotice(isAr ? 'تم تحميل نموذج الخطة الغذائية بنجاح' : 'Sample balanced meal plan loaded.');
+    showNotice(
+      isAr
+        ? 'تم تحميل نموذج توضيحي. أدخل أهداف السعرات والماكروز لتوليد خطة محسوبة.'
+        : 'Demo plan loaded. Enter calorie and macro targets to generate an optimized plan.',
+      'warning'
+    );
   };
 
   const handleNewBlankPlan = () => {
