@@ -1,0 +1,264 @@
+/**
+ * Target-aware meal-plan generator.
+ *
+ * Uses only foods with complete analytical energy/macronutrient data.
+ * Exchange-only and incomplete records are never eligible for optimization.
+ */
+
+import { FoodItemRecord } from '../food/types';
+import { getAllFoodItems } from '../food/food-database';
+import {
+  addItemToMeal,
+  createDailyMealPlan,
+  resolveMealPlanItem,
+} from './planner-engine';
+import { DailyMealPlan, MealPlanTargetInputs } from './types';
+
+type MacroVector = {
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+};
+
+type Candidate = {
+  food: FoodItemRecord;
+  perGram: MacroVector;
+  maxGrams: number;
+};
+
+export interface GeneratedMealPlanResult {
+  plan: DailyMealPlan;
+  achieved: MacroVector;
+  difference: MacroVector;
+  withinTolerance: boolean;
+  eligibleFoodCount: number;
+}
+
+const finiteNonNegative = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value) && value >= 0;
+
+function maximumGrams(food: FoodItemRecord): number {
+  const group = food.foodGroupId.toLowerCase();
+  const exchange = food.primaryExchangeCategoryId;
+  if (exchange === 'fat') return 45;
+  if (exchange === 'meat_lean' || exchange === 'meat_medium_fat' || exchange === 'meat_high_fat') return 300;
+  if (exchange === 'starch') return 400;
+  if (exchange === 'fruit') return 350;
+  if (exchange === 'vegetable_non_starchy') return 450;
+  if (exchange.startsWith('milk_')) return 500;
+  if (exchange === 'plant_protein_legumes') return 300;
+  if (group.includes('occasion')) return 180;
+  return 250;
+}
+
+function buildCandidates(): Candidate[] {
+  return getAllFoodItems()
+    .filter((food) => {
+      const n = food.nutrients100g;
+      if (food.isCustom || food.verificationStatus === 'user_custom') return false;
+      if (food.compositionBasis === 'exchange_only') return false;
+      if (
+        !finiteNonNegative(n.caloriesKcal) ||
+        !finiteNonNegative(n.proteinG) ||
+        !finiteNonNegative(n.carbsG) ||
+        !finiteNonNegative(n.fatG)
+      ) return false;
+      if (n.caloriesKcal <= 0 || (n.proteinG === 0 && n.carbsG === 0 && n.fatG === 0)) return false;
+
+      // Do not suggest uncooked meat, grains, or legumes as ready-to-eat foods.
+      const group = food.foodGroupId.toLowerCase();
+      if (
+        food.preparationState === 'raw' &&
+        (group.includes('meat') || group.includes('starch') || group.includes('legume'))
+      ) return false;
+
+      return true;
+    })
+    .map((food) => ({
+      food,
+      perGram: {
+        kcal: food.nutrients100g.caloriesKcal! / 100,
+        protein: food.nutrients100g.proteinG! / 100,
+        carbs: food.nutrients100g.carbsG! / 100,
+        fat: food.nutrients100g.fatG! / 100,
+      },
+      maxGrams: maximumGrams(food),
+    }));
+}
+
+function shuffle<T>(values: T[]): T[] {
+  const result = [...values];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function targetVector(targets: MealPlanTargetInputs): MacroVector {
+  const values = {
+    kcal: targets.targetCalories,
+    protein: targets.targetProteinG,
+    carbs: targets.targetCarbsG,
+    fat: targets.targetFatG,
+  };
+  for (const [key, value] of Object.entries(values)) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+      throw new Error(`A valid positive Phase 1 ${key} target is required to generate a balanced plan.`);
+    }
+  }
+  return values as MacroVector;
+}
+
+function totals(candidates: Candidate[], grams: number[]): MacroVector {
+  return candidates.reduce<MacroVector>((sum, candidate, index) => {
+    const amount = grams[index] ?? 0;
+    sum.kcal += candidate.perGram.kcal * amount;
+    sum.protein += candidate.perGram.protein * amount;
+    sum.carbs += candidate.perGram.carbs * amount;
+    sum.fat += candidate.perGram.fat * amount;
+    return sum;
+  }, { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+}
+
+function score(actual: MacroVector, target: MacroVector): number {
+  const errors = {
+    kcal: (actual.kcal - target.kcal) / 40,
+    protein: (actual.protein - target.protein) / Math.max(2, target.protein * 0.04),
+    carbs: (actual.carbs - target.carbs) / Math.max(3, target.carbs * 0.04),
+    fat: (actual.fat - target.fat) / Math.max(2, target.fat * 0.05),
+  };
+  const proteinOverPenalty = actual.protein > target.protein
+    ? Math.pow((actual.protein - target.protein) / Math.max(1, target.protein * 0.025), 2) * 2
+    : 0;
+  return errors.kcal ** 2 + errors.protein ** 2 + errors.carbs ** 2 + errors.fat ** 2 + proteinOverPenalty;
+}
+
+function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: number[]; actual: MacroVector; score: number } {
+  const weights = {
+    kcal: 1 / 40,
+    protein: 1 / Math.max(2, target.protein * 0.04),
+    carbs: 1 / Math.max(3, target.carbs * 0.04),
+    fat: 1 / Math.max(2, target.fat * 0.05),
+  };
+  const grams = subset.map(() => 0);
+
+  // Coordinate descent over continuous gram weights; final quantities are rounded
+  // to practical 5g increments and re-evaluated before the plan is accepted.
+  for (let pass = 0; pass < 90; pass += 1) {
+    let changed = false;
+    for (let i = 0; i < subset.length; i += 1) {
+      const current = grams[i];
+      const without = totals(subset, grams);
+      without.kcal -= subset[i].perGram.kcal * current;
+      without.protein -= subset[i].perGram.protein * current;
+      without.carbs -= subset[i].perGram.carbs * current;
+      without.fat -= subset[i].perGram.fat * current;
+
+      const p = subset[i].perGram;
+      const numerator =
+        weights.kcal ** 2 * p.kcal * (target.kcal - without.kcal) +
+        weights.protein ** 2 * p.protein * (target.protein - without.protein) +
+        weights.carbs ** 2 * p.carbs * (target.carbs - without.carbs) +
+        weights.fat ** 2 * p.fat * (target.fat - without.fat);
+      const denominator =
+        (weights.kcal * p.kcal) ** 2 +
+        (weights.protein * p.protein) ** 2 +
+        (weights.carbs * p.carbs) ** 2 +
+        (weights.fat * p.fat) ** 2;
+
+      if (denominator <= 0) continue;
+      const next = Math.max(0, Math.min(subset[i].maxGrams, numerator / denominator));
+      if (Math.abs(next - current) > 0.01) changed = true;
+      grams[i] = next;
+    }
+    if (!changed) break;
+  }
+
+  const practicalGrams = grams.map((value, index) => {
+    const rounded = Math.round(value / 5) * 5;
+    return rounded < 15 ? 0 : Math.min(subset[index].maxGrams, rounded);
+  });
+  const actual = totals(subset, practicalGrams);
+  return { grams: practicalGrams, actual, score: score(actual, target) };
+}
+
+function mealIndexFor(food: FoodItemRecord): number {
+  const exchange = food.primaryExchangeCategoryId;
+  if (exchange === 'fruit' || exchange.startsWith('milk_')) return Math.random() < 0.5 ? 1 : 3;
+  if (exchange === 'meat_lean' || exchange === 'meat_medium_fat' || exchange === 'meat_high_fat' || exchange === 'plant_protein_legumes') {
+    return Math.random() < 0.5 ? 2 : 4;
+  }
+  if (exchange === 'starch') return Math.random() < 0.5 ? 0 : 2;
+  if (exchange === 'vegetable_non_starchy' || exchange === 'fat') return Math.random() < 0.5 ? 2 : 4;
+  return Math.floor(Math.random() * 5);
+}
+
+/**
+ * Generates a fresh target-aware plan on every call. The search spans the complete
+ * eligible analytical catalog, rather than reusing a fixed hand-picked sample.
+ */
+export function generateTargetAwareMealPlan(
+  targets: MealPlanTargetInputs,
+  patientName?: string
+): GeneratedMealPlanResult {
+  const target = targetVector(targets);
+  const candidates = buildCandidates();
+  if (candidates.length < 6) {
+    throw new Error('Not enough foods with complete analytical macros are available for optimization.');
+  }
+
+  let best: { subset: Candidate[]; grams: number[]; actual: MacroVector; score: number } | null = null;
+  const restartCount = 48;
+  const subsetSize = Math.min(10, candidates.length);
+
+  for (let restart = 0; restart < restartCount; restart += 1) {
+    const subset = shuffle(candidates).slice(0, subsetSize);
+    const result = optimizeSubset(subset, target);
+    if (!best || result.score < best.score) {
+      best = { subset, ...result };
+    }
+  }
+
+  if (!best) throw new Error('Meal-plan optimization did not produce a candidate solution.');
+
+  let plan = createDailyMealPlan({
+    titleEn: 'Personalized Optimized Daily Meal Plan',
+    titleAr: 'خطة وجبات يومية محسوبة حسب أهداف المريض',
+    patientName,
+  });
+
+  for (let i = 0; i < best.subset.length; i += 1) {
+    const grams = best.grams[i];
+    if (grams <= 0) continue;
+    const food = best.subset[i].food;
+    const meal = plan.meals[mealIndexFor(food)];
+    const item = resolveMealPlanItem({ food, selectedPortionId: 'grams', quantity: grams });
+    plan = addItemToMeal(plan, meal.id, item);
+  }
+
+  const difference: MacroVector = {
+    kcal: best.actual.kcal - target.kcal,
+    protein: best.actual.protein - target.protein,
+    carbs: best.actual.carbs - target.carbs,
+    fat: best.actual.fat - target.fat,
+  };
+  const withinTolerance =
+    Math.abs(difference.kcal) <= 50 &&
+    Math.abs(difference.protein) <= Math.max(2, target.protein * 0.05) &&
+    Math.abs(difference.carbs) <= Math.max(3, target.carbs * 0.05) &&
+    Math.abs(difference.fat) <= Math.max(2, target.fat * 0.05);
+
+  plan.notes = withinTolerance
+    ? 'Generated from complete analytical food records; targets are within the configured tolerance.'
+    : 'Best available analytical combination found. One or more targets remain outside tolerance; review the displayed differences before clinical use.';
+
+  return {
+    plan,
+    achieved: best.actual,
+    difference,
+    withinTolerance,
+    eligibleFoodCount: candidates.length,
+  };
+}
