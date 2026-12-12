@@ -74,8 +74,8 @@ export const DIETARY_APPROACH_PRESETS: Record<DietaryApproachPresetId, DietaryAp
   },
   endurance_athlete: {
     id: 'endurance_athlete',
-    nameEn: 'Endurance Athletic Protocol',
-    nameAr: 'بروتوكول التحمل والرياضيين',
+    nameEn: 'Sports Nutrition (Endurance)',
+    nameAr: 'التغذية الرياضية (رياضات التحمل)',
     descriptionAr: 'كربوهيدرات مرتفعة 60% لإعادة شحن الجليكوجين العضلي، بروتين 18%، دهون 22%.',
     defaultRatio: { carbsPercent: 60, proteinPercent: 18, fatPercent: 22 },
     typicalProteinGPerKg: '1.2 - 1.6 جم/كجم',

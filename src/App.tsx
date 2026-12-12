@@ -1391,6 +1391,48 @@ export default function App() {
                 </div>
               )}
 
+              {/* Dietary Approach Presets — independent of patient energy calculation */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div className="mb-3 flex items-center gap-2">
+                  <Wheat className="h-5 w-5 text-emerald-600" />
+                  <h2 className="font-bold text-slate-800">
+                    {isAr ? 'اختيار النظام الغذائي' : 'Dietary Approach'}
+                  </h2>
+                </div>
+                <p className="mb-3 text-xs text-slate-500">
+                  {isAr
+                    ? 'يمكنك اختيار النظام قبل إدخال بيانات المريض. سيتم تطبيق نسبه على حساب الأهداف بمجرد استكمال البيانات المطلوبة.'
+                    : 'Choose an approach before entering patient data. Its macro ratio will be used when the required clinical inputs are complete.'}
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  {Object.values(DIETARY_APPROACH_PRESETS).map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => handleApplyPreset(p.id)}
+                      title={isAr ? p.descriptionAr : p.nameEn}
+                      className={`rounded-lg px-3 py-2 text-xs font-medium transition ${
+                        selectedDietPreset === p.id
+                          ? 'bg-emerald-600 text-white shadow-sm'
+                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      }`}
+                    >
+                      {isAr ? p.nameAr : p.nameEn}
+                    </button>
+                  ))}
+                  {selectedDietPreset === 'custom' && (
+                    <span className="inline-flex items-center rounded-lg bg-amber-100 px-3 py-2 text-xs font-medium text-amber-800">
+                      {isAr ? 'توزيع مخصص (Custom)' : 'Custom Ratio'}
+                    </span>
+                  )}
+                </div>
+                <div className="mt-3 text-xs text-slate-600">
+                  {isAr
+                    ? `التوزيع الحالي: كربوهيدرات ${carbsPercent}% · بروتين ${proteinPercent}% · دهون ${fatPercent}%`
+                    : `Current ratio: Carbs ${carbsPercent}% · Protein ${proteinPercent}% · Fat ${fatPercent}%`}
+                </div>
+              </div>
+
               {/* Macronutrient Distribution & Balancing Card */}
               {macronutrients && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -1404,34 +1446,6 @@ export default function App() {
                     <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
                       {macronutrients.totalCalories} {isAr ? 'سعرة' : 'kcal'}
                     </span>
-                  </div>
-
-                  {/* Dietary Approach Presets */}
-                  <div className="mb-4">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700">
-                      {isAr ? 'الأنظمة الغذائية المعتمدة سريرياً:' : 'Evidence-Based Dietary Approaches:'}
-                    </span>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {Object.values(DIETARY_APPROACH_PRESETS).map((p) => (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => handleApplyPreset(p.id)}
-                          className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                            selectedDietPreset === p.id
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                          }`}
-                        >
-                          {isAr ? p.nameAr : p.nameEn}
-                        </button>
-                      ))}
-                      {selectedDietPreset === 'custom' && (
-                        <span className="inline-flex items-center rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
-                          {isAr ? 'توزيع مخصص (Custom)' : 'Custom Ratio'}
-                        </span>
-                      )}
-                    </div>
                   </div>
 
                   {/* Macro Sliders & Cards */}
