@@ -149,7 +149,7 @@ function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: numb
   const grams = subset.map(() => 0);
 
   // Coordinate descent over continuous gram weights; final quantities are rounded
-  // to practical 5g increments and re-evaluated before the plan is accepted.
+  // to 1g increments so macro targets are not distorted by coarse serving steps.
   for (let pass = 0; pass < 90; pass += 1) {
     let changed = false;
     for (let i = 0; i < subset.length; i += 1) {
@@ -181,8 +181,8 @@ function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: numb
   }
 
   const practicalGrams = grams.map((value, index) => {
-    const rounded = Math.round(value / 5) * 5;
-    return rounded < 15 ? 0 : Math.min(subset[index].maxGrams, rounded);
+    const rounded = Math.round(value);
+    return rounded < 5 ? 0 : Math.min(subset[index].maxGrams, rounded);
   });
   const actual = totals(subset, practicalGrams);
   return { grams: practicalGrams, actual, score: score(actual, target) };
