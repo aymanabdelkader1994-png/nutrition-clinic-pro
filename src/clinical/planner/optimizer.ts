@@ -106,6 +106,10 @@ export interface GeneratedMealPlanResult {
   achieved: MacroVector;
   difference: MacroVector;
   withinTolerance: boolean;
+  /** The current optimizer is heuristic; a missed target is not proof of mathematical infeasibility. */
+  targetFeasibility: 'targets_met' | 'best_effort_not_proven_infeasible';
+  searchStrategy: 'randomized_heuristic';
+  searchRestarts: number;
   eligibleFoodCount: number;
   preferredFoodsUsedCount: number;
   alternativeFoodsUsedCount: number;
@@ -500,13 +504,16 @@ export function generateTargetAwareMealPlan(
 
   plan.notes = withinTolerance
     ? 'Generated from complete analytical food records; final displayed plan totals were recalculated and are within the configured tolerance.'
-    : 'Best available analytical combination found. Final displayed plan totals were recalculated; one or more targets remain outside tolerance. Review the differences before clinical use.';
+    : 'Best candidate found by a randomized heuristic search (72 restarts). This does not prove the requested targets are mathematically infeasible. Final displayed totals were recalculated; review the exact differences and adjust targets or food constraints before clinical use.';
 
   return {
     plan,
     achieved,
     difference,
     withinTolerance,
+    targetFeasibility: withinTolerance ? 'targets_met' : 'best_effort_not_proven_infeasible',
+    searchStrategy: 'randomized_heuristic',
+    searchRestarts: restartCount,
     eligibleFoodCount: candidates.length,
     preferredFoodsUsedCount: best.subset.reduce((count, candidate, index) =>
       count + (best.grams[index] > 0 && preferredFoodIds.has(candidate.food.id) ? 1 : 0), 0),
