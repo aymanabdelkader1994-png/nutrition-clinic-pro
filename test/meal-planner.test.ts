@@ -303,6 +303,11 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       assert.equal(matched[0].status, 'matched');
       assert.equal(matched[0].foodId, bread.id);
 
+      const tuna = resolveFoodPreferenceText('Tuna, Light, Canned in Water, Drained');
+      assert.equal(tuna.length, 1);
+      assert.equal(tuna[0].status, 'matched');
+      assert.equal(tuna[0].foodId, 'food_tuna_canned_water');
+
       const unknown = resolveFoodPreferenceText('food that does not exist in this catalog');
       assert.equal(unknown[0].status, 'not_found');
       assert.equal(unknown[0].foodId, undefined);
