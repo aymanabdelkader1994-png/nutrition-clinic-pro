@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { getAllFoodItems, getFoodItemById } from '../src/clinical/food/food-database';
-import { generateTargetAwareMealPlan } from '../src/clinical/planner/optimizer';
+import { foodMatchesAllergenRestrictions, generateTargetAwareMealPlan } from '../src/clinical/planner/optimizer';
 import { resolveFoodPreferenceText } from '../src/clinical/planner/optimizer';
 
 describe('Food preference list parsing', () => {
@@ -36,6 +36,30 @@ describe('Food preference list parsing', () => {
     assert.equal(matches.length, 2);
     assert.deepEqual(matches.map((match) => match.status), ['matched', 'matched']);
     assert.deepEqual(matches.map((match) => match.foodId), [tuna.id, bread.id]);
+  });
+
+  it('fails closed when allergen data is missing, unreviewed, present, or may be present', () => {
+    const baseFood = getFoodItemById('food_peanut_raw') ?? getFoodItemById('food_bread_baladi_baked');
+    assert.ok(baseFood);
+
+    assert.equal(foodMatchesAllergenRestrictions(baseFood, ['peanuts']), false,
+      'missing allergen metadata must not be treated as safe');
+    assert.equal(foodMatchesAllergenRestrictions({
+      ...baseFood,
+      allergenAssessment: { status: 'unreviewed', contains: [] },
+    }, ['peanuts']), false);
+    assert.equal(foodMatchesAllergenRestrictions({
+      ...baseFood,
+      allergenAssessment: { status: 'reviewed', contains: ['peanuts'] },
+    }, ['peanuts']), false);
+    assert.equal(foodMatchesAllergenRestrictions({
+      ...baseFood,
+      allergenAssessment: { status: 'reviewed', contains: [], mayContain: ['peanuts'] },
+    }, ['peanuts']), false);
+    assert.equal(foodMatchesAllergenRestrictions({
+      ...baseFood,
+      allergenAssessment: { status: 'reviewed', contains: [], mayContain: [] },
+    }, ['peanuts']), true);
   });
 
   it('does not interpret an allergy phrase as a verified allergen exclusion', () => {
