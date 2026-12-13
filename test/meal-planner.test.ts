@@ -370,6 +370,33 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       });
     });
 
+    it('optimizes a configured fiber target using only foods with assayed fiber data', () => {
+      const targets: MealPlanTargetInputs = {
+        targetCalories: 1800,
+        targetProteinG: 135,
+        targetCarbsG: 180,
+        targetFatG: 60,
+        targetFiberG: 25.2,
+      };
+      const generated = generateTargetAwareMealPlan(targets, 'Test Patient', { randomSeed: 20261215 });
+      const items = generated.plan.meals.flatMap((meal) => meal.items);
+      assert.ok(generated.eligibleFoodCount >= 6,
+        'the catalog must contain enough analytical foods with complete fiber data');
+      assert.ok(typeof generated.achieved.fiber === 'number' && Number.isFinite(generated.achieved.fiber));
+      assert.ok(typeof generated.difference.fiber === 'number' && Number.isFinite(generated.difference.fiber));
+      assert.ok(items.length > 0);
+      for (const item of items) {
+        assert.notEqual(item.nutrients.fiberG, null,
+          `fiber-targeted plan must not include foods with unassayed fiber: ${item.foodNameEn}`);
+      }
+      const analysis = calculateDailyMealPlanAnalysis(generated.plan, targets);
+      assert.equal(analysis.dailySummary.fiberG.isComplete, true);
+      assert.equal(generated.achieved.fiber, analysis.dailySummary.fiberG.completeTotal);
+      assert.ok(Math.abs(generated.difference.fiber) <= Math.max(2, targets.targetFiberG! * 0.1),
+        `fiber target outside configured tolerance: ${generated.difference.fiber}g`);
+      assert.equal(generated.withinTolerance, true);
+    });
+
     it('distributes selected foods across compatible meal slots instead of assigning them randomly', () => {
       const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 20261214 });
       const populatedMeals = generated.plan.meals.filter((meal) => meal.items.length > 0);
