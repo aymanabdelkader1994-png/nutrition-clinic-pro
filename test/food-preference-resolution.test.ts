@@ -38,6 +38,13 @@ describe('Food preference list parsing', () => {
     assert.deepEqual(matches.map((match) => match.foodId), [tuna.id, bread.id]);
   });
 
+  it('does not interpret an allergy phrase as a verified allergen exclusion', () => {
+    const matches = resolveFoodPreferenceText('peanut allergy');
+    assert.equal(matches.length, 1);
+    assert.notEqual(matches[0].status, 'matched');
+    assert.equal(matches[0].foodId, undefined);
+  });
+
   it('continues to support Arabic-comma-separated food names', () => {
     const bread = getFoodItemById('food_bread_baladi_baked');
     const chicken = getFoodItemById('food_chicken_breast_grilled_skinless');
