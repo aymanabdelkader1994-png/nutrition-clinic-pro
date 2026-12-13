@@ -229,6 +229,27 @@ export interface FoodPortion {
   isDefaultServing: boolean;
 }
 
+export type FoodAllergenId =
+  | 'milk'
+  | 'eggs'
+  | 'fish'
+  | 'crustacean_shellfish'
+  | 'tree_nuts'
+  | 'peanuts'
+  | 'wheat'
+  | 'soy'
+  | 'sesame';
+
+export interface FoodAllergenAssessment {
+  /** Only 'reviewed' profiles may be used when an allergy filter is active. */
+  status: 'reviewed' | 'unreviewed';
+  /** Allergens confirmed as present in the food. */
+  contains: FoodAllergenId[];
+  /** Potential cross-contact or source warnings documented by the reviewer. */
+  mayContain?: FoodAllergenId[];
+  evidenceNote?: string;
+}
+
 /**
  * Master Food Item record with clear provenance separation.
  */
@@ -251,6 +272,8 @@ export interface FoodItemRecord {
   nutrients100g: FoodNutrientProfile100g;
   portions: FoodPortion[];
   tags?: string[];
+  /** Missing/unreviewed means allergen safety is unknown, never assumed safe. */
+  allergenAssessment?: FoodAllergenAssessment;
   notesAr?: string;
   notesEn?: string;
   createdAt?: string;
