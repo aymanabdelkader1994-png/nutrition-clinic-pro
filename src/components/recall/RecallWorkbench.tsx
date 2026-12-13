@@ -229,8 +229,10 @@ export function RecallWorkbench({
         (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0
       )) return false;
       const group = food.foodGroupId.toLowerCase();
+      const exchange = food.primaryExchangeCategoryId;
       if (food.preparationState === 'raw' &&
-        (group.includes('meat') || group.includes('starch') || group.includes('legume'))) return false;
+        (group.includes('meat') || group.includes('starch') || group.includes('legume') ||
+          exchange.startsWith('meat_') || exchange === 'starch' || exchange === 'plant_protein_legumes')) return false;
       return true;
     });
 
