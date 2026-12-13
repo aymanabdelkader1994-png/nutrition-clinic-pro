@@ -111,6 +111,12 @@ export function MealPlannerWorkbench({
     [foodsToAvoidText]
   );
 
+  const hasCompleteTargets =
+    typeof phase1Targets.targetCalories === 'number' && phase1Targets.targetCalories > 0 &&
+    typeof phase1Targets.targetProteinG === 'number' && phase1Targets.targetProteinG > 0 &&
+    typeof phase1Targets.targetCarbsG === 'number' && phase1Targets.targetCarbsG > 0 &&
+    typeof phase1Targets.targetFatG === 'number' && phase1Targets.targetFatG > 0;
+
   // Add Meal / Snack state
   const [newMealType, setNewMealType] = useState<MealType>('evening_snack');
   const [newMealCustomName, setNewMealCustomName] = useState('');
@@ -280,12 +286,6 @@ export function MealPlannerWorkbench({
       return;
     }
 
-    const hasCompleteTargets =
-      typeof phase1Targets.targetCalories === 'number' && phase1Targets.targetCalories > 0 &&
-      typeof phase1Targets.targetProteinG === 'number' && phase1Targets.targetProteinG > 0 &&
-      typeof phase1Targets.targetCarbsG === 'number' && phase1Targets.targetCarbsG > 0 &&
-      typeof phase1Targets.targetFatG === 'number' && phase1Targets.targetFatG > 0;
-
     const hasFoodPreferences = foodPreferencesText.trim().length > 0 || foodsToAvoidText.trim().length > 0;
     if (!hasCompleteTargets && hasFoodPreferences) {
       setErrorBanner(isAr
@@ -419,7 +419,7 @@ export function MealPlannerWorkbench({
               className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              <span>{isAr ? 'تحميل نموذج خطة' : 'Load Sample Plan'}</span>
+              <span>{hasCompleteTargets ? (isAr ? 'إنشاء خطة محسوبة' : 'Generate Optimized Plan') : (isAr ? 'تحميل نموذج توضيحي' : 'Load Demo Plan')}</span>
             </button>
 
             <button
