@@ -46,7 +46,7 @@ import {
   generateRecallSessionWarnings,
 } from '../../clinical/recall/recall-engine';
 
-import { getFoodItemById } from '../../clinical/food/food-database';
+import { getAllFoodItems } from '../../clinical/food/food-database';
 import { formatLocalCalendarDate, addCalendarDays } from '../../clinical/calendar';
 import { FoodEntryModal } from './FoodEntryModal';
 
@@ -219,85 +219,95 @@ export function RecallWorkbench({
     });
   };
 
-  // Quick Seed Sample Recall for immediate testing
+  // Loads randomized synthetic demo data. This is deliberately NOT optimized to
+  // Phase 1 targets because a dietary recall must represent reported intake, not a prescribed plan.
   const handleLoadSampleRecall = () => {
-    const bread = getFoodItemById('food_bread_baladi_baked');
-    const egg = getFoodItemById('food_egg_whole_boiled');
-    const chicken = getFoodItemById('food_chicken_breast_grilled_skinless');
-    const rice = getFoodItemById('food_rice_white_cooked');
-    const salad = getFoodItemById('food_salad_baladi_green');
-    const oil = getFoodItemById('food_oil_olive_extra_virgin');
-    const apple = getFoodItemById('food_apple_raw_skin');
-    const yogurt = getFoodItemById('food_yogurt_lowfat_plain');
+    const eligibleFoods = getAllFoodItems().filter((food) => {
+      const n = food.nutrients100g;
+      if (food.isCustom || food.compositionBasis === 'exchange_only') return false;
+      if (![n.caloriesKcal, n.proteinG, n.carbsG, n.fatG].every(
+        (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0
+      )) return false;
+      const group = food.foodGroupId.toLowerCase();
+      if (food.preparationState === 'raw' &&
+        (group.includes('meat') || group.includes('starch') || group.includes('legume'))) return false;
+      return true;
+    });
 
-    const s = createNewRecallSession({ targetDays: 2, startDate: '2026-11-08' });
+    const usedFoodIds = new Set<string>();
+    const pickFood = (category: string) => {
+      const options = eligibleFoods.filter((food) =>
+        !usedFoodIds.has(food.id) &&
+        (category === 'protein'
+          ? food.primaryExchangeCategoryId.startsWith('meat_') ||
+            food.primaryExchangeCategoryId === 'plant_protein_legumes'
+          : category === 'dairy'
+            ? food.primaryExchangeCategoryId.startsWith('milk_')
+            : food.primaryExchangeCategoryId === category)
+      );
+      if (options.length === 0) return null;
+      const selected = options[Math.floor(Math.random() * options.length)];
+      usedFoodIds.add(selected.id);
+      return selected;
+    };
 
-    // Day 1:
-    // Breakfast: 1 Baladi bread loaf (140g) + 2 Eggs (100g)
-    const d1Meals: RecallMeal[] = [
-      {
-        id: 'd1_b',
-        mealType: 'breakfast',
-        timeOfDay: '08:00',
-        entries: [
-          bread ? resolveRecallEntry({ food: bread, selectedPortionId: 'portion_baladi_full_loaf', quantity: 1 }) : null,
-          egg ? resolveRecallEntry({ food: egg, selectedPortionId: 'portion_egg_large', quantity: 2 }) : null,
-        ].filter(Boolean) as RecallEntry[],
-      },
-      {
-        id: 'd1_l',
-        mealType: 'lunch',
-        timeOfDay: '14:30',
-        entries: [
-          chicken ? resolveRecallEntry({ food: chicken, selectedPortionId: 'portion_chicken_grilled_serving', quantity: 1 }) : null,
-          rice ? resolveRecallEntry({ food: rice, selectedPortionId: 'portion_rice_cooked_half_cup', quantity: 2 }) : null, // 1 cup rice
-          salad ? resolveRecallEntry({ food: salad, selectedPortionId: 'portion_salad_bowl_cup', quantity: 1 }) : null,
-          oil ? resolveRecallEntry({ food: oil, selectedPortionId: 'portion_olive_oil_tbsp', quantity: 1 }) : null,
-        ].filter(Boolean) as RecallEntry[],
-      },
-      {
-        id: 'd1_s',
-        mealType: 'afternoon_snack',
-        timeOfDay: '17:30',
-        entries: [
-          apple ? resolveRecallEntry({ food: apple, selectedPortionId: 'portion_apple_medium', quantity: 1 }) : null,
-        ].filter(Boolean) as RecallEntry[],
-      },
-      {
-        id: 'd1_d',
-        mealType: 'dinner',
-        timeOfDay: '20:30',
-        entries: [
-          yogurt ? resolveRecallEntry({ food: yogurt, selectedPortionId: 'portion_yogurt_egypt_pot', quantity: 1 }) : null,
-        ].filter(Boolean) as RecallEntry[],
-      },
-    ];
+    const randomGrams = (min: number, max: number) =>
+      Math.round((min + Math.random() * (max - min)) / 5) * 5;
+    const makeEntry = (category: string, min: number, max: number) => {
+      const food = pickFood(category);
+      return food
+        ? resolveRecallEntry({
+            food,
+            selectedPortionId: 'grams',
+            quantity: randomGrams(min, max),
+          })
+        : null;
+    };
+    const makeMeal = (
+      id: string,
+      mealType: MealType,
+      timeOfDay: string,
+      entries: Array<RecallEntry | null>
+    ): RecallMeal => ({
+      id,
+      mealType,
+      timeOfDay,
+      entries: entries.filter(Boolean) as RecallEntry[],
+    });
 
-    // Day 2:
-    const d2Meals: RecallMeal[] = [
-      {
-        id: 'd2_b',
-        mealType: 'breakfast',
-        timeOfDay: '08:30',
-        entries: [
-          bread ? resolveRecallEntry({ food: bread, selectedPortionId: 'portion_baladi_half_loaf', quantity: 1 }) : null,
-        ].filter(Boolean) as RecallEntry[],
-      },
-      {
-        id: 'd2_l',
-        mealType: 'lunch',
-        timeOfDay: '15:00',
-        entries: [
-          chicken ? resolveRecallEntry({ food: chicken, selectedPortionId: 'portion_chicken_grilled_serving', quantity: 1 }) : null,
-          rice ? resolveRecallEntry({ food: rice, selectedPortionId: 'portion_rice_cooked_half_cup', quantity: 1 }) : null,
-        ].filter(Boolean) as RecallEntry[],
-      },
-    ];
+    const startDate = formatLocalCalendarDate();
+    const s = createNewRecallSession({ targetDays: 2, startDate });
+    const buildDay = (dayPrefix: string, dayOffset: number): RecallMeal[] => {
+      const breakfast = makeMeal(`${dayPrefix}_breakfast`, 'breakfast', '08:00', [
+        makeEntry('starch', 50, 120),
+        makeEntry('dairy', 100, 180),
+        makeEntry('fruit', 100, 180),
+      ]);
+      const lunch = makeMeal(`${dayPrefix}_lunch`, 'lunch', '14:30', [
+        makeEntry('protein', 70, 160),
+        makeEntry('starch', 80, 180),
+        makeEntry('vegetable_non_starchy', 80, 180),
+        makeEntry('fat', 5, 15),
+      ]);
+      const snack = makeMeal(`${dayPrefix}_snack`, 'afternoon_snack', '17:30', [
+        makeEntry(dayOffset === 0 ? 'fruit' : 'dairy', 100, 180),
+      ]);
+      const dinner = makeMeal(`${dayPrefix}_dinner`, 'dinner', '20:30', [
+        makeEntry('protein', 60, 130),
+        makeEntry('starch', 40, 120),
+        makeEntry('vegetable_non_starchy', 60, 140),
+      ]);
+      return [breakfast, lunch, snack, dinner].filter((meal) => meal.entries.length > 0);
+    };
 
-    s.days[0].meals = d1Meals;
+    s.days[0].meals = buildDay('demo_day_1', 0);
+    s.days[0].notes = 'Synthetic randomized demo data only — not a real patient-reported recall.';
     if (s.days[1]) {
-      s.days[1].meals = d2Meals;
+      s.days[1].date = addCalendarDays(startDate, 1);
+      s.days[1].meals = buildDay('demo_day_2', 1);
+      s.days[1].notes = 'Synthetic randomized demo data only — not a real patient-reported recall.';
     }
+    s.notes = 'DEMO ONLY: randomized synthetic intake for interface testing; never use as actual patient history.';
 
     setSession(s);
     setActiveDayIdx(0);
