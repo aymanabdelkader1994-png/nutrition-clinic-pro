@@ -275,6 +275,14 @@ export function MealPlannerWorkbench({
       typeof phase1Targets.targetCarbsG === 'number' && phase1Targets.targetCarbsG > 0 &&
       typeof phase1Targets.targetFatG === 'number' && phase1Targets.targetFatG > 0;
 
+    const hasFoodPreferences = foodPreferencesText.trim().length > 0 || foodsToAvoidText.trim().length > 0;
+    if (!hasCompleteTargets && hasFoodPreferences) {
+      setErrorBanner(isAr
+        ? 'أدخل أهداف السعرات والبروتين والكربوهيدرات والدهون أولاً حتى لا يتم تجاهل تفضيلاتك أو إنشاء خطة غير محسوبة.'
+        : 'Enter calorie, protein, carbohydrate, and fat targets first. Food preferences cannot be applied to an unoptimized demo plan.');
+      return;
+    }
+
     if (hasCompleteTargets) {
       try {
         const generated = generateTargetAwareMealPlan(phase1Targets, patientName, {
