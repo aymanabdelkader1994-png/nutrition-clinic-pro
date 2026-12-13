@@ -330,9 +330,9 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
         randomSeed: 9217,
       });
       const usedIds = generated.plan.meals.flatMap((meal) => meal.items.map((item) => item.foodId));
-      if (generated.preferredFoodsUsedCount > 0) {
-        assert.ok(usedIds.includes(bread.id));
-      }
+      assert.ok(generated.preferredFoodsUsedCount > 0,
+        'a feasible preferred analytical food should be used when it can fit within all target tolerances');
+      assert.ok(usedIds.includes(bread.id));
       assert.equal(generated.preferredFoodsUsedCount, usedIds.filter((id) => id === bread.id).length);
       assert.equal(generated.alternativeFoodsUsedCount, usedIds.filter((id) => id !== bread.id).length);
     });
