@@ -480,14 +480,68 @@ export function generateTargetAwareMealPlan(
     ranked.push({ subset, ...result, preferenceCount });
   }
 
-  ranked.sort((a, b) => a.score - b.score || b.preferenceCount - a.preferenceCount);
   if (ranked.length === 0) throw new Error('Meal-plan optimization did not produce a candidate solution.');
 
-  // First preserve clinical target tolerances. Among solutions that meet every
-  // target, prioritize the largest number of preferred foods, then keep only
-  // solutions close to the best macro fit to avoid trading away nutritional accuracy.
-  const toleranceMet = ranked.filter((candidate) => isWithinTargetTolerance(candidate.actual, target));
-  let selectionPool: typeof ranked;
+  // Evaluate every candidate using the exact same planner-engine path that the UI
+  // displays. Candidate-level floating-point totals are only search estimates;
+  // scaling-engine rounding and item construction can change the final totals.
+  const evaluated = ranked.map((candidate) => {
+    let candidatePlan = createDailyMealPlan({
+      titleEn: 'Personalized Optimized Daily Meal Plan',
+      titleAr: 'خطة وجبات يومية محسوبة حسب أهداف المريض',
+      patientName,
+    });
+
+    const mealItemCounts = candidatePlan.meals.map(() => 0);
+    for (let i = 0; i < candidate.subset.length; i += 1) {
+      const grams = candidate.grams[i];
+      if (grams <= 0) continue;
+      const food = candidate.subset[i].food;
+      const mealIndex = mealIndexFor(food, mealItemCounts, random);
+      const meal = candidatePlan.meals[mealIndex];
+      const item = resolveMealPlanItem({ food, selectedPortionId: 'grams', quantity: grams });
+      candidatePlan = addItemToMeal(candidatePlan, meal.id, item);
+      mealItemCounts[mealIndex] += 1;
+    }
+
+    const analysis = calculateDailyMealPlanAnalysis(candidatePlan, targets);
+    const achieved: MacroVector = {
+      kcal: analysis.dailySummary.caloriesKcal.completeTotal ?? Number.NaN,
+      protein: analysis.dailySummary.proteinG.completeTotal ?? Number.NaN,
+      carbs: analysis.dailySummary.carbsG.completeTotal ?? Number.NaN,
+      fat: analysis.dailySummary.fatG.completeTotal ?? Number.NaN,
+      ...(target.fiber !== undefined
+        ? { fiber: analysis.dailySummary.fiberG.completeTotal ?? Number.NaN }
+        : {}),
+    };
+    if (!Object.values(achieved).every(Number.isFinite)) {
+      throw new Error('Generated candidate contains incomplete analytical macronutrient data; optimization was rejected.');
+    }
+
+    const difference: MacroVector = {
+      kcal: achieved.kcal - target.kcal,
+      protein: achieved.protein - target.protein,
+      carbs: achieved.carbs - target.carbs,
+      fat: achieved.fat - target.fat,
+      ...(target.fiber !== undefined ? { fiber: achieved.fiber! - target.fiber } : {}),
+    };
+    return {
+      ...candidate,
+      plan: candidatePlan,
+      achieved,
+      difference,
+      withinTolerance: isWithinTargetTolerance(achieved, target),
+      // Re-rank on exact displayed values, not the pre-rounding search estimate.
+      score: score(achieved, target),
+    };
+  });
+
+  evaluated.sort((a, b) => a.score - b.score || b.preferenceCount - a.preferenceCount);
+
+  // Clinical target tolerances always outrank preference count. Among exact
+  // planner-engine results that meet every target, preserve the best fit first.
+  const toleranceMet = evaluated.filter((candidate) => candidate.withinTolerance);
+  let selectionPool: typeof evaluated;
   if (toleranceMet.length > 0) {
     const bestTolerantScore = Math.min(...toleranceMet.map((candidate) => candidate.score));
     const tolerantNearOptimal = toleranceMet.filter(
@@ -498,70 +552,23 @@ export function generateTargetAwareMealPlan(
       .filter((candidate) => candidate.preferenceCount === maxPreferredCount)
       .slice(0, 8);
   } else {
-    // When no candidate can meet all targets, minimize macro error first, then
-    // use preferences only as a tie-breaker among similarly poor feasible options.
-    const bestScore = ranked[0].score;
-    selectionPool = ranked.filter(
+    const bestScore = evaluated[0].score;
+    selectionPool = evaluated.filter(
       (candidate, index) => index < 8 && candidate.score <= bestScore + Math.max(0.05, bestScore * 0.08)
     );
   }
   const best = selectionPool[Math.floor(random() * selectionPool.length)];
 
-  let plan = createDailyMealPlan({
-    titleEn: 'Personalized Optimized Daily Meal Plan',
-    titleAr: 'خطة وجبات يومية محسوبة حسب أهداف المريض',
-    patientName,
-  });
-
-  const mealItemCounts = plan.meals.map(() => 0);
-  for (let i = 0; i < best.subset.length; i += 1) {
-    const grams = best.grams[i];
-    if (grams <= 0) continue;
-    const food = best.subset[i].food;
-    const mealIndex = mealIndexFor(food, mealItemCounts, random);
-    const meal = plan.meals[mealIndex];
-    const item = resolveMealPlanItem({ food, selectedPortionId: 'grams', quantity: grams });
-    plan = addItemToMeal(plan, meal.id, item);
-    mealItemCounts[mealIndex] += 1;
-  }
-
-  // Recalculate from the exact MealPlanItem records that the UI will render.
-  // The optimizer's floating-point candidate totals are not authoritative because
-  // resolveMealPlanItem/scaling-engine applies the application's clinical rounding rules.
-  const finalAnalysis = calculateDailyMealPlanAnalysis(plan, targets);
-  const achieved: MacroVector = {
-    kcal: finalAnalysis.dailySummary.caloriesKcal.completeTotal ?? Number.NaN,
-    protein: finalAnalysis.dailySummary.proteinG.completeTotal ?? Number.NaN,
-    carbs: finalAnalysis.dailySummary.carbsG.completeTotal ?? Number.NaN,
-    fat: finalAnalysis.dailySummary.fatG.completeTotal ?? Number.NaN,
-    ...(target.fiber !== undefined
-      ? { fiber: finalAnalysis.dailySummary.fiberG.completeTotal ?? Number.NaN }
-      : {}),
-  };
-
-  if (!Object.values(achieved).every(Number.isFinite)) {
-    throw new Error('Generated plan contains incomplete analytical macronutrient data; the plan was rejected.');
-  }
-
-  const difference: MacroVector = {
-    kcal: achieved.kcal - target.kcal,
-    protein: achieved.protein - target.protein,
-    carbs: achieved.carbs - target.carbs,
-    fat: achieved.fat - target.fat,
-    ...(target.fiber !== undefined ? { fiber: achieved.fiber! - target.fiber } : {}),
-  };
-  const withinTolerance = isWithinTargetTolerance(achieved, target);
-
-  plan.notes = withinTolerance
+  best.plan.notes = best.withinTolerance
     ? 'Generated from complete analytical food records; final displayed plan totals were recalculated and are within the configured tolerance.'
     : 'Best candidate found by a randomized heuristic search (72 restarts). This does not prove the requested targets are mathematically infeasible. Final displayed totals were recalculated; review the exact differences and adjust targets or food constraints before clinical use.';
 
   return {
-    plan,
-    achieved,
-    difference,
-    withinTolerance,
-    targetFeasibility: withinTolerance ? 'targets_met' : 'best_effort_not_proven_infeasible',
+    plan: best.plan,
+    achieved: best.achieved,
+    difference: best.difference,
+    withinTolerance: best.withinTolerance,
+    targetFeasibility: best.withinTolerance ? 'targets_met' : 'best_effort_not_proven_infeasible',
     searchStrategy: 'randomized_heuristic',
     searchRestarts: restartCount,
     eligibleFoodCount: candidates.length,
