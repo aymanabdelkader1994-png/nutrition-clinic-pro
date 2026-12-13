@@ -322,6 +322,7 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       assert.ok(Number.isFinite(generated.difference.protein));
       assert.ok(Number.isFinite(generated.difference.carbs));
       assert.ok(Number.isFinite(generated.difference.fat));
+      assert.equal(generated.withinTolerance, true, 'the optimizer should meet calorie and macro tolerances for this feasible target set');
     });
   });
 
