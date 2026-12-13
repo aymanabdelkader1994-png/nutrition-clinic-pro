@@ -47,7 +47,7 @@ export interface FoodPreferenceMatch {
 
 /** Exact bilingual name/tag matching; fuzzy results are suggestions, never silently chosen. */
 export function resolveFoodPreferenceText(input: string): FoodPreferenceMatch[] {
-  const queries = input.split(/[،,;؛\n]+/).map((value) => value.trim()).filter(Boolean);
+  const queries = input.split(/[،;؛\n]+/).map((value) => value.trim()).filter(Boolean);
   const eligibleIds = new Set(buildCandidates().map((candidate) => candidate.food.id));
   return queries.map((query) => {
     const ar = normalizeArabicText(query);
