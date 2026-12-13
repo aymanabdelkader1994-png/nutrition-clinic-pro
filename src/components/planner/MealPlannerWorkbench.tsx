@@ -319,7 +319,10 @@ export function MealPlannerWorkbench({
                 : '',
             ].filter(Boolean).join(' · ')
           : '';
-        const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g${preferenceDetails ? ` · ${preferenceDetails}` : ''}`;
+        const fiberText = generated.achieved.fiber !== undefined && phase1Targets.targetFiberG
+          ? ` · ${isAr ? 'ألياف' : 'Fiber'} ${generated.achieved.fiber.toFixed(1)} / ${phase1Targets.targetFiberG.toFixed(1)}g`
+          : '';
+        const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g${fiberText}${preferenceDetails ? ` · ${preferenceDetails}` : ''}`;
         showNotice(
           isAr
             ? generated.withinTolerance
