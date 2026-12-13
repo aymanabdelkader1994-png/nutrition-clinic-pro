@@ -342,9 +342,9 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       const generated = generateTargetAwareMealPlan(impossibleTargets, 'Test Patient', { randomSeed: 812 });
       assert.equal(generated.withinTolerance, false);
       assert.ok(Math.abs(generated.difference.kcal) > 50 ||
-        Math.abs(generated.difference.protein) > impossibleTargets.targetProteinG * 0.02 ||
-        Math.abs(generated.difference.carbs) > impossibleTargets.targetCarbsG * 0.02 ||
-        Math.abs(generated.difference.fat) > impossibleTargets.targetFatG * 0.02);
+        Math.abs(generated.difference.protein) > impossibleTargets.targetProteinG! * 0.02 ||
+        Math.abs(generated.difference.carbs) > impossibleTargets.targetCarbsG! * 0.02 ||
+        Math.abs(generated.difference.fat) > impossibleTargets.targetFatG! * 0.02);
     });
 
     it('keeps calorie and macro targets within tolerance across multiple realistic target profiles', () => {
