@@ -544,8 +544,8 @@ export function MealPlannerWorkbench({
             />
             <p className="mt-1 text-[10px] text-slate-500">
               {isAr
-                ? 'سيعطي المحرك أولوية لهذه الأصناف دون التضحية بأهداف السعرات والماكروز. تُقبل الأسماء والمرادفات المسجلة بدقة؛ لا يتم تخمين الصنف عند وجود التباس.'
-                : 'The optimizer prioritizes these foods without sacrificing calorie and macro targets. Exact catalog names and registered aliases are matched; ambiguous names are never guessed.'}
+                ? 'يعطي المحرك أولوية لهذه الأصناف بين الخطط القريبة من الأفضل التي تحقق أهداف السعرات والماكروز. إذا لم يجد خطة تحقق جميع الأهداف، يعرض أفضل نتيجة تقريبية والفروق بوضوح؛ ولا يضمن استخدام كل الأصناف.'
+                : 'The optimizer favors these foods among near-optimal plans that meet all calorie and macro tolerances. If no target-compliant plan is found, it reports the best heuristic result and exact gaps. Not every preferred food is guaranteed to appear; exact catalog names and registered aliases are matched, and ambiguous names are never guessed.'}
             </p>
             {preferredFoodMatches.length > 0 && (
               <p className="mt-1 text-[10px] font-medium text-emerald-700">
