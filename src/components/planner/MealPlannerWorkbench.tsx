@@ -291,7 +291,7 @@ export function MealPlannerWorkbench({
         });
         setPlan(generated.plan);
         const kcalText = `${Math.round(generated.achieved.kcal)} / ${Math.round(phase1Targets.targetCalories!)} kcal`;
-        const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g`;
+        const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g${foodPreferencesText.trim() ? ` · ${isAr ? `استخدم ${generated.preferredFoodsUsedCount} من المفضلة و${generated.alternativeFoodsUsedCount} بدائل` : `used ${generated.preferredFoodsUsedCount} preferred + ${generated.alternativeFoodsUsedCount} alternatives`}` : ''}`;
         showNotice(
           isAr
             ? generated.withinTolerance
