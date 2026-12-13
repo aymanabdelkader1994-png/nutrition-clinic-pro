@@ -139,6 +139,16 @@ function score(actual: MacroVector, target: MacroVector): number {
   return errors.kcal ** 2 + errors.protein ** 2 + errors.carbs ** 2 + errors.fat ** 2 + proteinOverPenalty;
 }
 
+function isWithinTargetTolerance(actual: MacroVector, target: MacroVector): boolean {
+  return (
+    Math.abs(actual.kcal - target.kcal) <= 50 &&
+    Math.abs(actual.protein - target.protein) <= Math.max(1, target.protein * 0.02) &&
+    actual.protein - target.protein <= 1 &&
+    Math.abs(actual.carbs - target.carbs) <= Math.max(2, target.carbs * 0.02) &&
+    Math.abs(actual.fat - target.fat) <= Math.max(1, target.fat * 0.02)
+  );
+}
+
 function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: number[]; actual: MacroVector; score: number } {
   const weights = {
     kcal: 1 / 40,
@@ -252,7 +262,9 @@ export function generateTargetAwareMealPlan(
   const bestScore = ranked[0].score;
   const nearOptimal = ranked
     .filter((candidate, index) => index < 8 && candidate.score <= bestScore + Math.max(0.05, bestScore * 0.08));
-  const best = nearOptimal[Math.floor(Math.random() * nearOptimal.length)];
+  const toleranceMet = nearOptimal.filter((candidate) => isWithinTargetTolerance(candidate.actual, target));
+  const selectionPool = toleranceMet.length > 0 ? toleranceMet : nearOptimal;
+  const best = selectionPool[Math.floor(Math.random() * selectionPool.length)];
 
   let plan = createDailyMealPlan({
     titleEn: 'Personalized Optimized Daily Meal Plan',
@@ -275,12 +287,7 @@ export function generateTargetAwareMealPlan(
     carbs: best.actual.carbs - target.carbs,
     fat: best.actual.fat - target.fat,
   };
-  const withinTolerance =
-    Math.abs(difference.kcal) <= 50 &&
-    Math.abs(difference.protein) <= Math.max(1, target.protein * 0.02) &&
-    difference.protein <= 1 &&
-    Math.abs(difference.carbs) <= Math.max(2, target.carbs * 0.02) &&
-    Math.abs(difference.fat) <= Math.max(1, target.fat * 0.02);
+  const withinTolerance = isWithinTargetTolerance(best.actual, target);
 
   plan.notes = withinTolerance
     ? 'Generated from complete analytical food records; targets are within the configured tolerance.'
