@@ -465,6 +465,9 @@ export function generateTargetAwareMealPlan(
   const preferredFoodIds = new Set(preferences.preferredFoodIds ?? []);
   const excludedAllergens = preferences.excludedAllergens ?? [];
   const dietaryRestrictions = preferences.dietaryRestrictions ?? [];
+  // Keep the full recognized preference list for transparent reporting, even
+  // when a preferred item is later filtered out by fiber/allergy/diet constraints.
+  const preferredFoodRecords = getAllFoodItems().filter((food) => preferredFoodIds.has(food.id));
   const candidates = buildCandidates(excludedFoodIds, target.fiber !== undefined, excludedAllergens, dietaryRestrictions);
   if (candidates.length < 6) {
     if (excludedAllergens.length > 0 || dietaryRestrictions.length > 0) {
@@ -616,13 +619,13 @@ export function generateTargetAwareMealPlan(
       count + (best.grams[index] > 0 && preferredFoodIds.has(candidate.food.id) ? 1 : 0), 0),
     alternativeFoodsUsedCount: best.subset.reduce((count, candidate, index) =>
       count + (best.grams[index] > 0 && preferredFoodIds.size > 0 && !preferredFoodIds.has(candidate.food.id) ? 1 : 0), 0),
-    preferredFoodsNotUsed: preferredCandidates
-      .filter((candidate) => !best.subset.some((selected, index) =>
-        selected.food.id === candidate.food.id && best.grams[index] > 0))
-      .map((candidate) => ({
-        id: candidate.food.id,
-        nameEn: candidate.food.nameEn,
-        nameAr: candidate.food.nameAr,
+    preferredFoodsNotUsed: preferredFoodRecords
+      .filter((food) => !best.subset.some((selected, index) =>
+        selected.food.id === food.id && best.grams[index] > 0))
+      .map((food) => ({
+        id: food.id,
+        nameEn: food.nameEn,
+        nameAr: food.nameAr,
       })),
     alternativeFoodsUsed: best.subset
       .filter((candidate, index) => best.grams[index] > 0 && preferredFoodIds.size > 0 &&
