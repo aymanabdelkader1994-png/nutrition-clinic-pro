@@ -62,7 +62,7 @@ export function resolveFoodPreferenceText(input: string): FoodPreferenceMatch[] 
       return exactName || exactAlias;
     })());
     const unique = Array.from(new Map(exact.map((food) => [food.id, food])).values());
-    const suggestions = searchResults.slice(0, 4).map((food) => ({
+    const suggestions = searchResults.filter((food) => eligibleIds.has(food.id)).slice(0, 4).map((food) => ({
       id: food.id, nameEn: food.nameEn, nameAr: food.nameAr,
     }));
     if (unique.length === 1) {
@@ -80,6 +80,8 @@ export interface GeneratedMealPlanResult {
   difference: MacroVector;
   withinTolerance: boolean;
   eligibleFoodCount: number;
+  preferredFoodsUsedCount: number;
+  alternativeFoodsUsedCount: number;
 }
 
 const finiteNonNegative = (value: unknown): value is number =>
@@ -370,5 +372,9 @@ export function generateTargetAwareMealPlan(
     difference,
     withinTolerance,
     eligibleFoodCount: candidates.length,
+    preferredFoodsUsedCount: best.subset.reduce((count, candidate, index) =>
+      count + (best.grams[index] > 0 && preferredFoodIds.has(candidate.food.id) ? 1 : 0), 0),
+    alternativeFoodsUsedCount: best.subset.reduce((count, candidate, index) =>
+      count + (best.grams[index] > 0 && preferredFoodIds.size > 0 && !preferredFoodIds.has(candidate.food.id) ? 1 : 0), 0),
   };
 }
