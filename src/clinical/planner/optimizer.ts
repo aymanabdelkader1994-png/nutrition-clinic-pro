@@ -335,9 +335,9 @@ export function generateTargetAwareMealPlan(
       });
       return shuffle(pool, random).slice(0, category === 'protein' ? 2 : 1);
     };
-    const preferencePicks = shuffle(preferredCandidates, random).slice(0, Math.min(8, subsetSize));
-    const stratified = [
-      ...preferencePicks,
+    // Reserve slots for the core food groups before adding preferences. Otherwise
+    // 8+ preferred foods can fill the subset and silently truncate protein/fat picks.
+    const categoryPicks = [
       ...chooseCategory('starch'),
       ...chooseCategory('fruit'),
       ...chooseCategory('vegetable_non_starchy'),
@@ -345,6 +345,13 @@ export function generateTargetAwareMealPlan(
       ...chooseCategory('protein'),
       ...chooseCategory('fat'),
     ];
+    const preferenceSlots = Math.max(0, subsetSize - categoryPicks.length);
+    const preferencePicks = shuffle(preferredCandidates, random).slice(0, preferenceSlots);
+    // A preferred food may also be selected as a category representative. Keep
+    // each catalog food once so duplicate entries cannot bypass its gram cap.
+    const stratified = Array.from(new Map(
+      [...categoryPicks, ...preferencePicks].map((candidate) => [candidate.food.id, candidate])
+    ).values());
     const selectedIds = new Set(stratified.map((candidate) => candidate.food.id));
     const fill = shuffle(candidates.filter((candidate) => !selectedIds.has(candidate.food.id)), random);
     const subset = [...stratified, ...fill].slice(0, subsetSize);
