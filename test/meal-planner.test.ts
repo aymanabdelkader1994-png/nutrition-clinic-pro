@@ -23,6 +23,7 @@ import {
   deleteSavedMealPlan,
   formatLocalCalendarDate,
   generateTargetAwareMealPlan,
+  resolveFoodPreferenceText,
   getMealPlanStorageStatus,
   getSavedMealPlans,
   removeMealItem,
@@ -291,6 +292,29 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       assert.equal(saved[0].id, sample.id);
       assert.equal(deleteSavedMealPlan(sample.id), true);
       assert.equal(getSavedMealPlans().length, 0);
+    });
+  });
+
+  describe('Food preference resolution and exclusions', () => {
+    it('resolves an exact bilingual catalog name and rejects unknown names without guessing', () => {
+      const bread = getFoodItemById('food_bread_baladi_baked')!;
+      const matched = resolveFoodPreferenceText(bread.nameEn);
+      assert.equal(matched.length, 1);
+      assert.equal(matched[0].status, 'matched');
+      assert.equal(matched[0].foodId, bread.id);
+
+      const unknown = resolveFoodPreferenceText('food that does not exist in this catalog');
+      assert.equal(unknown[0].status, 'not_found');
+      assert.equal(unknown[0].foodId, undefined);
+    });
+
+    it('never includes an explicitly excluded food in an optimized plan', () => {
+      const bread = getFoodItemById('food_bread_baladi_baked')!;
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', {
+        excludedFoodIds: [bread.id],
+      });
+      const items = generated.plan.meals.flatMap((meal) => meal.items);
+      assert.equal(items.some((item) => item.foodId === bread.id), false);
     });
   });
 
