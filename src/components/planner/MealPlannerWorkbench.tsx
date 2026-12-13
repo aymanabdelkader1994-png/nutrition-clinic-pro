@@ -613,8 +613,8 @@ export function MealPlannerWorkbench({
           </div>
           <p className="mt-2 text-[10px] leading-5 text-amber-900">
             {isAr
-              ? 'تنبيه حاسم: لا توجد حاليًا أصناف في قاعدة البيانات بملف حساسية موثق ومراجع. لذلك سيمنع المحرك إنشاء خطة عند اختيار أي حساسية إلى أن تُستكمل مراجعة بيانات الأصناف. لا تفترض أن الصنف آمن، وراجع الملصق الغذائي واحتمال التلوث التبادلي دائمًا.'
-              : 'Critical: no catalog foods currently have reviewed allergen profiles. Therefore, selecting any allergy will block plan generation until food-level allergen data is curated. Do not assume a food is safe; always verify labels and cross-contact risk.'}
+              ? 'تنبيه حاسم: لا توجد حاليًا أصناف اجتازت مراجعة موثقة للمكونات ومخاطر التلوث التبادلي مع مصدر واسم المراجع وتاريخ المراجعة. لذلك سيمنع المحرك إنشاء خطة عند اختيار أي حساسية حتى تكتمل هذه المراجعة. لا تفترض أن الصنف آمن، وراجع الملصق الغذائي واحتمال التلوث التبادلي دائمًا.'
+              : 'Critical: no catalog foods currently have complete, auditable ingredient and cross-contact reviews with evidence, reviewer, and date. Selecting any allergy will block generation until this review is completed. Never assume a food is safe; verify labels and cross-contact risk.'}
           </p>
         </div>
 
@@ -646,8 +646,8 @@ export function MealPlannerWorkbench({
           </div>
           <p className="mt-2 text-[10px] leading-5 text-sky-900">
             {isAr
-              ? 'لا توجد حاليًا أصناف بملف ملاءمة غذائية موثق ومراجع. لذلك سيمنع المحرك التوليد عند اختيار أي نظام أو قيد حتى تُراجع بيانات الأصناف وتُعتمد ملاءمتها صراحةً.'
-              : 'No catalog foods currently have reviewed dietary-suitability profiles. Selecting any dietary pattern will therefore block generation until food-level suitability has been reviewed and explicitly approved.'}
+              ? 'لا توجد حاليًا أصناف اجتازت مراجعة موثقة للمكونات والتلوث التبادلي مع مصدر واسم المراجع وتاريخ المراجعة. لذلك سيمنع المحرك التوليد عند اختيار أي نظام أو قيد حتى تُراجع بيانات الأصناف وتُعتمد ملاءمتها صراحةً.'
+              : 'No catalog foods currently have complete, auditable ingredient and cross-contact reviews with evidence, reviewer, and date. Selecting a dietary pattern will therefore block generation until food-level suitability is explicitly reviewed and approved.'}
           </p>
         </div>
 
