@@ -69,7 +69,9 @@ export function resolveFoodPreferenceText(input: string): FoodPreferenceMatch[] 
       }];
     }
   }
-  const queries = input.split(/[،,;؛\n]+/).map((value) => value.trim()).filter(Boolean);
+  // English food-composition names frequently contain commas (e.g. USDA-style names).
+  // English lists therefore use semicolons/new lines; Arabic lists may use Arabic commas.
+  const queries = input.split(/[،;؛\n]+/).map((value) => value.trim()).filter(Boolean);
   return queries.map((query) => {
     const ar = normalizeArabicText(query);
     const en = normalizeEnglishText(query);
