@@ -318,6 +318,11 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       assert.equal(analysis.dailySummary.proteinG.isComplete, true);
       assert.equal(analysis.dailySummary.carbsG.isComplete, true);
       assert.equal(analysis.dailySummary.fatG.isComplete, true);
+      // Optimizer-reported totals must equal the exact totals rendered by the planner.
+      assert.equal(generated.achieved.kcal, analysis.dailySummary.caloriesKcal.completeTotal);
+      assert.equal(generated.achieved.protein, analysis.dailySummary.proteinG.completeTotal);
+      assert.equal(generated.achieved.carbs, analysis.dailySummary.carbsG.completeTotal);
+      assert.equal(generated.achieved.fat, analysis.dailySummary.fatG.completeTotal);
       assert.ok(Number.isFinite(generated.difference.kcal));
       assert.ok(Number.isFinite(generated.difference.protein));
       assert.ok(Number.isFinite(generated.difference.carbs));
