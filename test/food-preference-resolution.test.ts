@@ -49,6 +49,26 @@ describe('Food preference list parsing', () => {
     assert.ok(usedFoods.some((food) => food!.primaryExchangeCategoryId === 'fat'));
   });
 
+  it('reports preferred foods that become ineligible when a fiber target is active', () => {
+    const preferredWithoutFiber = getAllFoodItems().find((food) =>
+      food.compositionBasis === 'analytical_table' &&
+      food.nutrients100g.fiberG === null &&
+      resolveFoodPreferenceText(food.nameEn).some((match) =>
+        match.status === 'matched' && match.foodId === food.id
+      )
+    );
+    assert.ok(preferredWithoutFiber, 'catalog should include a recognized analytical food without assayed fiber');
+
+    const generated = generateTargetAwareMealPlan(
+      { targetCalories: 1800, targetProteinG: 135, targetCarbsG: 180, targetFatG: 60, targetFiberG: 25.2 },
+      'Test Patient',
+      { preferredFoodIds: [preferredWithoutFiber.id], randomSeed: 5521 }
+    );
+    assert.equal(generated.preferredFoodsUsedCount, 0);
+    assert.ok(generated.preferredFoodsNotUsed.some((food) => food.id === preferredWithoutFiber.id),
+      'a preferred item filtered out for missing fiber data must still be reported as not used');
+  });
+
   it('preserves English commas inside exact catalog names in semicolon-separated lists', () => {
     const tuna = getFoodItemById('food_tuna_canned_water');
     const bread = getFoodItemById('food_bread_baladi_baked');
