@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { getAllFoodItems, getFoodItemById } from '../src/clinical/food/food-database';
-import { foodMatchesAllergenRestrictions, generateTargetAwareMealPlan } from '../src/clinical/planner/optimizer';
+import { foodMatchesAllergenRestrictions, foodMatchesDietaryRestrictions, generateTargetAwareMealPlan } from '../src/clinical/planner/optimizer';
 import { resolveFoodPreferenceText } from '../src/clinical/planner/optimizer';
 
 describe('Food preference list parsing', () => {
@@ -60,6 +60,26 @@ describe('Food preference list parsing', () => {
       ...baseFood,
       allergenAssessment: { status: 'reviewed', contains: [], mayContain: [] },
     }, ['peanuts']), true);
+  });
+
+  it('fails closed for dietary patterns unless every restriction is affirmatively reviewed', () => {
+    const baseFood = getFoodItemById('food_bread_baladi_baked');
+    assert.ok(baseFood);
+
+    assert.equal(foodMatchesDietaryRestrictions(baseFood, ['vegan']), false,
+      'missing dietary suitability must not be treated as suitable');
+    assert.equal(foodMatchesDietaryRestrictions({
+      ...baseFood,
+      dietaryAssessment: { status: 'unreviewed', suitableFor: ['vegan'] },
+    }, ['vegan']), false);
+    assert.equal(foodMatchesDietaryRestrictions({
+      ...baseFood,
+      dietaryAssessment: { status: 'reviewed', suitableFor: ['vegetarian'] },
+    }, ['vegan']), false);
+    assert.equal(foodMatchesDietaryRestrictions({
+      ...baseFood,
+      dietaryAssessment: { status: 'reviewed', suitableFor: ['vegan', 'gluten_free'] },
+    }, ['vegan', 'gluten_free']), true);
   });
 
   it('blocks allergy-restricted generation until enough catalog foods have reviewed allergen profiles', () => {
