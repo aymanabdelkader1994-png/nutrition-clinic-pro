@@ -457,7 +457,7 @@ export function generateTargetAwareMealPlan(
         ...(excludedAllergens.length > 0 ? ['reviewed allergen profiles'] : []),
         ...(dietaryRestrictions.length > 0 ? ['reviewed dietary-suitability profiles'] : []),
       ].join(' and ');
-      throw new Error(`Cannot generate this restricted plan safely: fewer than 6 foods have ${reasons} after exclusions. Missing or unreviewed restriction data is not treated as safe or suitable. Review and update the food catalog first.`);
+      throw new Error(`Cannot generate this restricted plan safely: fewer than 6 foods have complete auditable ${reasons} after exclusions. Ingredient review, cross-contact review, evidence, reviewer, and review date are required. Missing or incomplete restriction data is not treated as safe or suitable. Review and update the food catalog first.`);
     }
     throw new Error('Not enough foods with complete analytical macros are available for optimization.');
   }
