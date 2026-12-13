@@ -124,9 +124,24 @@ export interface GeneratedMealPlanResult {
 const finiteNonNegative = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0;
 
-function maximumGrams(food: FoodItemRecord): number {
+/**
+ * Per-food search ceiling, not a recommended clinical serving.
+ * Cheese records share meat exchange categories in this catalog, so identify
+ * them before applying the much higher meat/protein-source ceiling.
+ */
+export function getMaximumFoodGrams(food: FoodItemRecord): number {
   const group = food.foodGroupId.toLowerCase();
   const exchange = food.primaryExchangeCategoryId;
+  const nameEn = food.nameEn.toLowerCase();
+  const nameAr = food.nameAr;
+  const tags = (food.tags ?? []).map((tag) => tag.toLowerCase());
+  const isCheese = nameEn.includes('cheese') || nameAr.includes('جبن') ||
+    tags.some((tag) => tag.includes('cheese') || tag.includes('جبن'));
+  if (isCheese) {
+    const isFreshLeanCheese = nameEn.includes('quraish') ||
+      nameEn.includes('cottage cheese') || nameAr.includes('قريش');
+    return isFreshLeanCheese ? 250 : 120;
+  }
   if (exchange === 'fat') return 45;
   if (exchange === 'meat_lean' || exchange === 'meat_medium_fat' || exchange === 'meat_high_fat') return 300;
   if (exchange === 'starch') return 400;
@@ -245,7 +260,7 @@ function buildCandidates(
           ? { fiber: food.nutrients100g.fiberG / 100 }
           : {}),
       },
-      maxGrams: maximumGrams(food),
+      maxGrams: getMaximumFoodGrams(food),
     }));
 }
 
