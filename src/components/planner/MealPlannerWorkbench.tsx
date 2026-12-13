@@ -323,14 +323,22 @@ export function MealPlannerWorkbench({
           ? ` · ${isAr ? 'ألياف' : 'Fiber'} ${generated.achieved.fiber.toFixed(1)} / ${phase1Targets.targetFiberG.toFixed(1)}g`
           : '';
         const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g${fiberText}${preferenceDetails ? ` · ${preferenceDetails}` : ''}`;
+        const formatDelta = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(1)}`;
+        const targetGapText = [
+          `kcal ${formatDelta(generated.difference.kcal)}`,
+          `P ${formatDelta(generated.difference.protein)}g`,
+          `C ${formatDelta(generated.difference.carbs)}g`,
+          `F ${formatDelta(generated.difference.fat)}g`,
+          ...(generated.difference.fiber !== undefined ? [`Fiber ${formatDelta(generated.difference.fiber)}g`] : []),
+        ].join(' · ');
         showNotice(
           isAr
             ? generated.withinTolerance
               ? `تم إنشاء خطة متنوعة محسوبة: ${kcalText} — ${macroText}`
-              : `أفضل تركيبة متاحة: ${kcalText} — ${macroText}. راجع فروق الماكروز قبل اعتماد الخطة.`
+              : `أفضل نتيجة من بحث تقريبي (${generated.searchRestarts} محاولة): ${kcalText} — ${macroText}. الفروق عن المستهدف: ${targetGapText}. عدم الوصول لا يثبت استحالة تحقيق الأهداف؛ راجع القيود والأصناف قبل اعتماد الخطة.`
             : generated.withinTolerance
               ? `Fresh optimized plan: ${kcalText} — ${macroText}`
-              : `Best available combination: ${kcalText} — ${macroText}. Review macro differences before clinical use.`,
+              : `Best result from a heuristic search (${generated.searchRestarts} restarts): ${kcalText} — ${macroText}. Target gaps: ${targetGapText}. A missed target does not prove infeasibility; review constraints and foods before clinical use.`,
           generated.withinTolerance ? 'success' : 'warning'
         );
       } catch (err) {
