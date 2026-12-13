@@ -240,6 +240,22 @@ export type FoodAllergenId =
   | 'soy'
   | 'sesame';
 
+export type FoodDietaryRestrictionId =
+  | 'vegetarian'
+  | 'vegan'
+  | 'pescatarian'
+  | 'gluten_free'
+  | 'lactose_free'
+  | 'halal';
+
+export interface FoodDietaryAssessment {
+  /** Only reviewed profiles may be used when a dietary restriction is active. */
+  status: 'reviewed' | 'unreviewed';
+  /** Restrictions the food has been affirmatively reviewed as suitable for. */
+  suitableFor: FoodDietaryRestrictionId[];
+  evidenceNote?: string;
+}
+
 export interface FoodAllergenAssessment {
   /** Only 'reviewed' profiles may be used when an allergy filter is active. */
   status: 'reviewed' | 'unreviewed';
@@ -274,6 +290,8 @@ export interface FoodItemRecord {
   tags?: string[];
   /** Missing/unreviewed means allergen safety is unknown, never assumed safe. */
   allergenAssessment?: FoodAllergenAssessment;
+  /** Missing/unreviewed means dietary suitability is unknown, never assumed suitable. */
+  dietaryAssessment?: FoodDietaryAssessment;
   notesAr?: string;
   notesEn?: string;
   createdAt?: string;
