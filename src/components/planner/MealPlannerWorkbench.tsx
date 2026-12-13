@@ -33,7 +33,7 @@ import {
 } from 'lucide-react';
 
 import { ADA_AND_EXCHANGE_SYSTEM } from '../../clinical/food/exchange-systems';
-import { ExchangeCategoryId, FoodAllergenId, FoodDietaryRestrictionId } from '../../clinical/food/types';
+import { ExchangeCategoryId } from '../../clinical/food/types';
 import {
   addItemToMeal,
   addMealSlot,
@@ -102,8 +102,6 @@ export function MealPlannerWorkbench({
   const [showSugarMetrics, setShowSugarMetrics] = useState<boolean>(false);
   const [foodPreferencesText, setFoodPreferencesText] = useState('');
   const [foodsToAvoidText, setFoodsToAvoidText] = useState('');
-  const [allergenExclusions, setAllergenExclusions] = useState<FoodAllergenId[]>([]);
-  const [dietaryRestrictions, setDietaryRestrictions] = useState<FoodDietaryRestrictionId[]>([]);
   const preferredFoodMatches = useMemo(
     () => resolveFoodPreferenceText(foodPreferencesText),
     [foodPreferencesText]
@@ -288,7 +286,7 @@ export function MealPlannerWorkbench({
       return;
     }
 
-    const hasFoodPreferences = foodPreferencesText.trim().length > 0 || foodsToAvoidText.trim().length > 0 || allergenExclusions.length > 0 || dietaryRestrictions.length > 0;
+    const hasFoodPreferences = foodPreferencesText.trim().length > 0 || foodsToAvoidText.trim().length > 0;
     if (!hasCompleteTargets && hasFoodPreferences) {
       setErrorBanner(isAr
         ? 'أدخل أهداف السعرات والبروتين والكربوهيدرات والدهون أولاً حتى لا يتم تجاهل تفضيلاتك أو إنشاء خطة غير محسوبة.'
@@ -301,8 +299,6 @@ export function MealPlannerWorkbench({
         const generated = generateTargetAwareMealPlan(phase1Targets, patientName, {
           preferredFoodIds: preferredIds,
           excludedFoodIds: excludedIds,
-          excludedAllergens: allergenExclusions,
-          dietaryRestrictions,
         });
         setPlan(generated.plan);
         const kcalText = `${Math.round(generated.achieved.kcal)} / ${Math.round(phase1Targets.targetCalories!)} kcal`;
@@ -582,74 +578,7 @@ export function MealPlannerWorkbench({
           </div>
         </div>
 
-        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
-          <p className="mb-2 text-[11px] font-semibold text-amber-900">
-            {isAr ? 'حساسيات الطعام (استبعاد صارم)' : 'Food allergies (strict exclusion)'}
-          </p>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            {([
-              ['milk', 'Milk', 'اللبن'],
-              ['eggs', 'Eggs', 'البيض'],
-              ['fish', 'Fish', 'الأسماك'],
-              ['crustacean_shellfish', 'Crustacean shellfish', 'القشريات'],
-              ['tree_nuts', 'Tree nuts', 'المكسرات الشجرية'],
-              ['peanuts', 'Peanuts', 'الفول السوداني'],
-              ['wheat', 'Wheat', 'القمح'],
-              ['soy', 'Soy', 'الصويا'],
-              ['sesame', 'Sesame', 'السمسم'],
-            ] as Array<[FoodAllergenId, string, string]>).map(([id, labelEn, labelAr]) => (
-              <label key={id} className="flex items-center gap-2 text-[11px] text-amber-950">
-                <input
-                  type="checkbox"
-                  checked={allergenExclusions.includes(id)}
-                  onChange={(event) => setAllergenExclusions((current) =>
-                    event.target.checked ? [...current, id] : current.filter((item) => item !== id)
-                  )}
-                  className="h-3.5 w-3.5 rounded border-amber-400"
-                />
-                <span>{isAr ? labelAr : labelEn}</span>
-              </label>
-            ))}
-          </div>
-          <p className="mt-2 text-[10px] leading-5 text-amber-900">
-            {isAr
-              ? 'تنبيه حاسم: لا توجد حاليًا أصناف اجتازت مراجعة موثقة للمكونات ومخاطر التلوث التبادلي مع مصدر واسم المراجع وتاريخ المراجعة. لذلك سيمنع المحرك إنشاء خطة عند اختيار أي حساسية حتى تكتمل هذه المراجعة. لا تفترض أن الصنف آمن، وراجع الملصق الغذائي واحتمال التلوث التبادلي دائمًا.'
-              : 'Critical: no catalog foods currently have complete, auditable ingredient and cross-contact reviews with evidence, reviewer, and date. Selecting any allergy will block generation until this review is completed. Never assume a food is safe; verify labels and cross-contact risk.'}
-          </p>
-        </div>
-
-        <div className="mt-3 rounded-xl border border-sky-200 bg-sky-50 p-3">
-          <p className="mb-2 text-[11px] font-semibold text-sky-900">
-            {isAr ? 'الأنظمة والقيود الغذائية' : 'Dietary patterns and restrictions'}
-          </p>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-            {([
-              ['vegetarian', 'Vegetarian', 'نباتي'],
-              ['vegan', 'Vegan', 'نباتي صرف'],
-              ['pescatarian', 'Pescatarian', 'نباتي مع الأسماك'],
-              ['gluten_free', 'Gluten-free', 'خالٍ من الجلوتين'],
-              ['lactose_free', 'Lactose-free', 'خالٍ من اللاكتوز'],
-              ['halal', 'Halal', 'حلال'],
-            ] as Array<[FoodDietaryRestrictionId, string, string]>).map(([id, labelEn, labelAr]) => (
-              <label key={id} className="flex items-center gap-2 text-[11px] text-sky-950">
-                <input
-                  type="checkbox"
-                  checked={dietaryRestrictions.includes(id)}
-                  onChange={(event) => setDietaryRestrictions((current) =>
-                    event.target.checked ? [...current, id] : current.filter((item) => item !== id)
-                  )}
-                  className="h-3.5 w-3.5 rounded border-sky-400"
-                />
-                <span>{isAr ? labelAr : labelEn}</span>
-              </label>
-            ))}
-          </div>
-          <p className="mt-2 text-[10px] leading-5 text-sky-900">
-            {isAr
-              ? 'لا توجد حاليًا أصناف اجتازت مراجعة موثقة للمكونات والتلوث التبادلي مع مصدر واسم المراجع وتاريخ المراجعة. لذلك سيمنع المحرك التوليد عند اختيار أي نظام أو قيد حتى تُراجع بيانات الأصناف وتُعتمد ملاءمتها صراحةً.'
-              : 'No catalog foods currently have complete, auditable ingredient and cross-contact reviews with evidence, reviewer, and date. Selecting a dietary pattern will therefore block generation until food-level suitability is explicitly reviewed and approved.'}
-          </p>
-        </div>
+        {/* Allergy and dietary suitability controls are temporarily hidden until the catalog review is complete. */}
 
         {/* Status / Error notifications */}
         {statusMessage && (
