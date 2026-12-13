@@ -387,7 +387,8 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       for (const item of items) {
         const food = resolveMealPlanItemFood(item);
         assert.ok(food, `Generated food ${item.foodId} must resolve from the catalog`);
-        assert.notEqual(food.compositionBasis, 'exchange_only');
+        assert.equal(food.compositionBasis, 'analytical_table',
+          `Generated food ${item.foodId} must come from a sourced analytical composition table`);
         assert.notEqual(item.nutrients.caloriesKcal, null);
         assert.notEqual(item.nutrients.proteinG, null);
         assert.notEqual(item.nutrients.carbsG, null);
