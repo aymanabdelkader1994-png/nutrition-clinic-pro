@@ -50,15 +50,15 @@ describe('Food preference list parsing', () => {
     }, ['peanuts']), false);
     assert.equal(foodMatchesAllergenRestrictions({
       ...baseFood,
-      allergenAssessment: { status: 'reviewed', contains: ['peanuts'] },
+      allergenAssessment: { status: 'reviewed', contains: ['peanuts'], mayContain: [], ingredientReviewComplete: true, crossContactReviewed: true, evidenceNote: 'Ingredient list and cross-contact review completed', reviewedBy: 'test reviewer', reviewedAt: '2026-12-13' },
     }, ['peanuts']), false);
     assert.equal(foodMatchesAllergenRestrictions({
       ...baseFood,
-      allergenAssessment: { status: 'reviewed', contains: [], mayContain: ['peanuts'] },
+      allergenAssessment: { status: 'reviewed', contains: [], mayContain: ['peanuts'], ingredientReviewComplete: true, crossContactReviewed: true, evidenceNote: 'Ingredient list and cross-contact review completed', reviewedBy: 'test reviewer', reviewedAt: '2026-12-13' },
     }, ['peanuts']), false);
     assert.equal(foodMatchesAllergenRestrictions({
       ...baseFood,
-      allergenAssessment: { status: 'reviewed', contains: [], mayContain: [] },
+      allergenAssessment: { status: 'reviewed', contains: [], mayContain: [], ingredientReviewComplete: true, crossContactReviewed: true, evidenceNote: 'Ingredient list and cross-contact review completed', reviewedBy: 'test reviewer', reviewedAt: '2026-12-13' },
     }, ['peanuts']), true);
   });
 
@@ -74,11 +74,11 @@ describe('Food preference list parsing', () => {
     }, ['vegan']), false);
     assert.equal(foodMatchesDietaryRestrictions({
       ...baseFood,
-      dietaryAssessment: { status: 'reviewed', suitableFor: ['vegetarian'] },
+      dietaryAssessment: { status: 'reviewed', suitableFor: ['vegetarian'], ingredientReviewComplete: true, crossContactReviewed: true, evidenceNote: 'Ingredient list and cross-contact review completed', reviewedBy: 'test reviewer', reviewedAt: '2026-12-13' },
     }, ['vegan']), false);
     assert.equal(foodMatchesDietaryRestrictions({
       ...baseFood,
-      dietaryAssessment: { status: 'reviewed', suitableFor: ['vegan', 'gluten_free'] },
+      dietaryAssessment: { status: 'reviewed', suitableFor: ['vegan', 'gluten_free'], ingredientReviewComplete: true, crossContactReviewed: true, evidenceNote: 'Ingredient list and cross-contact review completed', reviewedBy: 'test reviewer', reviewedAt: '2026-12-13' },
     }, ['vegan', 'gluten_free']), true);
   });
 
