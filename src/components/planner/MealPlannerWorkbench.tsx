@@ -41,6 +41,7 @@ import {
   createDailyMealPlan,
   createSampleEgyptianMealPlan,
   generateTargetAwareMealPlan,
+  resolveFoodPreferenceText,
   deleteSavedMealPlan,
   getMealPlanStorageStatus,
   getSavedMealPlans,
@@ -99,6 +100,16 @@ export function MealPlannerWorkbench({
   const [statusMessage, setStatusMessage] = useState<{ text: string; tone: 'success' | 'warning' } | null>(null);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [showSugarMetrics, setShowSugarMetrics] = useState<boolean>(false);
+  const [foodPreferencesText, setFoodPreferencesText] = useState('');
+  const [foodsToAvoidText, setFoodsToAvoidText] = useState('');
+  const preferredFoodMatches = useMemo(
+    () => resolveFoodPreferenceText(foodPreferencesText),
+    [foodPreferencesText]
+  );
+  const excludedFoodMatches = useMemo(
+    () => resolveFoodPreferenceText(foodsToAvoidText),
+    [foodsToAvoidText]
+  );
 
   // Add Meal / Snack state
   const [newMealType, setNewMealType] = useState<MealType>('evening_snack');
@@ -245,6 +256,19 @@ export function MealPlannerWorkbench({
 
   const handleLoadSample = () => {
     setErrorBanner(null);
+    const unresolvedPreferences = [...preferredFoodMatches, ...excludedFoodMatches]
+      .filter((match) => match.status !== 'matched');
+    if (unresolvedPreferences.length > 0) {
+      const details = unresolvedPreferences.map((match) => {
+        const suggestions = match.suggestions.slice(0, 3)
+          .map((food) => isAr ? food.nameAr : food.nameEn).join('، ');
+        return `"${match.query}" (${match.status === 'ambiguous' ? (isAr ? 'اسم غير محدد' : 'ambiguous') : (isAr ? 'غير موجود' : 'not found')})${suggestions ? ` — ${isAr ? 'اقتراحات' : 'suggestions'}: ${suggestions}` : ''}`;
+      }).join(' | ');
+      setErrorBanner(isAr
+        ? `راجع أسماء الأطعمة قبل التوليد: ${details}. استخدم الاسم الكامل أو مرادفًا مسجلًا في قاعدة البيانات.`
+        : `Resolve food names before generating: ${details}. Use an exact catalog name or registered alias.`);
+      return;
+    }
     const hasCompleteTargets =
       typeof phase1Targets.targetCalories === 'number' && phase1Targets.targetCalories > 0 &&
       typeof phase1Targets.targetProteinG === 'number' && phase1Targets.targetProteinG > 0 &&
@@ -253,7 +277,10 @@ export function MealPlannerWorkbench({
 
     if (hasCompleteTargets) {
       try {
-        const generated = generateTargetAwareMealPlan(phase1Targets, patientName);
+        const generated = generateTargetAwareMealPlan(phase1Targets, patientName, {
+          preferredFoodIds: preferredFoodMatches.flatMap((match) => match.foodId ? [match.foodId] : []),
+          excludedFoodIds: excludedFoodMatches.flatMap((match) => match.foodId ? [match.foodId] : []),
+        });
         setPlan(generated.plan);
         const kcalText = `${Math.round(generated.achieved.kcal)} / ${Math.round(phase1Targets.targetCalories!)} kcal`;
         const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g`;
@@ -446,6 +473,60 @@ export function MealPlannerWorkbench({
                   ? 'غير محسوبة بعد (أدخل القياسات في الحاسبة السريرية)'
                   : 'Targets not set yet (configure patient in Calculator)'}
               </div>
+            )}
+          </div>
+        </div>
+
+        {/* Optional food preferences: exact bilingual names and registered catalog aliases only. */}
+        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 lg:grid-cols-2">
+          <div>
+            <label htmlFor="meal-plan-preferred-foods" className="mb-1 block text-[11px] font-semibold text-slate-700">
+              {isAr ? 'الأطعمة المفضلة أو المتاحة لديك' : 'Preferred or currently available foods'}
+            </label>
+            <textarea
+              id="meal-plan-preferred-foods"
+              value={foodPreferencesText}
+              onChange={(e) => setFoodPreferencesText(e.target.value)}
+              rows={3}
+              placeholder={isAr ? 'مثال: أرز أبيض مطبوخ، فراخ مشوية، زبادي... (افصل بين الأصناف بفاصلة أو سطر جديد)' : 'e.g. cooked white rice, grilled chicken, yogurt... (separate foods with commas or new lines)'}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none"
+            />
+            <p className="mt-1 text-[10px] text-slate-500">
+              {isAr
+                ? 'سيعطي المحرك أولوية لهذه الأصناف دون التضحية بأهداف السعرات والماكروز. تُقبل الأسماء والمرادفات المسجلة بدقة؛ لا يتم تخمين الصنف عند وجود التباس.'
+                : 'The optimizer prioritizes these foods without sacrificing calorie and macro targets. Exact catalog names and registered aliases are matched; ambiguous names are never guessed.'}
+            </p>
+            {preferredFoodMatches.length > 0 && (
+              <p className="mt-1 text-[10px] font-medium text-emerald-700">
+                {isAr ? 'تم التعرف على: ' : 'Recognized: '}
+                {preferredFoodMatches.filter((match) => match.status === 'matched')
+                  .map((match) => isAr ? match.foodNameAr : match.foodNameEn).join('، ') || (isAr ? 'لا يوجد بعد' : 'None yet')}
+              </p>
+            )}
+          </div>
+          <div>
+            <label htmlFor="meal-plan-excluded-foods" className="mb-1 block text-[11px] font-semibold text-slate-700">
+              {isAr ? 'أطعمة ممنوعة أو يجب تجنبها' : 'Foods to exclude or avoid'}
+            </label>
+            <textarea
+              id="meal-plan-excluded-foods"
+              value={foodsToAvoidText}
+              onChange={(e) => setFoodsToAvoidText(e.target.value)}
+              rows={3}
+              placeholder={isAr ? 'مثال: فول سوداني، جمبري... (افصل بين الأصناف بفاصلة أو سطر جديد)' : 'e.g. peanuts, shrimp... (separate foods with commas or new lines)'}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none"
+            />
+            <p className="mt-1 text-[10px] text-slate-500">
+              {isAr
+                ? 'هذه القائمة تستبعد الأصناف المطابقة من التوليد. أدخل الحساسية والقيود المسجلة هنا إذا لم تكن مرتبطة بالفعل بملف المريض.'
+                : 'Matching foods are excluded from generation. Enter allergies and restrictions here when they are not already linked to the patient profile.'}
+            </p>
+            {excludedFoodMatches.length > 0 && (
+              <p className="mt-1 text-[10px] font-medium text-rose-700">
+                {isAr ? 'سيتم استبعاد: ' : 'Will exclude: '}
+                {excludedFoodMatches.filter((match) => match.status === 'matched')
+                  .map((match) => isAr ? match.foodNameAr : match.foodNameEn).join('، ') || (isAr ? 'لا يوجد بعد' : 'None yet')}
+              </p>
             )}
           </div>
         </div>
