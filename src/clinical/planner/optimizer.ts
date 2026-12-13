@@ -9,6 +9,7 @@ import { FoodItemRecord } from '../food/types';
 import { getAllFoodItems } from '../food/food-database';
 import {
   addItemToMeal,
+  calculateDailyMealPlanAnalysis,
   createDailyMealPlan,
   resolveMealPlanItem,
 } from './planner-engine';
@@ -281,21 +282,36 @@ export function generateTargetAwareMealPlan(
     plan = addItemToMeal(plan, meal.id, item);
   }
 
-  const difference: MacroVector = {
-    kcal: best.actual.kcal - target.kcal,
-    protein: best.actual.protein - target.protein,
-    carbs: best.actual.carbs - target.carbs,
-    fat: best.actual.fat - target.fat,
+  // Recalculate from the exact MealPlanItem records that the UI will render.
+  // The optimizer's floating-point candidate totals are not authoritative because
+  // resolveMealPlanItem/scaling-engine applies the application's clinical rounding rules.
+  const finalAnalysis = calculateDailyMealPlanAnalysis(plan, targets);
+  const achieved: MacroVector = {
+    kcal: finalAnalysis.dailySummary.caloriesKcal.completeTotal ?? Number.NaN,
+    protein: finalAnalysis.dailySummary.proteinG.completeTotal ?? Number.NaN,
+    carbs: finalAnalysis.dailySummary.carbsG.completeTotal ?? Number.NaN,
+    fat: finalAnalysis.dailySummary.fatG.completeTotal ?? Number.NaN,
   };
-  const withinTolerance = isWithinTargetTolerance(best.actual, target);
+
+  if (!Object.values(achieved).every(Number.isFinite)) {
+    throw new Error('Generated plan contains incomplete analytical macronutrient data; the plan was rejected.');
+  }
+
+  const difference: MacroVector = {
+    kcal: achieved.kcal - target.kcal,
+    protein: achieved.protein - target.protein,
+    carbs: achieved.carbs - target.carbs,
+    fat: achieved.fat - target.fat,
+  };
+  const withinTolerance = isWithinTargetTolerance(achieved, target);
 
   plan.notes = withinTolerance
-    ? 'Generated from complete analytical food records; targets are within the configured tolerance.'
-    : 'Best available analytical combination found. One or more targets remain outside tolerance; review the displayed differences before clinical use.';
+    ? 'Generated from complete analytical food records; final displayed plan totals were recalculated and are within the configured tolerance.'
+    : 'Best available analytical combination found. Final displayed plan totals were recalculated; one or more targets remain outside tolerance. Review the differences before clinical use.';
 
   return {
     plan,
-    achieved: best.actual,
+    achieved,
     difference,
     withinTolerance,
     eligibleFoodCount: candidates.length,
