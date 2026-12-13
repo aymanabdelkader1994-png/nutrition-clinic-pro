@@ -127,12 +127,14 @@ function totals(candidates: Candidate[], grams: number[]): MacroVector {
 function score(actual: MacroVector, target: MacroVector): number {
   const errors = {
     kcal: (actual.kcal - target.kcal) / 40,
-    protein: (actual.protein - target.protein) / Math.max(2, target.protein * 0.04),
-    carbs: (actual.carbs - target.carbs) / Math.max(3, target.carbs * 0.04),
-    fat: (actual.fat - target.fat) / Math.max(2, target.fat * 0.05),
+    protein: (actual.protein - target.protein) / Math.max(1, target.protein * 0.02),
+    carbs: (actual.carbs - target.carbs) / Math.max(2, target.carbs * 0.02),
+    fat: (actual.fat - target.fat) / Math.max(1, target.fat * 0.02),
   };
+  // Protein overshoot is a hard clinical priority: penalize it much more heavily
+  // than a similar-sized shortfall so the optimizer does not "buy" extra calories with protein.
   const proteinOverPenalty = actual.protein > target.protein
-    ? Math.pow((actual.protein - target.protein) / Math.max(1, target.protein * 0.025), 2) * 2
+    ? Math.pow((actual.protein - target.protein) / Math.max(0.5, target.protein * 0.01), 2) * 20
     : 0;
   return errors.kcal ** 2 + errors.protein ** 2 + errors.carbs ** 2 + errors.fat ** 2 + proteinOverPenalty;
 }
@@ -140,9 +142,9 @@ function score(actual: MacroVector, target: MacroVector): number {
 function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: number[]; actual: MacroVector; score: number } {
   const weights = {
     kcal: 1 / 40,
-    protein: 1 / Math.max(2, target.protein * 0.04),
-    carbs: 1 / Math.max(3, target.carbs * 0.04),
-    fat: 1 / Math.max(2, target.fat * 0.05),
+    protein: 1 / Math.max(1, target.protein * 0.02),
+    carbs: 1 / Math.max(2, target.carbs * 0.02),
+    fat: 1 / Math.max(1, target.fat * 0.02),
   };
   const grams = subset.map(() => 0);
 
@@ -211,7 +213,7 @@ export function generateTargetAwareMealPlan(
     throw new Error('Not enough foods with complete analytical macros are available for optimization.');
   }
 
-  let best: { subset: Candidate[]; grams: number[]; actual: MacroVector; score: number } | null = null;
+  const ranked: Array<{ subset: Candidate[]; grams: number[]; actual: MacroVector; score: number }> = [];
   const restartCount = 48;
   const subsetSize = Math.min(10, candidates.length);
 
@@ -239,12 +241,18 @@ export function generateTargetAwareMealPlan(
     const fill = shuffle(candidates.filter((candidate) => !selectedIds.has(candidate.food.id)));
     const subset = [...stratified, ...fill].slice(0, subsetSize);
     const result = optimizeSubset(subset, target);
-    if (!best || result.score < best.score) {
-      best = { subset, ...result };
-    }
+    ranked.push({ subset, ...result });
   }
 
-  if (!best) throw new Error('Meal-plan optimization did not produce a candidate solution.');
+  ranked.sort((a, b) => a.score - b.score);
+  if (ranked.length === 0) throw new Error('Meal-plan optimization did not produce a candidate solution.');
+
+  // Choose randomly among near-optimal candidates. This gives repeated clicks
+  // genuine food variety without selecting a materially worse macro solution.
+  const bestScore = ranked[0].score;
+  const nearOptimal = ranked
+    .filter((candidate, index) => index < 8 && candidate.score <= bestScore + Math.max(0.05, bestScore * 0.08));
+  const best = nearOptimal[Math.floor(Math.random() * nearOptimal.length)];
 
   let plan = createDailyMealPlan({
     titleEn: 'Personalized Optimized Daily Meal Plan',
@@ -269,9 +277,10 @@ export function generateTargetAwareMealPlan(
   };
   const withinTolerance =
     Math.abs(difference.kcal) <= 50 &&
-    Math.abs(difference.protein) <= Math.max(2, target.protein * 0.05) &&
-    Math.abs(difference.carbs) <= Math.max(3, target.carbs * 0.05) &&
-    Math.abs(difference.fat) <= Math.max(2, target.fat * 0.05);
+    Math.abs(difference.protein) <= Math.max(1, target.protein * 0.02) &&
+    difference.protein <= 1 &&
+    Math.abs(difference.carbs) <= Math.max(2, target.carbs * 0.02) &&
+    Math.abs(difference.fat) <= Math.max(1, target.fat * 0.02);
 
   plan.notes = withinTolerance
     ? 'Generated from complete analytical food records; targets are within the configured tolerance.'
