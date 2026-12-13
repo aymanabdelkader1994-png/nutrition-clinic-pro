@@ -46,6 +46,11 @@ describe('Food preference list parsing', () => {
       'missing allergen metadata must not be treated as safe');
     assert.equal(foodMatchesAllergenRestrictions({
       ...baseFood,
+      allergenAssessment: { status: 'reviewed', contains: [], mayContain: [] },
+    }, ['peanuts']), false,
+    'a bare reviewed flag without ingredient and cross-contact audit evidence must not certify safety');
+    assert.equal(foodMatchesAllergenRestrictions({
+      ...baseFood,
       allergenAssessment: { status: 'unreviewed', contains: [] },
     }, ['peanuts']), false);
     assert.equal(foodMatchesAllergenRestrictions({
@@ -68,6 +73,11 @@ describe('Food preference list parsing', () => {
 
     assert.equal(foodMatchesDietaryRestrictions(baseFood, ['vegan']), false,
       'missing dietary suitability must not be treated as suitable');
+    assert.equal(foodMatchesDietaryRestrictions({
+      ...baseFood,
+      dietaryAssessment: { status: 'reviewed', suitableFor: ['vegan'] },
+    }, ['vegan']), false,
+    'a bare reviewed flag without ingredient and cross-contact audit evidence must not certify suitability');
     assert.equal(foodMatchesDietaryRestrictions({
       ...baseFood,
       dietaryAssessment: { status: 'unreviewed', suitableFor: ['vegan'] },
