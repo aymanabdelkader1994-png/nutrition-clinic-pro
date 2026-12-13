@@ -109,7 +109,10 @@ function buildCandidates(excludedFoodIds: Set<string> = new Set()): Candidate[] 
       const n = food.nutrients100g;
       if (excludedFoodIds.has(food.id)) return false;
       if (food.isCustom || food.verificationStatus === 'user_custom') return false;
-      if (food.compositionBasis === 'exchange_only') return false;
+      // The planner must use sourced food-composition tables only. A complete
+      // macro tuple is not enough when the record itself is merely a clinic estimate
+      // or a recipe-derived proxy; those remain searchable in the wider catalog.
+      if (food.compositionBasis !== 'analytical_table') return false;
       if (
         !finiteNonNegative(n.caloriesKcal) ||
         !finiteNonNegative(n.proteinG) ||
