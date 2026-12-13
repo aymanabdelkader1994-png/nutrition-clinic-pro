@@ -214,7 +214,28 @@ export function generateTargetAwareMealPlan(
   const subsetSize = Math.min(10, candidates.length);
 
   for (let restart = 0; restart < restartCount; restart += 1) {
-    const subset = shuffle(candidates).slice(0, subsetSize);
+    const chooseCategory = (category: string) => {
+      const pool = candidates.filter((candidate) => {
+        const exchange = candidate.food.primaryExchangeCategoryId;
+        if (category === 'protein') {
+          return exchange.startsWith('meat_') || exchange === 'plant_protein_legumes';
+        }
+        if (category === 'dairy') return exchange.startsWith('milk_');
+        return exchange === category;
+      });
+      return shuffle(pool).slice(0, category === 'protein' ? 2 : 1);
+    };
+    const stratified = [
+      ...chooseCategory('starch'),
+      ...chooseCategory('fruit'),
+      ...chooseCategory('vegetable_non_starchy'),
+      ...chooseCategory('dairy'),
+      ...chooseCategory('protein'),
+      ...chooseCategory('fat'),
+    ];
+    const selectedIds = new Set(stratified.map((candidate) => candidate.food.id));
+    const fill = shuffle(candidates.filter((candidate) => !selectedIds.has(candidate.food.id)));
+    const subset = [...stratified, ...fill].slice(0, subsetSize);
     const result = optimizeSubset(subset, target);
     if (!best || result.score < best.score) {
       best = { subset, ...result };
