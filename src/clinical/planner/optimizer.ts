@@ -84,6 +84,8 @@ export interface GeneratedMealPlanResult {
   eligibleFoodCount: number;
   preferredFoodsUsedCount: number;
   alternativeFoodsUsedCount: number;
+  preferredFoodsNotUsed: Array<{ id: string; nameEn: string; nameAr: string }>;
+  alternativeFoodsUsed: Array<{ id: string; nameEn: string; nameAr: string }>;
 }
 
 const finiteNonNegative = (value: unknown): value is number =>
@@ -393,5 +395,21 @@ export function generateTargetAwareMealPlan(
       count + (best.grams[index] > 0 && preferredFoodIds.has(candidate.food.id) ? 1 : 0), 0),
     alternativeFoodsUsedCount: best.subset.reduce((count, candidate, index) =>
       count + (best.grams[index] > 0 && preferredFoodIds.size > 0 && !preferredFoodIds.has(candidate.food.id) ? 1 : 0), 0),
+    preferredFoodsNotUsed: preferredCandidates
+      .filter((candidate) => !best.subset.some((selected, index) =>
+        selected.food.id === candidate.food.id && best.grams[index] > 0))
+      .map((candidate) => ({
+        id: candidate.food.id,
+        nameEn: candidate.food.nameEn,
+        nameAr: candidate.food.nameAr,
+      })),
+    alternativeFoodsUsed: best.subset
+      .filter((candidate, index) => best.grams[index] > 0 && preferredFoodIds.size > 0 &&
+        !preferredFoodIds.has(candidate.food.id))
+      .map((candidate) => ({
+        id: candidate.food.id,
+        nameEn: candidate.food.nameEn,
+        nameAr: candidate.food.nameAr,
+      })),
   };
 }
