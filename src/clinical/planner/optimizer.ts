@@ -268,7 +268,7 @@ function mealIndexFor(food: FoodItemRecord, random: () => number = Math.random):
     return random() < 0.5 ? 2 : 4;
   }
   if (exchange === 'starch') return random() < 0.5 ? 0 : 2;
-  if (exchange === 'vegetable_non_starchy' || exchange === 'fat') return Math.random() < 0.5 ? 2 : 4;
+  if (exchange === 'vegetable_non_starchy' || exchange === 'fat') return random() < 0.5 ? 2 : 4;
   return Math.floor(random() * 5);
 }
 
@@ -282,7 +282,8 @@ export function generateTargetAwareMealPlan(
   preferences: MealPlanFoodPreferences = {}
 ): GeneratedMealPlanResult {
   const target = targetVector(targets);
-  const random = preferences.randomSeed === undefined ? Math.random : createSeededRandom(preferences.randomSeed);\n  const excludedFoodIds = new Set(preferences.excludedFoodIds ?? []);
+  const random = preferences.randomSeed === undefined ? Math.random : createSeededRandom(preferences.randomSeed);
+  const excludedFoodIds = new Set(preferences.excludedFoodIds ?? []);
   const preferredFoodIds = new Set(preferences.preferredFoodIds ?? []);
   const candidates = buildCandidates(excludedFoodIds);
   if (candidates.length < 6) {
