@@ -5,7 +5,7 @@
  * Exchange-only and incomplete records are never eligible for optimization.
  */
 
-import { FoodItemRecord } from '../food/types';
+import { FoodAllergenId, FoodItemRecord } from '../food/types';
 import { getAllFoodItems, searchFoodCatalog } from '../food/food-database';
 import { normalizeArabicText, normalizeEnglishText } from '../food/scaling-engine';
 import {
@@ -34,6 +34,8 @@ type Candidate = {
 export interface MealPlanFoodPreferences {
   preferredFoodIds?: string[];
   excludedFoodIds?: string[];
+  /** Active allergen exclusions require a reviewed profile on every selected food. */
+  excludedAllergens?: FoodAllergenId[];
   /** Optional deterministic seed for repeatable tests and reproducible plans. */
   randomSeed?: number;
 }
@@ -134,14 +136,34 @@ function maximumGrams(food: FoodItemRecord): number {
   return 250;
 }
 
+/**
+ * Fail closed for allergy filtering: missing or unreviewed metadata is unknown,
+ * and unknown foods are not considered safe for an allergy-restricted plan.
+ */
+export function foodMatchesAllergenRestrictions(
+  food: FoodItemRecord,
+  excludedAllergens: FoodAllergenId[]
+): boolean {
+  if (excludedAllergens.length === 0) return true;
+  const assessment = food.allergenAssessment;
+  if (!assessment || assessment.status !== 'reviewed') return false;
+  const documentedAllergens = new Set([
+    ...assessment.contains,
+    ...(assessment.mayContain ?? []),
+  ]);
+  return !excludedAllergens.some((allergen) => documentedAllergens.has(allergen));
+}
+
 function buildCandidates(
   excludedFoodIds: Set<string> = new Set(),
-  requireFiberData = false
+  requireFiberData = false,
+  excludedAllergens: FoodAllergenId[] = []
 ): Candidate[] {
   return getAllFoodItems()
     .filter((food) => {
       const n = food.nutrients100g;
       if (excludedFoodIds.has(food.id)) return false;
+      if (excludedAllergens.length > 0 && !foodMatchesAllergenRestrictions(food, excludedAllergens)) return false;
       if (food.isCustom || food.verificationStatus === 'user_custom') return false;
       // The planner must use sourced food-composition tables only. A complete
       // macro tuple is not enough when the record itself is merely a clinic estimate
@@ -382,8 +404,12 @@ export function generateTargetAwareMealPlan(
   const random = preferences.randomSeed === undefined ? Math.random : createSeededRandom(preferences.randomSeed);
   const excludedFoodIds = new Set(preferences.excludedFoodIds ?? []);
   const preferredFoodIds = new Set(preferences.preferredFoodIds ?? []);
-  const candidates = buildCandidates(excludedFoodIds, target.fiber !== undefined);
+  const excludedAllergens = preferences.excludedAllergens ?? [];
+  const candidates = buildCandidates(excludedFoodIds, target.fiber !== undefined, excludedAllergens);
   if (candidates.length < 6) {
+    if (excludedAllergens.length > 0) {
+      throw new Error('Cannot generate an allergy-restricted plan safely: fewer than 6 foods have reviewed allergen profiles after exclusions. Missing or unreviewed allergen data is not treated as safe. Review and update the food catalog first.');
+    }
     throw new Error('Not enough foods with complete analytical macros are available for optimization.');
   }
 
