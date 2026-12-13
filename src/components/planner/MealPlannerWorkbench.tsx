@@ -269,6 +269,17 @@ export function MealPlannerWorkbench({
         : `Resolve food names before generating: ${details}. Use an exact catalog name or registered alias.`);
       return;
     }
+    const preferredIds = preferredFoodMatches.flatMap((match) => match.foodId ? [match.foodId] : []);
+    const excludedIds = excludedFoodMatches.flatMap((match) => match.foodId ? [match.foodId] : []);
+    const excludedSet = new Set(excludedIds);
+    const conflictingFoods = preferredFoodMatches.filter((match) => match.foodId && excludedSet.has(match.foodId));
+    if (conflictingFoods.length > 0) {
+      setErrorBanner(isAr
+        ? `الأطعمة التالية موجودة في قائمتي المفضلة والممنوعة معًا: ${conflictingFoods.map((match) => match.foodNameAr).join('، ')}. احذفها من إحدى القائمتين.`
+        : `These foods are both preferred and excluded: ${conflictingFoods.map((match) => match.foodNameEn).join(', ')}. Remove them from one list.`);
+      return;
+    }
+
     const hasCompleteTargets =
       typeof phase1Targets.targetCalories === 'number' && phase1Targets.targetCalories > 0 &&
       typeof phase1Targets.targetProteinG === 'number' && phase1Targets.targetProteinG > 0 &&
@@ -286,12 +297,29 @@ export function MealPlannerWorkbench({
     if (hasCompleteTargets) {
       try {
         const generated = generateTargetAwareMealPlan(phase1Targets, patientName, {
-          preferredFoodIds: preferredFoodMatches.flatMap((match) => match.foodId ? [match.foodId] : []),
-          excludedFoodIds: excludedFoodMatches.flatMap((match) => match.foodId ? [match.foodId] : []),
+          preferredFoodIds: preferredIds,
+          excludedFoodIds: excludedIds,
         });
         setPlan(generated.plan);
         const kcalText = `${Math.round(generated.achieved.kcal)} / ${Math.round(phase1Targets.targetCalories!)} kcal`;
-        const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g${foodPreferencesText.trim() ? ` · ${isAr ? `استخدم ${generated.preferredFoodsUsedCount} من المفضلة و${generated.alternativeFoodsUsedCount} بدائل` : `used ${generated.preferredFoodsUsedCount} preferred + ${generated.alternativeFoodsUsedCount} alternatives`}` : ''}`;
+        const preferenceDetails = foodPreferencesText.trim()
+          ? [
+              isAr
+                ? `استخدم ${generated.preferredFoodsUsedCount} من الأطعمة المفضلة و${generated.alternativeFoodsUsedCount} بدائل`
+                : `used ${generated.preferredFoodsUsedCount} preferred foods and ${generated.alternativeFoodsUsedCount} alternatives`,
+              generated.preferredFoodsNotUsed.length > 0
+                ? (isAr
+                    ? `لم تُستخدم بعض التفضيلات: ${generated.preferredFoodsNotUsed.map((food) => food.nameAr).join('، ')}`
+                    : `Not used: ${generated.preferredFoodsNotUsed.map((food) => food.nameEn).join(', ')}`)
+                : '',
+              generated.alternativeFoodsUsed.length > 0
+                ? (isAr
+                    ? `البدائل: ${generated.alternativeFoodsUsed.map((food) => food.nameAr).join('، ')}`
+                    : `Alternatives: ${generated.alternativeFoodsUsed.map((food) => food.nameEn).join(', ')}`)
+                : '',
+            ].filter(Boolean).join(' · ')
+          : '';
+        const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g${preferenceDetails ? ` · ${preferenceDetails}` : ''}`;
         showNotice(
           isAr
             ? generated.withinTolerance
