@@ -6,7 +6,8 @@
  */
 
 import { FoodItemRecord } from '../food/types';
-import { getAllFoodItems } from '../food/food-database';
+import { getAllFoodItems, searchFoodCatalog } from '../food/food-database';
+import { normalizeArabicText, normalizeEnglishText } from '../food/scaling-engine';
 import {
   addItemToMeal,
   calculateDailyMealPlanAnalysis,
@@ -27,6 +28,50 @@ type Candidate = {
   perGram: MacroVector;
   maxGrams: number;
 };
+
+export interface MealPlanFoodPreferences {
+  preferredFoodIds?: string[];
+  excludedFoodIds?: string[];
+}
+
+export interface FoodPreferenceMatch {
+  query: string;
+  status: 'matched' | 'ambiguous' | 'not_found';
+  foodId?: string;
+  foodNameEn?: string;
+  foodNameAr?: string;
+  suggestions: Array<{ id: string; nameEn: string; nameAr: string }>;
+}
+
+/** Exact bilingual name/tag matching; fuzzy results are suggestions, never silently chosen. */
+export function resolveFoodPreferenceText(input: string): FoodPreferenceMatch[] {
+  const queries = input.split(/[،,;؛\n]+/).map((value) => value.trim()).filter(Boolean);
+  return queries.map((query) => {
+    const ar = normalizeArabicText(query);
+    const en = normalizeEnglishText(query);
+    const searchResults = searchFoodCatalog(query);
+    const exact = searchResults.filter((food) => {
+      const exactName =
+        (ar.length > 0 && normalizeArabicText(food.nameAr) === ar) ||
+        (en.length > 0 && normalizeEnglishText(food.nameEn) === en);
+      const exactAlias = (food.tags ?? []).some((tag) =>
+        (ar.length > 0 && normalizeArabicText(tag) === ar) ||
+        (en.length > 0 && normalizeEnglishText(tag) === en)
+      );
+      return exactName || exactAlias;
+    });
+    const unique = Array.from(new Map(exact.map((food) => [food.id, food])).values());
+    const suggestions = searchResults.slice(0, 4).map((food) => ({
+      id: food.id, nameEn: food.nameEn, nameAr: food.nameAr,
+    }));
+    if (unique.length === 1) {
+      const food = unique[0];
+      return { query, status: 'matched' as const, foodId: food.id,
+        foodNameEn: food.nameEn, foodNameAr: food.nameAr, suggestions };
+    }
+    return { query, status: unique.length > 1 ? 'ambiguous' as const : 'not_found' as const, suggestions };
+  });
+}
 
 export interface GeneratedMealPlanResult {
   plan: DailyMealPlan;
@@ -53,10 +98,11 @@ function maximumGrams(food: FoodItemRecord): number {
   return 250;
 }
 
-function buildCandidates(): Candidate[] {
+function buildCandidates(excludedFoodIds: Set<string> = new Set()): Candidate[] {
   return getAllFoodItems()
     .filter((food) => {
       const n = food.nutrients100g;
+      if (excludedFoodIds.has(food.id)) return false;
       if (food.isCustom || food.verificationStatus === 'user_custom') return false;
       if (food.compositionBasis === 'exchange_only') return false;
       if (
@@ -216,17 +262,21 @@ function mealIndexFor(food: FoodItemRecord): number {
  */
 export function generateTargetAwareMealPlan(
   targets: MealPlanTargetInputs,
-  patientName?: string
+  patientName?: string,
+  preferences: MealPlanFoodPreferences = {}
 ): GeneratedMealPlanResult {
   const target = targetVector(targets);
-  const candidates = buildCandidates();
+  const excludedFoodIds = new Set(preferences.excludedFoodIds ?? []);
+  const preferredFoodIds = new Set(preferences.preferredFoodIds ?? []);
+  const candidates = buildCandidates(excludedFoodIds);
   if (candidates.length < 6) {
     throw new Error('Not enough foods with complete analytical macros are available for optimization.');
   }
 
   const ranked: Array<{ subset: Candidate[]; grams: number[]; actual: MacroVector; score: number }> = [];
-  const restartCount = 48;
-  const subsetSize = Math.min(10, candidates.length);
+  const restartCount = 72;
+  const preferredCandidates = candidates.filter((candidate) => preferredFoodIds.has(candidate.food.id));
+  const subsetSize = Math.min(16, Math.max(10, Math.min(12, preferredCandidates.length + 6)), candidates.length);
 
   for (let restart = 0; restart < restartCount; restart += 1) {
     const chooseCategory = (category: string) => {
@@ -240,7 +290,9 @@ export function generateTargetAwareMealPlan(
       });
       return shuffle(pool).slice(0, category === 'protein' ? 2 : 1);
     };
+    const preferencePicks = shuffle(preferredCandidates).slice(0, Math.min(8, subsetSize));
     const stratified = [
+      ...preferencePicks,
       ...chooseCategory('starch'),
       ...chooseCategory('fruit'),
       ...chooseCategory('vegetable_non_starchy'),
@@ -252,10 +304,12 @@ export function generateTargetAwareMealPlan(
     const fill = shuffle(candidates.filter((candidate) => !selectedIds.has(candidate.food.id)));
     const subset = [...stratified, ...fill].slice(0, subsetSize);
     const result = optimizeSubset(subset, target);
-    ranked.push({ subset, ...result });
+    const preferenceCount = subset.reduce((count, candidate, index) =>
+      count + (result.grams[index] > 0 && preferredFoodIds.has(candidate.food.id) ? 1 : 0), 0);
+    ranked.push({ subset, ...result, preferenceCount });
   }
 
-  ranked.sort((a, b) => a.score - b.score);
+  ranked.sort((a, b) => a.score - b.score || b.preferenceCount - a.preferenceCount);
   if (ranked.length === 0) throw new Error('Meal-plan optimization did not produce a candidate solution.');
 
   // Choose randomly among near-optimal candidates. This gives repeated clicks
