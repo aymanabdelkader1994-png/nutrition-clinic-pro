@@ -22,6 +22,8 @@ import {
   createSampleEgyptianMealPlan,
   deleteSavedMealPlan,
   formatLocalCalendarDate,
+  generateTargetAwareMealPlan,
+  resolveFoodPreferenceText,
   getMealPlanStorageStatus,
   getSavedMealPlans,
   removeMealItem,
@@ -290,6 +292,185 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       assert.equal(saved[0].id, sample.id);
       assert.equal(deleteSavedMealPlan(sample.id), true);
       assert.equal(getSavedMealPlans().length, 0);
+    });
+  });
+
+  describe('Food preference resolution and exclusions', () => {
+    it('resolves an exact bilingual catalog name and rejects unknown names without guessing', () => {
+      const bread = getFoodItemById('food_bread_baladi_baked')!;
+      const matched = resolveFoodPreferenceText(bread.nameEn);
+      assert.equal(matched.length, 1);
+      assert.equal(matched[0].status, 'matched');
+      assert.equal(matched[0].foodId, bread.id);
+
+      const tuna = resolveFoodPreferenceText('Tuna, Light, Canned in Water, Drained');
+      assert.equal(tuna.length, 1);
+      assert.equal(tuna[0].status, 'matched');
+      assert.equal(tuna[0].foodId, 'food_tuna_canned_water');
+
+      const unknown = resolveFoodPreferenceText('food that does not exist in this catalog');
+      assert.equal(unknown[0].status, 'not_found');
+      assert.equal(unknown[0].foodId, undefined);
+    });
+
+    it('produces reproducible food selections and quantities when a seed is supplied', () => {
+      const first = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 417 });
+      const second = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 417 });
+      const signature = (plan: typeof first.plan) => plan.meals.flatMap((meal) =>
+        meal.items.map((item) => ({ foodId: item.foodId, grams: item.resolvedGramWeight }))
+      );
+      assert.deepEqual(signature(first.plan), signature(second.plan));
+      assert.equal(first.withinTolerance, second.withinTolerance);
+    });
+
+    it('prioritizes a preferred eligible food when it can be used without worsening the target fit', () => {
+      const bread = getFoodItemById('food_bread_baladi_baked')!;
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', {
+        preferredFoodIds: [bread.id],
+        randomSeed: 9217,
+      });
+      const usedIds = generated.plan.meals.flatMap((meal) => meal.items.map((item) => item.foodId));
+      assert.ok(generated.preferredFoodsUsedCount > 0,
+        'a feasible preferred analytical food should be used when it can fit within all target tolerances');
+      assert.ok(usedIds.includes(bread.id));
+      assert.equal(generated.preferredFoodsUsedCount, usedIds.filter((id) => id === bread.id).length);
+      assert.equal(generated.alternativeFoodsUsedCount, usedIds.filter((id) => id !== bread.id).length);
+    });
+
+    it('reports infeasible high targets as not achieved instead of claiming success', () => {
+      const impossibleTargets: MealPlanTargetInputs = {
+        targetCalories: 6000,
+        targetProteinG: 500,
+        targetCarbsG: 600,
+        targetFatG: 200,
+      };
+      const generated = generateTargetAwareMealPlan(impossibleTargets, 'Test Patient', { randomSeed: 812 });
+      assert.equal(generated.withinTolerance, false);
+      assert.equal(generated.targetFeasibility, 'best_effort_not_proven_infeasible');
+      assert.equal(generated.searchStrategy, 'randomized_heuristic');
+      assert.equal(generated.searchRestarts, 72);
+      assert.ok(generated.plan.notes?.includes('does not prove'));
+      assert.ok(Math.abs(generated.difference.kcal) > 50 ||
+        Math.abs(generated.difference.protein) > impossibleTargets.targetProteinG! * 0.02 ||
+        Math.abs(generated.difference.carbs) > impossibleTargets.targetCarbsG! * 0.02 ||
+        Math.abs(generated.difference.fat) > impossibleTargets.targetFatG! * 0.02);
+    });
+
+    it('keeps calorie and macro targets within tolerance across multiple realistic target profiles', () => {
+      const profiles: MealPlanTargetInputs[] = [
+        { targetCalories: 1800, targetProteinG: 135, targetCarbsG: 180, targetFatG: 60 },
+        { targetCalories: 2200, targetProteinG: 165, targetCarbsG: 220, targetFatG: 73.3 },
+        { targetCalories: 1600, targetProteinG: 120, targetCarbsG: 160, targetFatG: 53.3 },
+      ];
+      profiles.forEach((targets, index) => {
+        const generated = generateTargetAwareMealPlan(targets, 'Test Patient', { randomSeed: 4000 + index });
+        assert.equal(generated.withinTolerance, true,
+          `profile ${index + 1} missed targets: ${JSON.stringify(generated.difference)}`);
+        assert.ok(Math.abs(generated.difference.kcal) <= 50);
+        assert.ok(Math.abs(generated.difference.protein) <= Math.max(1, targets.targetProteinG! * 0.02));
+        assert.ok(generated.difference.protein <= 1);
+        assert.ok(Math.abs(generated.difference.carbs) <= Math.max(2, targets.targetCarbsG! * 0.02));
+        assert.ok(Math.abs(generated.difference.fat) <= Math.max(1, targets.targetFatG! * 0.02));
+      });
+    });
+
+    it('optimizes a configured fiber target using only foods with assayed fiber data', () => {
+      const targets: MealPlanTargetInputs = {
+        targetCalories: 1800,
+        targetProteinG: 135,
+        targetCarbsG: 180,
+        targetFatG: 60,
+        targetFiberG: 25.2,
+      };
+      const generated = generateTargetAwareMealPlan(targets, 'Test Patient', { randomSeed: 20261215 });
+      const items = generated.plan.meals.flatMap((meal) => meal.items);
+      assert.ok(generated.eligibleFoodCount >= 6,
+        'the catalog must contain enough analytical foods with complete fiber data');
+      assert.ok(typeof generated.achieved.fiber === 'number' && Number.isFinite(generated.achieved.fiber));
+      assert.ok(typeof generated.difference.fiber === 'number' && Number.isFinite(generated.difference.fiber));
+      assert.ok(items.length > 0);
+      for (const item of items) {
+        assert.notEqual(item.nutrients.fiberG, null,
+          `fiber-targeted plan must not include foods with unassayed fiber: ${item.foodNameEn}`);
+      }
+      const analysis = calculateDailyMealPlanAnalysis(generated.plan, targets);
+      assert.equal(analysis.dailySummary.fiberG.isComplete, true);
+      assert.equal(generated.achieved.fiber, analysis.dailySummary.fiberG.completeTotal);
+      assert.ok(Math.abs(generated.difference.fiber) <= Math.max(2, targets.targetFiberG! * 0.1),
+        `fiber target outside configured tolerance: ${generated.difference.fiber}g`);
+      assert.equal(generated.withinTolerance, true);
+    });
+
+    it('distributes selected foods across compatible meal slots instead of assigning them randomly', () => {
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 20261214 });
+      const populatedMeals = generated.plan.meals.filter((meal) => meal.items.length > 0);
+      assert.ok(populatedMeals.length >= 3, 'a normal balanced plan should use at least three meal slots');
+      const counts = populatedMeals.map((meal) => meal.items.length);
+      assert.ok(Math.max(...counts) - Math.min(...counts) <= 2,
+        `meal item counts should remain reasonably balanced: ${counts.join(', ')}`);
+
+      for (const meal of generated.plan.meals) {
+        for (const item of meal.items) {
+          const food = getFoodItemById(item.foodId);
+          assert.ok(food);
+          const exchange = food.primaryExchangeCategoryId;
+          if (exchange === 'vegetable_non_starchy' || exchange === 'fat') {
+            assert.ok(meal.mealType === 'lunch' || meal.mealType === 'dinner',
+              `${food.nameEn} should be placed with lunch or dinner`);
+          }
+          if (exchange === 'fruit' || exchange.startsWith('milk_')) {
+            assert.notEqual(meal.mealType, 'lunch',
+              `${food.nameEn} should not be forced into lunch`);
+          }
+        }
+      }
+    });
+
+    it('never includes an explicitly excluded food in an optimized plan', () => {
+      const bread = getFoodItemById('food_bread_baladi_baked')!;
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', {
+        excludedFoodIds: [bread.id],
+      });
+      const items = generated.plan.meals.flatMap((meal) => meal.items);
+      assert.equal(items.some((item) => item.foodId === bread.id), false);
+    });
+  });
+
+  describe('Target-aware meal-plan generation', () => {
+    it('uses the analytical catalog and never inserts exchange-only or incomplete macro records', () => {
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 20261213 });
+      const items = generated.plan.meals.flatMap((meal) => meal.items);
+
+      assert.ok(generated.eligibleFoodCount > 8);
+      assert.ok(items.length > 0);
+      assert.ok(generated.plan.patientName === 'Test Patient');
+
+      for (const item of items) {
+        const food = resolveMealPlanItemFood(item);
+        assert.ok(food, `Generated food ${item.foodId} must resolve from the catalog`);
+        assert.equal(food.compositionBasis, 'analytical_table',
+          `Generated food ${item.foodId} must come from a sourced analytical composition table`);
+        assert.notEqual(item.nutrients.caloriesKcal, null);
+        assert.notEqual(item.nutrients.proteinG, null);
+        assert.notEqual(item.nutrients.carbsG, null);
+        assert.notEqual(item.nutrients.fatG, null);
+      }
+
+      const analysis = calculateDailyMealPlanAnalysis(generated.plan, sampleTargets);
+      assert.equal(analysis.dailySummary.caloriesKcal.isComplete, true);
+      assert.equal(analysis.dailySummary.proteinG.isComplete, true);
+      assert.equal(analysis.dailySummary.carbsG.isComplete, true);
+      assert.equal(analysis.dailySummary.fatG.isComplete, true);
+      // Optimizer-reported totals must equal the exact totals rendered by the planner.
+      assert.equal(generated.achieved.kcal, analysis.dailySummary.caloriesKcal.completeTotal);
+      assert.equal(generated.achieved.protein, analysis.dailySummary.proteinG.completeTotal);
+      assert.equal(generated.achieved.carbs, analysis.dailySummary.carbsG.completeTotal);
+      assert.equal(generated.achieved.fat, analysis.dailySummary.fatG.completeTotal);
+      assert.ok(Number.isFinite(generated.difference.kcal));
+      assert.ok(Number.isFinite(generated.difference.protein));
+      assert.ok(Number.isFinite(generated.difference.carbs));
+      assert.ok(Number.isFinite(generated.difference.fat));
+      assert.equal(generated.withinTolerance, true, 'the optimizer should meet calorie and macro tolerances for this feasible target set');
     });
   });
 

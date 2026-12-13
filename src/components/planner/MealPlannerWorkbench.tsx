@@ -40,6 +40,8 @@ import {
   calculateDailyMealPlanAnalysis,
   createDailyMealPlan,
   createSampleEgyptianMealPlan,
+  generateTargetAwareMealPlan,
+  resolveFoodPreferenceText,
   deleteSavedMealPlan,
   getMealPlanStorageStatus,
   getSavedMealPlans,
@@ -98,6 +100,22 @@ export function MealPlannerWorkbench({
   const [statusMessage, setStatusMessage] = useState<{ text: string; tone: 'success' | 'warning' } | null>(null);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [showSugarMetrics, setShowSugarMetrics] = useState<boolean>(false);
+  const [foodPreferencesText, setFoodPreferencesText] = useState('');
+  const [foodsToAvoidText, setFoodsToAvoidText] = useState('');
+  const preferredFoodMatches = useMemo(
+    () => resolveFoodPreferenceText(foodPreferencesText),
+    [foodPreferencesText]
+  );
+  const excludedFoodMatches = useMemo(
+    () => resolveFoodPreferenceText(foodsToAvoidText),
+    [foodsToAvoidText]
+  );
+
+  const hasCompleteTargets =
+    typeof phase1Targets.targetCalories === 'number' && phase1Targets.targetCalories > 0 &&
+    typeof phase1Targets.targetProteinG === 'number' && phase1Targets.targetProteinG > 0 &&
+    typeof phase1Targets.targetCarbsG === 'number' && phase1Targets.targetCarbsG > 0 &&
+    typeof phase1Targets.targetFatG === 'number' && phase1Targets.targetFatG > 0;
 
   // Add Meal / Snack state
   const [newMealType, setNewMealType] = useState<MealType>('evening_snack');
@@ -244,8 +262,98 @@ export function MealPlannerWorkbench({
 
   const handleLoadSample = () => {
     setErrorBanner(null);
+    const unresolvedPreferences = [...preferredFoodMatches, ...excludedFoodMatches]
+      .filter((match) => match.status !== 'matched');
+    if (unresolvedPreferences.length > 0) {
+      const details = unresolvedPreferences.map((match) => {
+        const suggestions = match.suggestions.slice(0, 3)
+          .map((food) => isAr ? food.nameAr : food.nameEn).join('، ');
+        return `"${match.query}" (${match.status === 'ambiguous' ? (isAr ? 'اسم غير محدد' : 'ambiguous') : (isAr ? 'غير موجود' : 'not found')})${suggestions ? ` — ${isAr ? 'اقتراحات' : 'suggestions'}: ${suggestions}` : ''}`;
+      }).join(' | ');
+      setErrorBanner(isAr
+        ? `راجع أسماء الأطعمة قبل التوليد: ${details}. استخدم الاسم الكامل أو مرادفًا مسجلًا في قاعدة البيانات.`
+        : `Resolve food names before generating: ${details}. Use an exact catalog name or registered alias.`);
+      return;
+    }
+    const preferredIds = preferredFoodMatches.flatMap((match) => match.foodId ? [match.foodId] : []);
+    const excludedIds = excludedFoodMatches.flatMap((match) => match.foodId ? [match.foodId] : []);
+    const excludedSet = new Set(excludedIds);
+    const conflictingFoods = preferredFoodMatches.filter((match) => match.foodId && excludedSet.has(match.foodId));
+    if (conflictingFoods.length > 0) {
+      setErrorBanner(isAr
+        ? `الأطعمة التالية موجودة في قائمتي المفضلة والممنوعة معًا: ${conflictingFoods.map((match) => match.foodNameAr).join('، ')}. احذفها من إحدى القائمتين.`
+        : `These foods are both preferred and excluded: ${conflictingFoods.map((match) => match.foodNameEn).join(', ')}. Remove them from one list.`);
+      return;
+    }
+
+    const hasFoodPreferences = foodPreferencesText.trim().length > 0 || foodsToAvoidText.trim().length > 0;
+    if (!hasCompleteTargets && hasFoodPreferences) {
+      setErrorBanner(isAr
+        ? 'أدخل أهداف السعرات والبروتين والكربوهيدرات والدهون أولاً حتى لا يتم تجاهل تفضيلاتك أو إنشاء خطة غير محسوبة.'
+        : 'Enter calorie, protein, carbohydrate, and fat targets first. Food preferences cannot be applied to an unoptimized demo plan.');
+      return;
+    }
+
+    if (hasCompleteTargets) {
+      try {
+        const generated = generateTargetAwareMealPlan(phase1Targets, patientName, {
+          preferredFoodIds: preferredIds,
+          excludedFoodIds: excludedIds,
+        });
+        setPlan(generated.plan);
+        const kcalText = `${Math.round(generated.achieved.kcal)} / ${Math.round(phase1Targets.targetCalories!)} kcal`;
+        const preferenceDetails = foodPreferencesText.trim()
+          ? [
+              isAr
+                ? `استخدم ${generated.preferredFoodsUsedCount} من الأطعمة المفضلة و${generated.alternativeFoodsUsedCount} بدائل`
+                : `used ${generated.preferredFoodsUsedCount} preferred foods and ${generated.alternativeFoodsUsedCount} alternatives`,
+              generated.preferredFoodsNotUsed.length > 0
+                ? (isAr
+                    ? `لم تُستخدم بعض التفضيلات: ${generated.preferredFoodsNotUsed.map((food) => food.nameAr).join('، ')}`
+                    : `Not used: ${generated.preferredFoodsNotUsed.map((food) => food.nameEn).join(', ')}`)
+                : '',
+              generated.alternativeFoodsUsed.length > 0
+                ? (isAr
+                    ? `البدائل: ${generated.alternativeFoodsUsed.map((food) => food.nameAr).join('، ')}`
+                    : `Alternatives: ${generated.alternativeFoodsUsed.map((food) => food.nameEn).join(', ')}`)
+                : '',
+            ].filter(Boolean).join(' · ')
+          : '';
+        const fiberText = generated.achieved.fiber !== undefined && phase1Targets.targetFiberG
+          ? ` · ${isAr ? 'ألياف' : 'Fiber'} ${generated.achieved.fiber.toFixed(1)} / ${phase1Targets.targetFiberG.toFixed(1)}g`
+          : '';
+        const macroText = `P ${generated.achieved.protein.toFixed(1)}g · C ${generated.achieved.carbs.toFixed(1)}g · F ${generated.achieved.fat.toFixed(1)}g${fiberText}${preferenceDetails ? ` · ${preferenceDetails}` : ''}`;
+        const formatDelta = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(1)}`;
+        const targetGapText = [
+          `kcal ${formatDelta(generated.difference.kcal)}`,
+          `P ${formatDelta(generated.difference.protein)}g`,
+          `C ${formatDelta(generated.difference.carbs)}g`,
+          `F ${formatDelta(generated.difference.fat)}g`,
+          ...(generated.difference.fiber !== undefined ? [`Fiber ${formatDelta(generated.difference.fiber)}g`] : []),
+        ].join(' · ');
+        showNotice(
+          isAr
+            ? generated.withinTolerance
+              ? `تم إنشاء خطة متنوعة محسوبة: ${kcalText} — ${macroText}`
+              : `أفضل نتيجة من بحث تقريبي (${generated.searchRestarts} محاولة): ${kcalText} — ${macroText}. الفروق عن المستهدف: ${targetGapText}. عدم الوصول لا يثبت استحالة تحقيق الأهداف؛ راجع القيود والأصناف قبل اعتماد الخطة.`
+            : generated.withinTolerance
+              ? `Fresh optimized plan: ${kcalText} — ${macroText}`
+              : `Best result from a heuristic search (${generated.searchRestarts} restarts): ${kcalText} — ${macroText}. Target gaps: ${targetGapText}. A missed target does not prove infeasibility; review constraints and foods before clinical use.`,
+          generated.withinTolerance ? 'success' : 'warning'
+        );
+      } catch (err) {
+        setErrorBanner(err instanceof Error ? err.message : String(err));
+      }
+      return;
+    }
+
     setPlan(createSampleEgyptianMealPlan(patientName));
-    showNotice(isAr ? 'تم تحميل نموذج الخطة الغذائية بنجاح' : 'Sample balanced meal plan loaded.');
+    showNotice(
+      isAr
+        ? 'تم تحميل نموذج توضيحي. أدخل أهداف السعرات والماكروز لتوليد خطة محسوبة.'
+        : 'Demo plan loaded. Enter calorie and macro targets to generate an optimized plan.',
+      'warning'
+    );
   };
 
   const handleNewBlankPlan = () => {
@@ -322,7 +430,7 @@ export function MealPlannerWorkbench({
               className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              <span>{isAr ? 'تحميل نموذج خطة' : 'Load Sample Plan'}</span>
+              <span>{hasCompleteTargets ? (isAr ? 'إنشاء خطة محسوبة' : 'Generate Optimized Plan') : (isAr ? 'تحميل نموذج توضيحي' : 'Load Demo Plan')}</span>
             </button>
 
             <button
@@ -415,6 +523,62 @@ export function MealPlannerWorkbench({
             )}
           </div>
         </div>
+
+        {/* Optional food preferences: exact bilingual names and registered catalog aliases only. */}
+        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 lg:grid-cols-2">
+          <div>
+            <label htmlFor="meal-plan-preferred-foods" className="mb-1 block text-[11px] font-semibold text-slate-700">
+              {isAr ? 'الأطعمة المفضلة أو المتاحة لديك' : 'Preferred or currently available foods'}
+            </label>
+            <textarea
+              id="meal-plan-preferred-foods"
+              value={foodPreferencesText}
+              onChange={(e) => setFoodPreferencesText(e.target.value)}
+              rows={3}
+              placeholder={isAr ? 'مثال: أرز أبيض مطبوخ، فراخ مشوية، زبادي... (افصل بين الأصناف بفاصلة عربية أو سطر جديد)' : 'e.g. cooked white rice, grilled chicken, yogurt... (separate foods with semicolons or new lines)'}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none"
+            />
+            <p className="mt-1 text-[10px] text-slate-500">
+              {isAr
+                ? 'يعطي المحرك أولوية لهذه الأصناف بين الخطط القريبة من الأفضل التي تحقق أهداف السعرات والماكروز. إذا لم يجد خطة تحقق جميع الأهداف، يعرض أفضل نتيجة تقريبية والفروق بوضوح؛ ولا يضمن استخدام كل الأصناف.'
+                : 'The optimizer favors these foods among near-optimal plans that meet all calorie and macro tolerances. If no target-compliant plan is found, it reports the best heuristic result and exact gaps. Not every preferred food is guaranteed to appear; exact catalog names and registered aliases are matched, and ambiguous names are never guessed.'}
+            </p>
+            {preferredFoodMatches.length > 0 && (
+              <p className="mt-1 text-[10px] font-medium text-emerald-700">
+                {isAr ? 'تم التعرف على: ' : 'Recognized: '}
+                {preferredFoodMatches.filter((match) => match.status === 'matched')
+                  .map((match) => isAr ? match.foodNameAr : match.foodNameEn).join('، ') || (isAr ? 'لا يوجد بعد' : 'None yet')}
+              </p>
+            )}
+          </div>
+          <div>
+            <label htmlFor="meal-plan-excluded-foods" className="mb-1 block text-[11px] font-semibold text-slate-700">
+              {isAr ? 'أصناف محددة من قاعدة البيانات لاستبعادها' : 'Specific catalog foods to exclude'}
+            </label>
+            <textarea
+              id="meal-plan-excluded-foods"
+              value={foodsToAvoidText}
+              onChange={(e) => setFoodsToAvoidText(e.target.value)}
+              rows={3}
+              placeholder={isAr ? 'مثال: فول سوداني، جمبري... (افصل بين الأصناف بفاصلة عربية أو سطر جديد)' : 'e.g. peanuts; shrimp... (separate foods with semicolons or new lines)'}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none"
+            />
+            <p className="mt-1 text-[10px] text-slate-500">
+              {isAr
+                ? 'يتم استبعاد الصنف المسجل المطابق فقط. هذا الحقل لا يكشف مسببات الحساسية داخل الأطعمة المركبة أو المكونات غير المذكورة، ولا يضمن سلامة الخطة عند وجود حساسية أو قيد طبي. لا تستخدمه بديلًا عن تقييم الحساسية ومراجعة الخطة سريريًا.'
+                : 'Only the exact matched catalog food is excluded. This field cannot detect allergens inside composite foods or undeclared ingredients and cannot guarantee allergy safety. Do not use it as a substitute for a verified allergy assessment and clinical review.'}
+            </p>
+            {excludedFoodMatches.length > 0 && (
+              <p className="mt-1 text-[10px] font-medium text-rose-700">
+                {isAr ? 'سيتم استبعاد: ' : 'Will exclude: '}
+                {excludedFoodMatches.filter((match) => match.status === 'matched')
+                  .map((match) => isAr ? match.foodNameAr : match.foodNameEn).join('، ') || (isAr ? 'لا يوجد بعد' : 'None yet')}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Allergy and dietary suitability controls are temporarily hidden until the catalog review is complete. */}
 
         {/* Status / Error notifications */}
         {statusMessage && (

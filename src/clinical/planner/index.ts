@@ -6,3 +6,4 @@
 export * from './types';
 export * from './planner-engine';
 export * from './storage';
+export * from './optimizer';

@@ -229,6 +229,55 @@ export interface FoodPortion {
   isDefaultServing: boolean;
 }
 
+export type FoodAllergenId =
+  | 'milk'
+  | 'eggs'
+  | 'fish'
+  | 'crustacean_shellfish'
+  | 'tree_nuts'
+  | 'peanuts'
+  | 'wheat'
+  | 'soy'
+  | 'sesame';
+
+export type FoodDietaryRestrictionId =
+  | 'vegetarian'
+  | 'vegan'
+  | 'pescatarian'
+  | 'gluten_free'
+  | 'lactose_free'
+  | 'halal';
+
+export interface FoodDietaryAssessment {
+  /** Only reviewed profiles may be used when a dietary restriction is active. */
+  status: 'reviewed' | 'unreviewed';
+  /** Restrictions the food has been affirmatively reviewed as suitable for. */
+  suitableFor: FoodDietaryRestrictionId[];
+  /** Both ingredient identity and cross-contact must be explicitly reviewed. */
+  ingredientReviewComplete?: boolean;
+  crossContactReviewed?: boolean;
+  /** Human-readable source/evidence and reviewer audit trail required at runtime. */
+  evidenceNote?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+}
+
+export interface FoodAllergenAssessment {
+  /** Only 'reviewed' profiles may be used when an allergy filter is active. */
+  status: 'reviewed' | 'unreviewed';
+  /** Allergens confirmed as present in the food. */
+  contains: FoodAllergenId[];
+  /** Explicit list of potential cross-contact/source warnings; [] means reviewed none. */
+  mayContain?: FoodAllergenId[];
+  /** Both ingredients and cross-contact must be explicitly reviewed before use. */
+  ingredientReviewComplete?: boolean;
+  crossContactReviewed?: boolean;
+  /** Human-readable source/evidence and reviewer audit trail required at runtime. */
+  evidenceNote?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+}
+
 /**
  * Master Food Item record with clear provenance separation.
  */
@@ -251,6 +300,10 @@ export interface FoodItemRecord {
   nutrients100g: FoodNutrientProfile100g;
   portions: FoodPortion[];
   tags?: string[];
+  /** Missing/unreviewed means allergen safety is unknown, never assumed safe. */
+  allergenAssessment?: FoodAllergenAssessment;
+  /** Missing/unreviewed means dietary suitability is unknown, never assumed suitable. */
+  dietaryAssessment?: FoodDietaryAssessment;
   notesAr?: string;
   notesEn?: string;
   createdAt?: string;
