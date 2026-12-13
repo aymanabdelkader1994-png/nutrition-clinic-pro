@@ -292,12 +292,12 @@ function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: numb
       without.protein -= subset[i].perGram.protein * current;
       without.carbs -= subset[i].perGram.carbs * current;
       without.fat -= subset[i].perGram.fat * current;
-      const fiberWithout = without.fiber;
-      if (fiberWithout !== undefined && subset[i].perGram.fiber !== undefined) {
-        without.fiber = fiberWithout - subset[i].perGram.fiber * current;
-      }
-
       const p = subset[i].perGram;
+      const fiberWithout = without.fiber;
+      const foodFiberPerGram = p.fiber;
+      if (fiberWithout !== undefined && foodFiberPerGram !== undefined) {
+        without.fiber = fiberWithout - foodFiberPerGram * current;
+      }
       const fiberNumerator = target.fiber !== undefined && without.fiber !== undefined && p.fiber !== undefined
         ? weights.fiber! ** 2 * p.fiber * (target.fiber - without.fiber)
         : 0;
