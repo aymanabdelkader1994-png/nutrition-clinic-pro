@@ -46,11 +46,12 @@ export interface FoodPreferenceMatch {
 /** Exact bilingual name/tag matching; fuzzy results are suggestions, never silently chosen. */
 export function resolveFoodPreferenceText(input: string): FoodPreferenceMatch[] {
   const queries = input.split(/[،,;؛\n]+/).map((value) => value.trim()).filter(Boolean);
+  const eligibleIds = new Set(buildCandidates().map((candidate) => candidate.food.id));
   return queries.map((query) => {
     const ar = normalizeArabicText(query);
     const en = normalizeEnglishText(query);
     const searchResults = searchFoodCatalog(query);
-    const exact = searchResults.filter((food) => {
+    const exact = searchResults.filter((food) => eligibleIds.has(food.id) && (() => {
       const exactName =
         (ar.length > 0 && normalizeArabicText(food.nameAr) === ar) ||
         (en.length > 0 && normalizeEnglishText(food.nameEn) === en);
@@ -59,7 +60,7 @@ export function resolveFoodPreferenceText(input: string): FoodPreferenceMatch[] 
         (en.length > 0 && normalizeEnglishText(tag) === en)
       );
       return exactName || exactAlias;
-    });
+    })());
     const unique = Array.from(new Map(exact.map((food) => [food.id, food])).values());
     const suggestions = searchResults.slice(0, 4).map((food) => ({
       id: food.id, nameEn: food.nameEn, nameAr: food.nameAr,
@@ -273,7 +274,7 @@ export function generateTargetAwareMealPlan(
     throw new Error('Not enough foods with complete analytical macros are available for optimization.');
   }
 
-  const ranked: Array<{ subset: Candidate[]; grams: number[]; actual: MacroVector; score: number }> = [];
+  const ranked: Array<{ subset: Candidate[]; grams: number[]; actual: MacroVector; score: number; preferenceCount: number }> = [];
   const restartCount = 72;
   const preferredCandidates = candidates.filter((candidate) => preferredFoodIds.has(candidate.food.id));
   const subsetSize = Math.min(16, Math.max(10, Math.min(12, preferredCandidates.length + 6)), candidates.length);
