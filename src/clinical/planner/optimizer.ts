@@ -148,10 +148,23 @@ export function foodMatchesAllergenRestrictions(
 ): boolean {
   if (excludedAllergens.length === 0) return true;
   const assessment = food.allergenAssessment;
-  if (!assessment || assessment.status !== 'reviewed') return false;
+  // "Reviewed" alone is not enough: the ingredient list AND cross-contact
+  // status must both have been explicitly assessed with an auditable source.
+  if (
+    !assessment ||
+    assessment.status !== 'reviewed' ||
+    assessment.ingredientReviewComplete !== true ||
+    assessment.crossContactReviewed !== true ||
+    !Array.isArray(assessment.contains) ||
+    !Array.isArray(assessment.mayContain) ||
+    !assessment.evidenceNote?.trim() ||
+    !assessment.reviewedBy?.trim() ||
+    !assessment.reviewedAt ||
+    !Number.isFinite(Date.parse(assessment.reviewedAt))
+  ) return false;
   const documentedAllergens = new Set([
     ...assessment.contains,
-    ...(assessment.mayContain ?? []),
+    ...assessment.mayContain,
   ]);
   return !excludedAllergens.some((allergen) => documentedAllergens.has(allergen));
 }
@@ -166,7 +179,19 @@ export function foodMatchesDietaryRestrictions(
 ): boolean {
   if (restrictions.length === 0) return true;
   const assessment = food.dietaryAssessment;
-  if (!assessment || assessment.status !== 'reviewed') return false;
+  // Suitability requires traceable ingredient review and cross-contact review;
+  // a bare "reviewed" flag must never silently certify a restrictive diet.
+  if (
+    !assessment ||
+    assessment.status !== 'reviewed' ||
+    assessment.ingredientReviewComplete !== true ||
+    assessment.crossContactReviewed !== true ||
+    !Array.isArray(assessment.suitableFor) ||
+    !assessment.evidenceNote?.trim() ||
+    !assessment.reviewedBy?.trim() ||
+    !assessment.reviewedAt ||
+    !Number.isFinite(Date.parse(assessment.reviewedAt))
+  ) return false;
   const suitableFor = new Set(assessment.suitableFor);
   return restrictions.every((restriction) => suitableFor.has(restriction));
 }
