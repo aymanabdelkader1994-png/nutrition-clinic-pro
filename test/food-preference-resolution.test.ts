@@ -1,9 +1,31 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { getFoodItemById } from '../src/clinical/food/food-database';
+import { getAllFoodItems, getFoodItemById } from '../src/clinical/food/food-database';
+import { generateTargetAwareMealPlan } from '../src/clinical/planner/optimizer';
 import { resolveFoodPreferenceText } from '../src/clinical/planner/optimizer';
 
 describe('Food preference list parsing', () => {
+  it('keeps core protein and fat options when many preferred fruits are supplied', () => {
+    const fruitPreferences = getAllFoodItems()
+      .filter((food) => food.primaryExchangeCategoryId === 'fruit' && food.compositionBasis === 'analytical_table')
+      .slice(0, 8)
+      .map((food) => food.id);
+    assert.equal(fruitPreferences.length, 8);
+
+    const generated = generateTargetAwareMealPlan(
+      { targetCalories: 1800, targetProteinG: 100, targetCarbsG: 170, targetFatG: 80 },
+      'Test Patient',
+      { preferredFoodIds: fruitPreferences, randomSeed: 1711 }
+    );
+    const items = generated.plan.meals.flatMap((meal) => meal.items);
+    const foodIds = items.map((item) => item.foodId);
+    assert.equal(new Set(foodIds).size, foodIds.length, 'a catalog food must not be duplicated to bypass its per-food gram cap');
+    const usedFoods = items.map((item) => getFoodItemById(item.foodId)).filter(Boolean);
+    assert.ok(usedFoods.some((food) => food!.primaryExchangeCategoryId.startsWith('meat_') ||
+      food!.primaryExchangeCategoryId === 'plant_protein_legumes'));
+    assert.ok(usedFoods.some((food) => food!.primaryExchangeCategoryId === 'fat'));
+  });
+
   it('preserves English commas inside exact catalog names in semicolon-separated lists', () => {
     const tuna = getFoodItemById('food_tuna_canned_water');
     const bread = getFoodItemById('food_bread_baladi_baked');
