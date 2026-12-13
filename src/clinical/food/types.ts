@@ -253,7 +253,13 @@ export interface FoodDietaryAssessment {
   status: 'reviewed' | 'unreviewed';
   /** Restrictions the food has been affirmatively reviewed as suitable for. */
   suitableFor: FoodDietaryRestrictionId[];
+  /** Both ingredient identity and cross-contact must be explicitly reviewed. */
+  ingredientReviewComplete?: boolean;
+  crossContactReviewed?: boolean;
+  /** Human-readable source/evidence and reviewer audit trail required at runtime. */
   evidenceNote?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
 }
 
 export interface FoodAllergenAssessment {
@@ -261,9 +267,15 @@ export interface FoodAllergenAssessment {
   status: 'reviewed' | 'unreviewed';
   /** Allergens confirmed as present in the food. */
   contains: FoodAllergenId[];
-  /** Potential cross-contact or source warnings documented by the reviewer. */
+  /** Explicit list of potential cross-contact/source warnings; [] means reviewed none. */
   mayContain?: FoodAllergenId[];
+  /** Both ingredients and cross-contact must be explicitly reviewed before use. */
+  ingredientReviewComplete?: boolean;
+  crossContactReviewed?: boolean;
+  /** Human-readable source/evidence and reviewer audit trail required at runtime. */
   evidenceNote?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
 }
 
 /**
