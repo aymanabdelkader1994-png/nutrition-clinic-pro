@@ -22,6 +22,7 @@ import {
   createSampleEgyptianMealPlan,
   deleteSavedMealPlan,
   formatLocalCalendarDate,
+  generateTargetAwareMealPlan,
   getMealPlanStorageStatus,
   getSavedMealPlans,
   removeMealItem,
@@ -290,6 +291,37 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       assert.equal(saved[0].id, sample.id);
       assert.equal(deleteSavedMealPlan(sample.id), true);
       assert.equal(getSavedMealPlans().length, 0);
+    });
+  });
+
+  describe('Target-aware meal-plan generation', () => {
+    it('uses the analytical catalog and never inserts exchange-only or incomplete macro records', () => {
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient');
+      const items = generated.plan.meals.flatMap((meal) => meal.items);
+
+      assert.ok(generated.eligibleFoodCount > 8);
+      assert.ok(items.length > 0);
+      assert.ok(generated.plan.patientName === 'Test Patient');
+
+      for (const item of items) {
+        const food = resolveMealPlanItemFood(item);
+        assert.ok(food, `Generated food ${item.foodId} must resolve from the catalog`);
+        assert.notEqual(food.compositionBasis, 'exchange_only');
+        assert.notEqual(item.nutrients.caloriesKcal, null);
+        assert.notEqual(item.nutrients.proteinG, null);
+        assert.notEqual(item.nutrients.carbsG, null);
+        assert.notEqual(item.nutrients.fatG, null);
+      }
+
+      const analysis = calculateDailyMealPlanAnalysis(generated.plan, sampleTargets);
+      assert.equal(analysis.dailySummary.caloriesKcal.isComplete, true);
+      assert.equal(analysis.dailySummary.proteinG.isComplete, true);
+      assert.equal(analysis.dailySummary.carbsG.isComplete, true);
+      assert.equal(analysis.dailySummary.fatG.isComplete, true);
+      assert.ok(Number.isFinite(generated.difference.kcal));
+      assert.ok(Number.isFinite(generated.difference.protein));
+      assert.ok(Number.isFinite(generated.difference.carbs));
+      assert.ok(Number.isFinite(generated.difference.fat));
     });
   });
 
