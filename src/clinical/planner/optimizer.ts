@@ -32,6 +32,8 @@ type Candidate = {
 export interface MealPlanFoodPreferences {
   preferredFoodIds?: string[];
   excludedFoodIds?: string[];
+  /** Optional deterministic seed for repeatable tests and reproducible plans. */
+  randomSeed?: number;
 }
 
 export interface FoodPreferenceMatch {
@@ -139,10 +141,21 @@ function buildCandidates(excludedFoodIds: Set<string> = new Set()): Candidate[] 
     }));
 }
 
-function shuffle<T>(values: T[]): T[] {
+function createSeededRandom(seed: number): () => number {
+  let state = Math.trunc(seed) >>> 0;
+  return () => {
+    state = (state + 0x6D2B79F5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(values: T[], random: () => number = Math.random): T[] {
   const result = [...values];
   for (let i = result.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
@@ -248,15 +261,15 @@ function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: numb
   return { grams: practicalGrams, actual, score: score(actual, target) };
 }
 
-function mealIndexFor(food: FoodItemRecord): number {
+function mealIndexFor(food: FoodItemRecord, random: () => number = Math.random): number {
   const exchange = food.primaryExchangeCategoryId;
-  if (exchange === 'fruit' || exchange.startsWith('milk_')) return Math.random() < 0.5 ? 1 : 3;
+  if (exchange === 'fruit' || exchange.startsWith('milk_')) return random() < 0.5 ? 1 : 3;
   if (exchange === 'meat_lean' || exchange === 'meat_medium_fat' || exchange === 'meat_high_fat' || exchange === 'plant_protein_legumes') {
-    return Math.random() < 0.5 ? 2 : 4;
+    return random() < 0.5 ? 2 : 4;
   }
-  if (exchange === 'starch') return Math.random() < 0.5 ? 0 : 2;
+  if (exchange === 'starch') return random() < 0.5 ? 0 : 2;
   if (exchange === 'vegetable_non_starchy' || exchange === 'fat') return Math.random() < 0.5 ? 2 : 4;
-  return Math.floor(Math.random() * 5);
+  return Math.floor(random() * 5);
 }
 
 /**
@@ -269,7 +282,7 @@ export function generateTargetAwareMealPlan(
   preferences: MealPlanFoodPreferences = {}
 ): GeneratedMealPlanResult {
   const target = targetVector(targets);
-  const excludedFoodIds = new Set(preferences.excludedFoodIds ?? []);
+  const random = preferences.randomSeed === undefined ? Math.random : createSeededRandom(preferences.randomSeed);\n  const excludedFoodIds = new Set(preferences.excludedFoodIds ?? []);
   const preferredFoodIds = new Set(preferences.preferredFoodIds ?? []);
   const candidates = buildCandidates(excludedFoodIds);
   if (candidates.length < 6) {
@@ -291,9 +304,9 @@ export function generateTargetAwareMealPlan(
         if (category === 'dairy') return exchange.startsWith('milk_');
         return exchange === category;
       });
-      return shuffle(pool).slice(0, category === 'protein' ? 2 : 1);
+      return shuffle(pool, random).slice(0, category === 'protein' ? 2 : 1);
     };
-    const preferencePicks = shuffle(preferredCandidates).slice(0, Math.min(8, subsetSize));
+    const preferencePicks = shuffle(preferredCandidates, random).slice(0, Math.min(8, subsetSize));
     const stratified = [
       ...preferencePicks,
       ...chooseCategory('starch'),
@@ -304,7 +317,7 @@ export function generateTargetAwareMealPlan(
       ...chooseCategory('fat'),
     ];
     const selectedIds = new Set(stratified.map((candidate) => candidate.food.id));
-    const fill = shuffle(candidates.filter((candidate) => !selectedIds.has(candidate.food.id)));
+    const fill = shuffle(candidates.filter((candidate) => !selectedIds.has(candidate.food.id)), random);
     const subset = [...stratified, ...fill].slice(0, subsetSize);
     const result = optimizeSubset(subset, target);
     const preferenceCount = subset.reduce((count, candidate, index) =>
@@ -322,7 +335,7 @@ export function generateTargetAwareMealPlan(
     .filter((candidate, index) => index < 8 && candidate.score <= bestScore + Math.max(0.05, bestScore * 0.08));
   const toleranceMet = nearOptimal.filter((candidate) => isWithinTargetTolerance(candidate.actual, target));
   const selectionPool = toleranceMet.length > 0 ? toleranceMet : nearOptimal;
-  const best = selectionPool[Math.floor(Math.random() * selectionPool.length)];
+  const best = selectionPool[Math.floor(random() * selectionPool.length)];
 
   let plan = createDailyMealPlan({
     titleEn: 'Personalized Optimized Daily Meal Plan',
@@ -334,7 +347,7 @@ export function generateTargetAwareMealPlan(
     const grams = best.grams[i];
     if (grams <= 0) continue;
     const food = best.subset[i].food;
-    const meal = plan.meals[mealIndexFor(food)];
+    const meal = plan.meals[mealIndexFor(food, random)];
     const item = resolveMealPlanItem({ food, selectedPortionId: 'grams', quantity: grams });
     plan = addItemToMeal(plan, meal.id, item);
   }
