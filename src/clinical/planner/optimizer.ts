@@ -217,7 +217,10 @@ function targetVector(targets: MealPlanTargetInputs): MacroVector {
     throw new Error('Fiber target must be a finite non-negative number when provided.');
   }
   return {
-    ...values,
+    kcal: targets.targetCalories!,
+    protein: targets.targetProteinG!,
+    carbs: targets.targetCarbsG!,
+    fat: targets.targetFatG!,
     ...(typeof fiberTarget === 'number' && fiberTarget > 0 ? { fiber: fiberTarget } : {}),
   };
 }
@@ -289,8 +292,9 @@ function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: numb
       without.protein -= subset[i].perGram.protein * current;
       without.carbs -= subset[i].perGram.carbs * current;
       without.fat -= subset[i].perGram.fat * current;
-      if (without.fiber !== undefined && subset[i].perGram.fiber !== undefined) {
-        without.fiber -= subset[i].perGram.fiber * current;
+      const fiberWithout = without.fiber;
+      if (fiberWithout !== undefined && subset[i].perGram.fiber !== undefined) {
+        without.fiber = fiberWithout - subset[i].perGram.fiber * current;
       }
 
       const p = subset[i].perGram;
