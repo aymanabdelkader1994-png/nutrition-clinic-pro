@@ -1,8 +1,31 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { getAllFoodItems, getFoodItemById } from '../src/clinical/food/food-database';
-import { foodMatchesAllergenRestrictions, foodMatchesDietaryRestrictions, generateTargetAwareMealPlan } from '../src/clinical/planner/optimizer';
+import { foodMatchesAllergenRestrictions, foodMatchesDietaryRestrictions, generateTargetAwareMealPlan, getMaximumFoodGrams } from '../src/clinical/planner/optimizer';
 import { resolveFoodPreferenceText } from '../src/clinical/planner/optimizer';
+
+describe('Food-specific optimizer quantity ceilings', () => {
+  it('does not apply the meat ceiling to cheeses stored in the meat exchange group', () => {
+    const quraish = getFoodItemById('food_cheese_quraish_egyptian');
+    const feta = getFoodItemById('food_meat_rp_mt_184');
+    const chicken = getFoodItemById('food_chicken_breast_grilled_skinless');
+    const rice = getFoodItemById('food_rice_white_cooked');
+    const oliveOil = getFoodItemById('food_oil_olive_extra_virgin');
+    assert.ok(quraish);
+    assert.ok(feta);
+    assert.ok(chicken);
+    assert.ok(rice);
+    assert.ok(oliveOil);
+
+    assert.equal(getMaximumFoodGrams(quraish), 250,
+      'fresh lean Quraish/cottage cheese uses its own search ceiling');
+    assert.equal(getMaximumFoodGrams(feta), 120,
+      'higher-fat cheeses must not inherit the 300g meat ceiling');
+    assert.equal(getMaximumFoodGrams(chicken), 300);
+    assert.equal(getMaximumFoodGrams(rice), 400);
+    assert.equal(getMaximumFoodGrams(oliveOil), 45);
+  });
+});
 
 describe('Food preference list parsing', () => {
   it('keeps core protein and fat options when many preferred fruits are supplied', () => {
