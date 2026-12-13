@@ -308,6 +308,16 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       assert.equal(unknown[0].foodId, undefined);
     });
 
+    it('produces reproducible food selections and quantities when a seed is supplied', () => {
+      const first = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 417 });
+      const second = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 417 });
+      const signature = (plan: typeof first.plan) => plan.meals.flatMap((meal) =>
+        meal.items.map((item) => ({ foodId: item.foodId, grams: item.resolvedGramWeight }))
+      );
+      assert.deepEqual(signature(first.plan), signature(second.plan));
+      assert.equal(first.withinTolerance, second.withinTolerance);
+    });
+
     it('never includes an explicitly excluded food in an optimized plan', () => {
       const bread = getFoodItemById('food_bread_baladi_baked')!;
       const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', {
@@ -320,7 +330,7 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
 
   describe('Target-aware meal-plan generation', () => {
     it('uses the analytical catalog and never inserts exchange-only or incomplete macro records', () => {
-      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient');
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 20261213 });
       const items = generated.plan.meals.flatMap((meal) => meal.items);
 
       assert.ok(generated.eligibleFoodCount > 8);
