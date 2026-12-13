@@ -21,6 +21,8 @@ type MacroVector = {
   protein: number;
   carbs: number;
   fat: number;
+  /** Present only when a positive fiber target is configured and fully assayed foods are used. */
+  fiber?: number;
 };
 
 type Candidate = {
@@ -128,7 +130,10 @@ function maximumGrams(food: FoodItemRecord): number {
   return 250;
 }
 
-function buildCandidates(excludedFoodIds: Set<string> = new Set()): Candidate[] {
+function buildCandidates(
+  excludedFoodIds: Set<string> = new Set(),
+  requireFiberData = false
+): Candidate[] {
   return getAllFoodItems()
     .filter((food) => {
       const n = food.nutrients100g;
@@ -145,6 +150,8 @@ function buildCandidates(excludedFoodIds: Set<string> = new Set()): Candidate[] 
         !finiteNonNegative(n.fatG)
       ) return false;
       if (n.caloriesKcal <= 0 || (n.proteinG === 0 && n.carbsG === 0 && n.fatG === 0)) return false;
+      // A configured fiber target must never treat an unassayed fiber value as zero.
+      if (requireFiberData && !finiteNonNegative(n.fiberG)) return false;
 
       // Do not suggest uncooked meat, grains, or legumes as ready-to-eat foods.
       const group = food.foodGroupId.toLowerCase();
@@ -164,6 +171,9 @@ function buildCandidates(excludedFoodIds: Set<string> = new Set()): Candidate[] 
         protein: food.nutrients100g.proteinG! / 100,
         carbs: food.nutrients100g.carbsG! / 100,
         fat: food.nutrients100g.fatG! / 100,
+        ...(finiteNonNegative(food.nutrients100g.fiberG)
+          ? { fiber: food.nutrients100g.fiberG / 100 }
+          : {}),
       },
       maxGrams: maximumGrams(food),
     }));
@@ -201,18 +211,30 @@ function targetVector(targets: MealPlanTargetInputs): MacroVector {
       throw new Error(`A valid positive Phase 1 ${key} target is required to generate a balanced plan.`);
     }
   }
-  return values as MacroVector;
+  const fiberTarget = targets.targetFiberG;
+  if (fiberTarget !== undefined && fiberTarget !== null &&
+      (typeof fiberTarget !== 'number' || !Number.isFinite(fiberTarget) || fiberTarget < 0)) {
+    throw new Error('Fiber target must be a finite non-negative number when provided.');
+  }
+  return {
+    ...values,
+    ...(typeof fiberTarget === 'number' && fiberTarget > 0 ? { fiber: fiberTarget } : {}),
+  };
 }
 
 function totals(candidates: Candidate[], grams: number[]): MacroVector {
+  const hasCompleteFiber = candidates.every((candidate) => typeof candidate.perGram.fiber === 'number');
   return candidates.reduce<MacroVector>((sum, candidate, index) => {
     const amount = grams[index] ?? 0;
     sum.kcal += candidate.perGram.kcal * amount;
     sum.protein += candidate.perGram.protein * amount;
     sum.carbs += candidate.perGram.carbs * amount;
     sum.fat += candidate.perGram.fat * amount;
+    if (hasCompleteFiber && sum.fiber !== undefined && candidate.perGram.fiber !== undefined) {
+      sum.fiber += candidate.perGram.fiber * amount;
+    }
     return sum;
-  }, { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+  }, { kcal: 0, protein: 0, carbs: 0, fat: 0, ...(hasCompleteFiber ? { fiber: 0 } : {}) });
 }
 
 function score(actual: MacroVector, target: MacroVector): number {
@@ -227,7 +249,11 @@ function score(actual: MacroVector, target: MacroVector): number {
   const proteinOverPenalty = actual.protein > target.protein
     ? Math.pow((actual.protein - target.protein) / Math.max(0.5, target.protein * 0.01), 2) * 20
     : 0;
-  return errors.kcal ** 2 + errors.protein ** 2 + errors.carbs ** 2 + errors.fat ** 2 + proteinOverPenalty;
+  const fiberError = target.fiber !== undefined && actual.fiber !== undefined
+    ? ((actual.fiber - target.fiber) / Math.max(2, target.fiber * 0.1)) ** 2
+    : 0;
+  return errors.kcal ** 2 + errors.protein ** 2 + errors.carbs ** 2 + errors.fat ** 2 +
+    fiberError + proteinOverPenalty;
 }
 
 function isWithinTargetTolerance(actual: MacroVector, target: MacroVector): boolean {
@@ -236,7 +262,9 @@ function isWithinTargetTolerance(actual: MacroVector, target: MacroVector): bool
     Math.abs(actual.protein - target.protein) <= Math.max(1, target.protein * 0.02) &&
     actual.protein - target.protein <= 1 &&
     Math.abs(actual.carbs - target.carbs) <= Math.max(2, target.carbs * 0.02) &&
-    Math.abs(actual.fat - target.fat) <= Math.max(1, target.fat * 0.02)
+    Math.abs(actual.fat - target.fat) <= Math.max(1, target.fat * 0.02) &&
+    (target.fiber === undefined ||
+      (actual.fiber !== undefined && Math.abs(actual.fiber - target.fiber) <= Math.max(2, target.fiber * 0.1)))
   );
 }
 
@@ -246,6 +274,7 @@ function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: numb
     protein: 1 / Math.max(1, target.protein * 0.02),
     carbs: 1 / Math.max(2, target.carbs * 0.02),
     fat: 1 / Math.max(1, target.fat * 0.02),
+    ...(target.fiber !== undefined ? { fiber: 1 / Math.max(2, target.fiber * 0.1) } : {}),
   };
   const grams = subset.map(() => 0);
 
@@ -260,18 +289,29 @@ function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: numb
       without.protein -= subset[i].perGram.protein * current;
       without.carbs -= subset[i].perGram.carbs * current;
       without.fat -= subset[i].perGram.fat * current;
+      if (without.fiber !== undefined && subset[i].perGram.fiber !== undefined) {
+        without.fiber -= subset[i].perGram.fiber * current;
+      }
 
       const p = subset[i].perGram;
+      const fiberNumerator = target.fiber !== undefined && without.fiber !== undefined && p.fiber !== undefined
+        ? weights.fiber! ** 2 * p.fiber * (target.fiber - without.fiber)
+        : 0;
+      const fiberDenominator = target.fiber !== undefined && p.fiber !== undefined
+        ? (weights.fiber! * p.fiber) ** 2
+        : 0;
       const numerator =
         weights.kcal ** 2 * p.kcal * (target.kcal - without.kcal) +
         weights.protein ** 2 * p.protein * (target.protein - without.protein) +
         weights.carbs ** 2 * p.carbs * (target.carbs - without.carbs) +
-        weights.fat ** 2 * p.fat * (target.fat - without.fat);
+        weights.fat ** 2 * p.fat * (target.fat - without.fat) +
+        fiberNumerator;
       const denominator =
         (weights.kcal * p.kcal) ** 2 +
         (weights.protein * p.protein) ** 2 +
         (weights.carbs * p.carbs) ** 2 +
-        (weights.fat * p.fat) ** 2;
+        (weights.fat * p.fat) ** 2 +
+        fiberDenominator;
 
       if (denominator <= 0) continue;
       const next = Math.max(0, Math.min(subset[i].maxGrams, numerator / denominator));
@@ -334,7 +374,7 @@ export function generateTargetAwareMealPlan(
   const random = preferences.randomSeed === undefined ? Math.random : createSeededRandom(preferences.randomSeed);
   const excludedFoodIds = new Set(preferences.excludedFoodIds ?? []);
   const preferredFoodIds = new Set(preferences.preferredFoodIds ?? []);
-  const candidates = buildCandidates(excludedFoodIds);
+  const candidates = buildCandidates(excludedFoodIds, target.fiber !== undefined);
   if (candidates.length < 6) {
     throw new Error('Not enough foods with complete analytical macros are available for optimization.');
   }
@@ -436,6 +476,9 @@ export function generateTargetAwareMealPlan(
     protein: finalAnalysis.dailySummary.proteinG.completeTotal ?? Number.NaN,
     carbs: finalAnalysis.dailySummary.carbsG.completeTotal ?? Number.NaN,
     fat: finalAnalysis.dailySummary.fatG.completeTotal ?? Number.NaN,
+    ...(target.fiber !== undefined
+      ? { fiber: finalAnalysis.dailySummary.fiberG.completeTotal ?? Number.NaN }
+      : {}),
   };
 
   if (!Object.values(achieved).every(Number.isFinite)) {
@@ -447,6 +490,7 @@ export function generateTargetAwareMealPlan(
     protein: achieved.protein - target.protein,
     carbs: achieved.carbs - target.carbs,
     fat: achieved.fat - target.fat,
+    ...(target.fiber !== undefined ? { fiber: achieved.fiber! - target.fiber } : {}),
   };
   const withinTolerance = isWithinTargetTolerance(achieved, target);
 
