@@ -346,6 +346,10 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       };
       const generated = generateTargetAwareMealPlan(impossibleTargets, 'Test Patient', { randomSeed: 812 });
       assert.equal(generated.withinTolerance, false);
+      assert.equal(generated.targetFeasibility, 'best_effort_not_proven_infeasible');
+      assert.equal(generated.searchStrategy, 'randomized_heuristic');
+      assert.equal(generated.searchRestarts, 72);
+      assert.ok(generated.plan.notes?.includes('does not prove'));
       assert.ok(Math.abs(generated.difference.kcal) > 50 ||
         Math.abs(generated.difference.protein) > impossibleTargets.targetProteinG! * 0.02 ||
         Math.abs(generated.difference.carbs) > impossibleTargets.targetCarbsG! * 0.02 ||
