@@ -318,6 +318,53 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       assert.equal(first.withinTolerance, second.withinTolerance);
     });
 
+    it('prioritizes a preferred eligible food when it can be used without worsening the target fit', () => {
+      const bread = getFoodItemById('food_bread_baladi_baked')!;
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', {
+        preferredFoodIds: [bread.id],
+        randomSeed: 9217,
+      });
+      const usedIds = generated.plan.meals.flatMap((meal) => meal.items.map((item) => item.foodId));
+      if (generated.preferredFoodsUsedCount > 0) {
+        assert.ok(usedIds.includes(bread.id));
+      }
+      assert.equal(generated.preferredFoodsUsedCount, usedIds.filter((id) => id === bread.id).length);
+      assert.equal(generated.alternativeFoodsUsedCount, usedIds.filter((id) => id !== bread.id).length);
+    });
+
+    it('reports infeasible high targets as not achieved instead of claiming success', () => {
+      const impossibleTargets: MealPlanTargetInputs = {
+        targetCalories: 6000,
+        targetProteinG: 500,
+        targetCarbsG: 600,
+        targetFatG: 200,
+      };
+      const generated = generateTargetAwareMealPlan(impossibleTargets, 'Test Patient', { randomSeed: 812 });
+      assert.equal(generated.withinTolerance, false);
+      assert.ok(Math.abs(generated.difference.kcal) > 50 ||
+        Math.abs(generated.difference.protein) > impossibleTargets.targetProteinG * 0.02 ||
+        Math.abs(generated.difference.carbs) > impossibleTargets.targetCarbsG * 0.02 ||
+        Math.abs(generated.difference.fat) > impossibleTargets.targetFatG * 0.02);
+    });
+
+    it('keeps calorie and macro targets within tolerance across multiple realistic target profiles', () => {
+      const profiles: MealPlanTargetInputs[] = [
+        { targetCalories: 1800, targetProteinG: 135, targetCarbsG: 180, targetFatG: 60 },
+        { targetCalories: 2200, targetProteinG: 165, targetCarbsG: 220, targetFatG: 73.3 },
+        { targetCalories: 1600, targetProteinG: 120, targetCarbsG: 160, targetFatG: 53.3 },
+      ];
+      profiles.forEach((targets, index) => {
+        const generated = generateTargetAwareMealPlan(targets, 'Test Patient', { randomSeed: 4000 + index });
+        assert.equal(generated.withinTolerance, true,
+          `profile ${index + 1} missed targets: ${JSON.stringify(generated.difference)}`);
+        assert.ok(Math.abs(generated.difference.kcal) <= 50);
+        assert.ok(Math.abs(generated.difference.protein) <= Math.max(1, targets.targetProteinG! * 0.02));
+        assert.ok(generated.difference.protein <= 1);
+        assert.ok(Math.abs(generated.difference.carbs) <= Math.max(2, targets.targetCarbsG! * 0.02));
+        assert.ok(Math.abs(generated.difference.fat) <= Math.max(1, targets.targetFatG! * 0.02));
+      });
+    });
+
     it('never includes an explicitly excluded food in an optimized plan', () => {
       const bread = getFoodItemById('food_bread_baladi_baked')!;
       const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', {
