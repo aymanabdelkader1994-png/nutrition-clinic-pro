@@ -5,7 +5,7 @@
  * Exchange-only and incomplete records are never eligible for optimization.
  */
 
-import { FoodAllergenId, FoodItemRecord } from '../food/types';
+import { FoodAllergenId, FoodDietaryRestrictionId, FoodItemRecord } from '../food/types';
 import { getAllFoodItems, searchFoodCatalog } from '../food/food-database';
 import { normalizeArabicText, normalizeEnglishText } from '../food/scaling-engine';
 import {
@@ -36,6 +36,8 @@ export interface MealPlanFoodPreferences {
   excludedFoodIds?: string[];
   /** Active allergen exclusions require a reviewed profile on every selected food. */
   excludedAllergens?: FoodAllergenId[];
+  /** Diet patterns require affirmative reviewed suitability metadata. */
+  dietaryRestrictions?: FoodDietaryRestrictionId[];
   /** Optional deterministic seed for repeatable tests and reproducible plans. */
   randomSeed?: number;
 }
@@ -154,16 +156,33 @@ export function foodMatchesAllergenRestrictions(
   return !excludedAllergens.some((allergen) => documentedAllergens.has(allergen));
 }
 
+/**
+ * Fail closed for dietary patterns: a food must be affirmatively reviewed as
+ * suitable for every selected restriction. Unknown is not treated as suitable.
+ */
+export function foodMatchesDietaryRestrictions(
+  food: FoodItemRecord,
+  restrictions: FoodDietaryRestrictionId[]
+): boolean {
+  if (restrictions.length === 0) return true;
+  const assessment = food.dietaryAssessment;
+  if (!assessment || assessment.status !== 'reviewed') return false;
+  const suitableFor = new Set(assessment.suitableFor);
+  return restrictions.every((restriction) => suitableFor.has(restriction));
+}
+
 function buildCandidates(
   excludedFoodIds: Set<string> = new Set(),
   requireFiberData = false,
-  excludedAllergens: FoodAllergenId[] = []
+  excludedAllergens: FoodAllergenId[] = [],
+  dietaryRestrictions: FoodDietaryRestrictionId[] = []
 ): Candidate[] {
   return getAllFoodItems()
     .filter((food) => {
       const n = food.nutrients100g;
       if (excludedFoodIds.has(food.id)) return false;
       if (excludedAllergens.length > 0 && !foodMatchesAllergenRestrictions(food, excludedAllergens)) return false;
+      if (dietaryRestrictions.length > 0 && !foodMatchesDietaryRestrictions(food, dietaryRestrictions)) return false;
       if (food.isCustom || food.verificationStatus === 'user_custom') return false;
       // The planner must use sourced food-composition tables only. A complete
       // macro tuple is not enough when the record itself is merely a clinic estimate
@@ -405,10 +424,15 @@ export function generateTargetAwareMealPlan(
   const excludedFoodIds = new Set(preferences.excludedFoodIds ?? []);
   const preferredFoodIds = new Set(preferences.preferredFoodIds ?? []);
   const excludedAllergens = preferences.excludedAllergens ?? [];
-  const candidates = buildCandidates(excludedFoodIds, target.fiber !== undefined, excludedAllergens);
+  const dietaryRestrictions = preferences.dietaryRestrictions ?? [];
+  const candidates = buildCandidates(excludedFoodIds, target.fiber !== undefined, excludedAllergens, dietaryRestrictions);
   if (candidates.length < 6) {
-    if (excludedAllergens.length > 0) {
-      throw new Error('Cannot generate an allergy-restricted plan safely: fewer than 6 foods have reviewed allergen profiles after exclusions. Missing or unreviewed allergen data is not treated as safe. Review and update the food catalog first.');
+    if (excludedAllergens.length > 0 || dietaryRestrictions.length > 0) {
+      const reasons = [
+        ...(excludedAllergens.length > 0 ? ['reviewed allergen profiles'] : []),
+        ...(dietaryRestrictions.length > 0 ? ['reviewed dietary-suitability profiles'] : []),
+      ].join(' and ');
+      throw new Error(`Cannot generate this restricted plan safely: fewer than 6 foods have ${reasons} after exclusions. Missing or unreviewed restriction data is not treated as safe or suitable. Review and update the food catalog first.`);
     }
     throw new Error('Not enough foods with complete analytical macros are available for optimization.');
   }
