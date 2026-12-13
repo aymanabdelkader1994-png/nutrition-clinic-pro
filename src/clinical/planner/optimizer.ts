@@ -334,13 +334,28 @@ export function generateTargetAwareMealPlan(
   ranked.sort((a, b) => a.score - b.score || b.preferenceCount - a.preferenceCount);
   if (ranked.length === 0) throw new Error('Meal-plan optimization did not produce a candidate solution.');
 
-  // Choose randomly among near-optimal candidates. This gives repeated clicks
-  // genuine food variety without selecting a materially worse macro solution.
-  const bestScore = ranked[0].score;
-  const nearOptimal = ranked
-    .filter((candidate, index) => index < 8 && candidate.score <= bestScore + Math.max(0.05, bestScore * 0.08));
-  const toleranceMet = nearOptimal.filter((candidate) => isWithinTargetTolerance(candidate.actual, target));
-  const selectionPool = toleranceMet.length > 0 ? toleranceMet : nearOptimal;
+  // First preserve clinical target tolerances. Among solutions that meet every
+  // target, prioritize the largest number of preferred foods, then keep only
+  // solutions close to the best macro fit to avoid trading away nutritional accuracy.
+  const toleranceMet = ranked.filter((candidate) => isWithinTargetTolerance(candidate.actual, target));
+  let selectionPool: typeof ranked;
+  if (toleranceMet.length > 0) {
+    const bestTolerantScore = Math.min(...toleranceMet.map((candidate) => candidate.score));
+    const tolerantNearOptimal = toleranceMet.filter(
+      (candidate) => candidate.score <= bestTolerantScore + Math.max(0.05, bestTolerantScore * 0.08)
+    );
+    const maxPreferredCount = Math.max(...tolerantNearOptimal.map((candidate) => candidate.preferenceCount));
+    selectionPool = tolerantNearOptimal
+      .filter((candidate) => candidate.preferenceCount === maxPreferredCount)
+      .slice(0, 8);
+  } else {
+    // When no candidate can meet all targets, minimize macro error first, then
+    // use preferences only as a tie-breaker among similarly poor feasible options.
+    const bestScore = ranked[0].score;
+    selectionPool = ranked.filter(
+      (candidate, index) => index < 8 && candidate.score <= bestScore + Math.max(0.05, bestScore * 0.08)
+    );
+  }
   const best = selectionPool[Math.floor(random() * selectionPool.length)];
 
   let plan = createDailyMealPlan({
