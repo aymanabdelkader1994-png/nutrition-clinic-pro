@@ -93,6 +93,17 @@ describe('Food preference list parsing', () => {
     );
   });
 
+  it('blocks diet-pattern generation until enough catalog foods have reviewed suitability profiles', () => {
+    assert.throws(
+      () => generateTargetAwareMealPlan(
+        { targetCalories: 1800, targetProteinG: 120, targetCarbsG: 180, targetFatG: 60 },
+        'Test Patient',
+        { dietaryRestrictions: ['vegan'], randomSeed: 20261217 }
+      ),
+      /fewer than 6 foods have reviewed dietary-suitability profiles/
+    );
+  });
+
   it('does not interpret an allergy phrase as a verified allergen exclusion', () => {
     const matches = resolveFoodPreferenceText('peanut allergy');
     assert.equal(matches.length, 1);
