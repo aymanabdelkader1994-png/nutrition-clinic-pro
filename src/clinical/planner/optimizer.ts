@@ -289,15 +289,36 @@ function optimizeSubset(subset: Candidate[], target: MacroVector): { grams: numb
   return { grams: practicalGrams, actual, score: score(actual, target) };
 }
 
-function mealIndexFor(food: FoodItemRecord, random: () => number = Math.random): number {
+function mealIndexFor(
+  food: FoodItemRecord,
+  currentMealItemCounts: number[],
+  random: () => number = Math.random
+): number {
   const exchange = food.primaryExchangeCategoryId;
-  if (exchange === 'fruit' || exchange.startsWith('milk_')) return random() < 0.5 ? 1 : 3;
-  if (exchange === 'meat_lean' || exchange === 'meat_medium_fat' || exchange === 'meat_high_fat' || exchange === 'plant_protein_legumes') {
-    return random() < 0.5 ? 2 : 4;
+  // Keep food placement clinically plausible while allowing eggs/dairy/fruit at
+  // breakfast and snacks. Lunch/dinner are the preferred slots for vegetables,
+  // added fats, and the main protein portions.
+  let allowedIndexes: number[];
+  if (exchange === 'fruit' || exchange.startsWith('milk_')) {
+    allowedIndexes = [0, 1, 3, 4];
+  } else if (
+    exchange === 'meat_lean' || exchange === 'meat_medium_fat' ||
+    exchange === 'meat_high_fat' || exchange === 'plant_protein_legumes'
+  ) {
+    allowedIndexes = [0, 2, 4];
+  } else if (exchange === 'starch') {
+    allowedIndexes = [0, 2, 4];
+  } else if (exchange === 'vegetable_non_starchy' || exchange === 'fat') {
+    allowedIndexes = [2, 4];
+  } else {
+    allowedIndexes = currentMealItemCounts.map((_, index) => index);
   }
-  if (exchange === 'starch') return random() < 0.5 ? 0 : 2;
-  if (exchange === 'vegetable_non_starchy' || exchange === 'fat') return random() < 0.5 ? 2 : 4;
-  return Math.floor(random() * 5);
+
+  const minimumCount = Math.min(...allowedIndexes.map((index) => currentMealItemCounts[index] ?? 0));
+  const leastLoadedIndexes = allowedIndexes.filter(
+    (index) => (currentMealItemCounts[index] ?? 0) === minimumCount
+  );
+  return leastLoadedIndexes[Math.floor(random() * leastLoadedIndexes.length)];
 }
 
 /**
@@ -394,13 +415,16 @@ export function generateTargetAwareMealPlan(
     patientName,
   });
 
+  const mealItemCounts = plan.meals.map(() => 0);
   for (let i = 0; i < best.subset.length; i += 1) {
     const grams = best.grams[i];
     if (grams <= 0) continue;
     const food = best.subset[i].food;
-    const meal = plan.meals[mealIndexFor(food, random)];
+    const mealIndex = mealIndexFor(food, mealItemCounts, random);
+    const meal = plan.meals[mealIndex];
     const item = resolveMealPlanItem({ food, selectedPortionId: 'grams', quantity: grams });
     plan = addItemToMeal(plan, meal.id, item);
+    mealItemCounts[mealIndex] += 1;
   }
 
   // Recalculate from the exact MealPlanItem records that the UI will render.
