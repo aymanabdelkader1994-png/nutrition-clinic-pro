@@ -542,7 +542,7 @@ export function MealPlannerWorkbench({
           </div>
           <div>
             <label htmlFor="meal-plan-excluded-foods" className="mb-1 block text-[11px] font-semibold text-slate-700">
-              {isAr ? 'أطعمة ممنوعة أو يجب تجنبها' : 'Foods to exclude or avoid'}
+              {isAr ? 'أصناف محددة من قاعدة البيانات لاستبعادها' : 'Specific catalog foods to exclude'}
             </label>
             <textarea
               id="meal-plan-excluded-foods"
@@ -554,8 +554,8 @@ export function MealPlannerWorkbench({
             />
             <p className="mt-1 text-[10px] text-slate-500">
               {isAr
-                ? 'هذه القائمة تستبعد الأصناف المطابقة من التوليد. أدخل الحساسية والقيود المسجلة هنا إذا لم تكن مرتبطة بالفعل بملف المريض.'
-                : 'Matching foods are excluded from generation. Enter allergies and restrictions here when they are not already linked to the patient profile.'}
+                ? 'يتم استبعاد الصنف المسجل المطابق فقط. هذا الحقل لا يكشف مسببات الحساسية داخل الأطعمة المركبة أو المكونات غير المذكورة، ولا يضمن سلامة الخطة عند وجود حساسية أو قيد طبي. لا تستخدمه بديلًا عن تقييم الحساسية ومراجعة الخطة سريريًا.'
+                : 'Only the exact matched catalog food is excluded. This field cannot detect allergens inside composite foods or undeclared ingredients and cannot guarantee allergy safety. Do not use it as a substitute for a verified allergy assessment and clinical review.'}
             </p>
             {excludedFoodMatches.length > 0 && (
               <p className="mt-1 text-[10px] font-medium text-rose-700">
