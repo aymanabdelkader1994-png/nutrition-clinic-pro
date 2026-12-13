@@ -47,8 +47,29 @@ export interface FoodPreferenceMatch {
 
 /** Exact bilingual name/tag matching; fuzzy results are suggestions, never silently chosen. */
 export function resolveFoodPreferenceText(input: string): FoodPreferenceMatch[] {
-  const queries = input.split(/[،,;؛\n]+/).map((value) => value.trim()).filter(Boolean);
   const eligibleIds = new Set(buildCandidates().map((candidate) => candidate.food.id));
+  const fullQuery = input.trim();
+  if (fullQuery) {
+    const fullSearch = searchFoodCatalog(fullQuery);
+    const fullExact = fullSearch.filter((food) => eligibleIds.has(food.id) && (
+      normalizeArabicText(food.nameAr) === normalizeArabicText(fullQuery) ||
+      normalizeEnglishText(food.nameEn) === normalizeEnglishText(fullQuery) ||
+      (food.tags ?? []).some((tag) =>
+        normalizeArabicText(tag) === normalizeArabicText(fullQuery) ||
+        normalizeEnglishText(tag) === normalizeEnglishText(fullQuery)
+      )
+    ));
+    const uniqueFull = Array.from(new Map(fullExact.map((food) => [food.id, food])).values());
+    if (uniqueFull.length === 1) {
+      const food = uniqueFull[0];
+      return [{
+        query: fullQuery, status: 'matched' as const, foodId: food.id,
+        foodNameEn: food.nameEn, foodNameAr: food.nameAr,
+        suggestions: [{ id: food.id, nameEn: food.nameEn, nameAr: food.nameAr }],
+      }];
+    }
+  }
+  const queries = input.split(/[،,;؛\n]+/).map((value) => value.trim()).filter(Boolean);
   return queries.map((query) => {
     const ar = normalizeArabicText(query);
     const en = normalizeEnglishText(query);
