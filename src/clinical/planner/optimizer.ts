@@ -68,9 +68,11 @@ function buildCandidates(): Candidate[] {
 
       // Do not suggest uncooked meat, grains, or legumes as ready-to-eat foods.
       const group = food.foodGroupId.toLowerCase();
+      const exchange = food.primaryExchangeCategoryId;
       if (
         food.preparationState === 'raw' &&
-        (group.includes('meat') || group.includes('starch') || group.includes('legume'))
+        (group.includes('meat') || group.includes('starch') || group.includes('legume') ||
+          exchange.startsWith('meat_') || exchange === 'starch' || exchange === 'plant_protein_legumes')
       ) return false;
 
       return true;
