@@ -33,7 +33,7 @@ import {
 } from 'lucide-react';
 
 import { ADA_AND_EXCHANGE_SYSTEM } from '../../clinical/food/exchange-systems';
-import { ExchangeCategoryId } from '../../clinical/food/types';
+import { ExchangeCategoryId, FoodAllergenId } from '../../clinical/food/types';
 import {
   addItemToMeal,
   addMealSlot,
@@ -102,6 +102,7 @@ export function MealPlannerWorkbench({
   const [showSugarMetrics, setShowSugarMetrics] = useState<boolean>(false);
   const [foodPreferencesText, setFoodPreferencesText] = useState('');
   const [foodsToAvoidText, setFoodsToAvoidText] = useState('');
+  const [allergenExclusions, setAllergenExclusions] = useState<FoodAllergenId[]>([]);
   const preferredFoodMatches = useMemo(
     () => resolveFoodPreferenceText(foodPreferencesText),
     [foodPreferencesText]
@@ -286,7 +287,7 @@ export function MealPlannerWorkbench({
       return;
     }
 
-    const hasFoodPreferences = foodPreferencesText.trim().length > 0 || foodsToAvoidText.trim().length > 0;
+    const hasFoodPreferences = foodPreferencesText.trim().length > 0 || foodsToAvoidText.trim().length > 0 || allergenExclusions.length > 0;
     if (!hasCompleteTargets && hasFoodPreferences) {
       setErrorBanner(isAr
         ? 'أدخل أهداف السعرات والبروتين والكربوهيدرات والدهون أولاً حتى لا يتم تجاهل تفضيلاتك أو إنشاء خطة غير محسوبة.'
@@ -299,6 +300,7 @@ export function MealPlannerWorkbench({
         const generated = generateTargetAwareMealPlan(phase1Targets, patientName, {
           preferredFoodIds: preferredIds,
           excludedFoodIds: excludedIds,
+          excludedAllergens: allergenExclusions,
         });
         setPlan(generated.plan);
         const kcalText = `${Math.round(generated.achieved.kcal)} / ${Math.round(phase1Targets.targetCalories!)} kcal`;
@@ -576,6 +578,42 @@ export function MealPlannerWorkbench({
               </p>
             )}
           </div>
+        </div>
+
+        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
+          <p className="mb-2 text-[11px] font-semibold text-amber-900">
+            {isAr ? 'حساسيات الطعام (استبعاد صارم)' : 'Food allergies (strict exclusion)'}
+          </p>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {([
+              ['milk', 'Milk', 'اللبن'],
+              ['eggs', 'Eggs', 'البيض'],
+              ['fish', 'Fish', 'الأسماك'],
+              ['crustacean_shellfish', 'Crustacean shellfish', 'القشريات'],
+              ['tree_nuts', 'Tree nuts', 'المكسرات الشجرية'],
+              ['peanuts', 'Peanuts', 'الفول السوداني'],
+              ['wheat', 'Wheat', 'القمح'],
+              ['soy', 'Soy', 'الصويا'],
+              ['sesame', 'Sesame', 'السمسم'],
+            ] as Array<[FoodAllergenId, string, string]>).map(([id, labelEn, labelAr]) => (
+              <label key={id} className="flex items-center gap-2 text-[11px] text-amber-950">
+                <input
+                  type="checkbox"
+                  checked={allergenExclusions.includes(id)}
+                  onChange={(event) => setAllergenExclusions((current) =>
+                    event.target.checked ? [...current, id] : current.filter((item) => item !== id)
+                  )}
+                  className="h-3.5 w-3.5 rounded border-amber-400"
+                />
+                <span>{isAr ? labelAr : labelEn}</span>
+              </label>
+            ))}
+          </div>
+          <p className="mt-2 text-[10px] leading-5 text-amber-900">
+            {isAr
+              ? 'تنبيه: قاعدة البيانات لم تُراجع بعد بالكامل لمسببات الحساسية. عند اختيار حساسية، لن يستخدم المحرك إلا الأصناف ذات ملف حساسية موثق؛ إذا لم تتوفر أصناف كافية فسيرفض إنشاء الخطة بدل افتراض الأمان. هذا لا يغني عن مراجعة الملصق الغذائي واحتمال التلوث التبادلي.'
+              : 'Important: allergen profiles are not yet fully reviewed across the catalog. When an allergy is selected, the optimizer uses only foods with reviewed allergen metadata; if too few are available, it blocks generation rather than assuming safety. Always verify labels and cross-contact risk.'}
+          </p>
         </div>
 
         {/* Status / Error notifications */}
