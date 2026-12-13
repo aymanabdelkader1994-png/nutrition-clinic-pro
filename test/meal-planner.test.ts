@@ -370,6 +370,31 @@ describe('Phase 4: Unified Daily Meal Planner Engine & UI Tests', () => {
       });
     });
 
+    it('distributes selected foods across compatible meal slots instead of assigning them randomly', () => {
+      const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', { randomSeed: 20261214 });
+      const populatedMeals = generated.plan.meals.filter((meal) => meal.items.length > 0);
+      assert.ok(populatedMeals.length >= 3, 'a normal balanced plan should use at least three meal slots');
+      const counts = populatedMeals.map((meal) => meal.items.length);
+      assert.ok(Math.max(...counts) - Math.min(...counts) <= 2,
+        `meal item counts should remain reasonably balanced: ${counts.join(', ')}`);
+
+      for (const meal of generated.plan.meals) {
+        for (const item of meal.items) {
+          const food = getFoodItemById(item.foodId);
+          assert.ok(food);
+          const exchange = food.primaryExchangeCategoryId;
+          if (exchange === 'vegetable_non_starchy' || exchange === 'fat') {
+            assert.ok(meal.mealType === 'lunch' || meal.mealType === 'dinner',
+              `${food.nameEn} should be placed with lunch or dinner`);
+          }
+          if (exchange === 'fruit' || exchange.startsWith('milk_')) {
+            assert.notEqual(meal.mealType, 'lunch',
+              `${food.nameEn} should not be forced into lunch`);
+          }
+        }
+      }
+    });
+
     it('never includes an explicitly excluded food in an optimized plan', () => {
       const bread = getFoodItemById('food_bread_baladi_baked')!;
       const generated = generateTargetAwareMealPlan(sampleTargets, 'Test Patient', {
