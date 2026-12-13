@@ -613,8 +613,8 @@ export function MealPlannerWorkbench({
           </div>
           <p className="mt-2 text-[10px] leading-5 text-amber-900">
             {isAr
-              ? 'تنبيه: قاعدة البيانات لم تُراجع بعد بالكامل لمسببات الحساسية. عند اختيار حساسية، لن يستخدم المحرك إلا الأصناف ذات ملف حساسية موثق؛ إذا لم تتوفر أصناف كافية فسيرفض إنشاء الخطة بدل افتراض الأمان. هذا لا يغني عن مراجعة الملصق الغذائي واحتمال التلوث التبادلي.'
-              : 'Important: allergen profiles are not yet fully reviewed across the catalog. When an allergy is selected, the optimizer uses only foods with reviewed allergen metadata; if too few are available, it blocks generation rather than assuming safety. Always verify labels and cross-contact risk.'}
+              ? 'تنبيه حاسم: لا توجد حاليًا أصناف في قاعدة البيانات بملف حساسية موثق ومراجع. لذلك سيمنع المحرك إنشاء خطة عند اختيار أي حساسية إلى أن تُستكمل مراجعة بيانات الأصناف. لا تفترض أن الصنف آمن، وراجع الملصق الغذائي واحتمال التلوث التبادلي دائمًا.'
+              : 'Critical: no catalog foods currently have reviewed allergen profiles. Therefore, selecting any allergy will block plan generation until food-level allergen data is curated. Do not assume a food is safe; always verify labels and cross-contact risk.'}
           </p>
         </div>
 
@@ -646,8 +646,8 @@ export function MealPlannerWorkbench({
           </div>
           <p className="mt-2 text-[10px] leading-5 text-sky-900">
             {isAr
-              ? 'لن يعتبر المحرك الصنف مناسبًا لأي قيد إلا إذا كان ملف ملاءمته موثقًا ومراجعًا لكل القيود المختارة. قاعدة البيانات لم تُراجع بعد بالكامل؛ لذلك قد يرفض التوليد حتى تكتمل المراجعة.'
-              : 'A food is eligible only when its dietary-suitability profile has been reviewed and affirmatively supports every selected restriction. Catalog coverage is not yet complete, so generation may be blocked until review is finished.'}
+              ? 'لا توجد حاليًا أصناف بملف ملاءمة غذائية موثق ومراجع. لذلك سيمنع المحرك التوليد عند اختيار أي نظام أو قيد حتى تُراجع بيانات الأصناف وتُعتمد ملاءمتها صراحةً.'
+              : 'No catalog foods currently have reviewed dietary-suitability profiles. Selecting any dietary pattern will therefore block generation until food-level suitability has been reviewed and explicitly approved.'}
           </p>
         </div>
 
