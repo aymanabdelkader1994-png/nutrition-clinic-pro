@@ -496,7 +496,7 @@ export function MealPlannerWorkbench({
               value={foodPreferencesText}
               onChange={(e) => setFoodPreferencesText(e.target.value)}
               rows={3}
-              placeholder={isAr ? 'مثال: أرز أبيض مطبوخ، فراخ مشوية، زبادي... (افصل بين الأصناف بفاصلة أو سطر جديد)' : 'e.g. cooked white rice, grilled chicken, yogurt... (separate foods with commas or new lines)'}
+              placeholder={isAr ? 'مثال: أرز أبيض مطبوخ، فراخ مشوية، زبادي... (افصل بين الأصناف بفاصلة عربية أو سطر جديد)' : 'e.g. cooked white rice, grilled chicken, yogurt... (separate foods with semicolons or new lines)'}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-emerald-500 focus:bg-white focus:outline-none"
             />
             <p className="mt-1 text-[10px] text-slate-500">
